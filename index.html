@@ -1016,6 +1016,100 @@
   }
   @keyframes scareFlash { 0% { opacity: 0.95; } 100% { opacity: 0; } }
 
+  
+  /* ---------------- v10.5: TIGHT MASKED PROP MOVEMENT (ZERO SKY CUTOUTS) ---------------- */
+  .prop-rig {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    overflow: visible;
+  }
+  .prop-cavity {
+    position: absolute; inset: 12% 14%; opacity: 0;
+    background: radial-gradient(ellipse at center, rgba(2,4,4,0.92) 0%, rgba(4,6,6,0.72) 58%, transparent 100%);
+    transition: opacity 0.36s ease;
+    border-radius: 20%;
+  }
+  .prop-rig.open .prop-cavity { opacity: 1; }
+  .prop-glint {
+    position: absolute; left: 46%; top: 52%; width: 5px; height: 5px; border-radius: 50%;
+    background: rgba(240, 207, 144, 0.9);
+    box-shadow: 0 0 10px 3px rgba(240, 207, 144, 0.55);
+    opacity: 0; transform: scale(0.4);
+    transition: opacity 0.32s ease 0.16s, transform 0.32s ease 0.16s;
+  }
+  .prop-rig.open .prop-glint { opacity: 0.92; transform: scale(1); }
+
+  /* Tent triangular canvas flap — strictly clipped to tent opening, NO trees/sky! */
+  .prop-rig.rig-tent .prop-cavity {
+    inset: 14% 16% 6% 18%;
+    border-radius: 0;
+    clip-path: polygon(50% 6%, 8% 98%, 92% 98%);
+    background: linear-gradient(180deg, rgba(2,3,3,0.96) 0%, rgba(6,8,7,0.88) 70%, rgba(10,12,10,0.45) 100%);
+  }
+  .prop-flap-door {
+    position: absolute; inset: 0; pointer-events: none;
+    opacity: 0;
+    transition: transform 0.52s cubic-bezier(0.22, 0.85, 0.25, 1), opacity 0.2s ease;
+    backface-visibility: hidden;
+  }
+  .prop-rig.animating .prop-flap-door { opacity: 1; }
+  .prop-rig.rig-tent .prop-flap-door {
+    inset: 14% 16% 6% 18%;
+    clip-path: polygon(50% 6%, 8% 98%, 92% 98%);
+    background: linear-gradient(125deg, #6e6754 0%, #4d4839 58%, #2e2b22 100%);
+    transform-origin: 84% 58%;
+    filter: drop-shadow(-3px 2px 6px rgba(0,0,0,0.7));
+  }
+  .prop-rig.rig-tent.open .prop-flap-door {
+    transform: perspective(260px) rotateY(-68deg) skewY(-8deg) translateX(26%);
+    opacity: 0.92;
+  }
+
+  /* Hinged metal/wood door swing */
+  .prop-rig.rig-swing .prop-flap-door {
+    inset: 16% 18%;
+    background: linear-gradient(110deg, rgba(66,60,50,0.88) 0%, rgba(36,34,30,0.88) 72%, rgba(20,20,18,0.65) 100%);
+    border-right: 1px solid rgba(212,164,86,0.42);
+    border-radius: 3px;
+    transform-origin: left center;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 58%, transparent 100%);
+    mask-image: radial-gradient(ellipse at center, #000 58%, transparent 100%);
+  }
+  .prop-rig.rig-swing.open .prop-flap-door {
+    transform: perspective(280px) rotateY(-74deg);
+    opacity: 0.72;
+  }
+
+  /* Drawer / cover slide */
+  .prop-rig.rig-slide .prop-flap-door {
+    inset: 22% 16%;
+    background: linear-gradient(180deg, rgba(72,58,44,0.9) 0%, rgba(38,31,24,0.86) 100%);
+    border-top: 1px solid rgba(212,164,86,0.42);
+    border-radius: 3px;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 62%, transparent 100%);
+    mask-image: radial-gradient(ellipse at center, #000 62%, transparent 100%);
+  }
+  .prop-rig.rig-slide.open .prop-flap-door {
+    transform: translateY(42%);
+    opacity: 0.68;
+  }
+
+  /* Lid / tarp / hatch lift */
+  .prop-rig.rig-lift .prop-flap-door {
+    inset: 18% 16%;
+    background: linear-gradient(180deg, rgba(76,68,54,0.9) 0%, rgba(38,35,28,0.84) 100%);
+    border-bottom: 1px solid rgba(212,164,86,0.42);
+    border-radius: 4px;
+    transform-origin: center top;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 60%, transparent 100%);
+    mask-image: radial-gradient(ellipse at center, #000 60%, transparent 100%);
+  }
+  .prop-rig.rig-lift.open .prop-flap-door {
+    transform: perspective(280px) rotateX(68deg) translateY(-10%);
+    opacity: 0.66;
+  }
+  #ex-kit-wrap { margin-top: 8px; }
+  #ex-kit-wrap .kit-row { margin-top: 6px; }
+
   /* ---------------- v10.0: INTERACTIVE PROP ACTION BADGE ---------------- */
   .prop-action-chip {
     position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
@@ -1149,12 +1243,12 @@
   <div class="splash-stage" id="splash-stage">
     <canvas id="splash-canvas" width="512" height="512"></canvas>
   </div>
-  <span class="build-badge">BUILD v10.4</span>
+  <span class="build-badge">BUILD v10.5</span>
   <button class="splash-skip" id="splash-skip-btn" type="button">Skip &rarr;</button>
 </div>
 
 <!-- REAL HTML5 BACKGROUND MUSIC PLAYER (./bayou-theme.mp3) + EMBEDDED HORROR FOLEY -->
-<audio id="bg-music" src="./bayou-theme.mp3?v=1040" loop preload="auto"></audio>
+<audio id="bg-music" src="./bayou-theme.mp3?v=1050" loop preload="auto"></audio>
 <audio id="sfx-breath" preload="auto"></audio>
 <audio id="sfx-violin" preload="auto"></audio>
 <audio id="briefing-audio" preload="auto"></audio>
@@ -1164,7 +1258,7 @@
   <div class="board-wrap">
     <div class="board-header">
       <div>
-        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v10.4</div>
+        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v10.5</div>
         <h1 class="title">HOLLOW PINES</h1>
         <p class="subtitle">
           Investigate seamless 360° panoramic crime scenes, cross-reference archived records on the <strong>Field PC</strong>, scrub found-footage <strong>Video Evidence</strong>, and expose lies across three standalone cryptid cases.
@@ -1185,7 +1279,7 @@
     </div>
 
     <div class="case-grid" id="case-grid"></div>
-    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v10.4</div>
+    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v10.5</div>
   </div>
 </section>
 
@@ -1284,6 +1378,13 @@
     </div>
     <div class="ex-thumb-wrap" id="ex-thumb-wrap" style="display:none;"></div>
     <div class="ex-text" id="ex-text"></div>
+    <div id="ex-kit-wrap" style="display:none;">
+      <div class="kit-prog-wrap" id="ex-prog-wrap"><div class="kit-prog-bar" id="ex-prog-bar"></div></div>
+      <div class="kit-row" id="ex-kit-row">
+        <button class="kit-btn" id="ex-kit-btn" type="button">Photograph Evidence</button>
+        <button class="btn-crt" id="ex-pc-btn" type="button" style="font-size:0.68rem;padding:9px 10px;">Analyze on PC &rarr;</button>
+      </div>
+    </div>
     <div class="ex-foot">
       <span class="ex-tag" id="ex-tag">Field Observation</span>
       <button class="btn-amber" id="ex-ok-btn" type="button" style="padding:6px 14px;font-size:0.78rem;min-height:34px;">Close</button>
@@ -2560,7 +2661,7 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
     const id = String(cid || "").toLowerCase();
     const nm = String((cl && cl.name) || "").toLowerCase();
     // 1. Footprints / Tracks -> Plaster cast + PC Track Matcher
-    if (id.includes("track") || id.includes("sawdust") || nm.includes("hoof") || nm.includes("boot print") || nm.includes("footprint")) {
+    if (id === "tracks" || id === "sawdust" || id === "levee_crate" || id.includes("track") || nm.includes("hoof print") || nm.includes("boot print") || nm.includes("footprint")) {
       return { btn:"Pour Plaster Cast", badge:"CASTED", note:"Plaster cast poured & cured", needsPC:true };
     }
     // 2. Claw marks / Splintered wood gouges -> Measure & photograph + PC check
@@ -2607,6 +2708,19 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
   }
 
   let _activeRevealClueId = null, _activeRevealClue = null;
+  let _activeExamineClueId = null, _activeExamineClue = null;
+  document.getElementById("ex-kit-btn")?.addEventListener("click", () => {
+    if (!_activeExamineClue) return;
+    runCollectionAction(_activeExamineClueId, _activeExamineClue, document.getElementById("ex-kit-btn"), document.getElementById("ex-prog-wrap"), document.getElementById("ex-prog-bar"));
+  });
+  document.getElementById("ex-pc-btn")?.addEventListener("click", () => {
+    if (!_activeExamineClue) return;
+    document.getElementById("examine-overlay")?.classList.remove("open");
+    state.pcQuery = (_activeExamineClue.name || "").split(" ")[0] || "";
+    state.pcCat = "labs";
+    openFieldPC();
+    showV10Toast("CRT ANALYSIS READY — CHECK FORENSIC LABS");
+  });
   function openPropRevealModal(sceneImg, sp, clue, clueId) {
     const m = document.getElementById("prop-reveal-modal");
     const th = document.getElementById("pr-thumb");
@@ -2671,11 +2785,17 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
     save();
     const _sb = document.querySelector(`.pano-spot[data-spot-id="${spotId}"]`);
     if (_sb) {
+      const rig = _sb.querySelector(".prop-rig");
+      if (rig) {
+        rig.classList.add("animating");
+        void rig.offsetWidth;
+        requestAnimationFrame(() => rig.classList.add("open"));
+      }
       const fx = document.createElement("span"); fx.className = "prop-pulse-fx";
       _sb.appendChild(fx); setTimeout(() => fx.remove(), 760);
     }
     const _sp = SCENES[sceneId]?.spots?.find(s => s.id === spotId) || { x:40, y:40, w:20, h:20 };
-    setTimeout(() => openPropRevealModal(SCENES[sceneId].img, _sp, prop.clue, prop.clueId), 140);
+    setTimeout(() => openPropRevealModal(SCENES[sceneId].img, _sp, prop.clue, prop.clueId), 580);
     // Unlock deeper scenes automatically when player checks a primary scene prop
     if (sceneId === c.order[0]) {
       const newlyUnlocked = c.order.slice(1, c.order.length >= 3 ? c.order.length - 1 : c.order.length).filter(sid => !cs.unlockedScenes.includes(sid));
@@ -2892,8 +3012,17 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
         uvLayer.appendChild(m);
       }
       const _pk = `${c.id}:${sceneId}:${sp.id}`;
-      if (INTERACTIVE_PROPS[_pk]) { btn.classList.add("has-prop", "anim-" + (INTERACTIVE_PROPS[_pk].anim || "swing")); }
-      if (cs.openedProps && cs.openedProps.includes(_pk)) btn.classList.add("prop-opened");
+      if (INTERACTIVE_PROPS[_pk]) {
+        const _pr = INTERACTIVE_PROPS[_pk];
+        const _rigKind = sp.id === "tent" ? "rig-tent" : ("rig-" + (_pr.anim || "swing"));
+        const _isOpen = cs.openedProps && cs.openedProps.includes(_pk);
+        btn.classList.add("has-prop", "anim-" + (_pr.anim || "swing"));
+        const rig = document.createElement("span");
+        rig.className = `prop-rig ${_rigKind}` + (_isOpen ? " open animating" : "");
+        rig.innerHTML = `<span class="prop-cavity"></span><span class="prop-glint"></span><span class="prop-flap-door"></span>`;
+        btn.insertBefore(rig, btn.firstChild);
+        if (_isOpen) btn.classList.add("prop-opened");
+      }
       btn.addEventListener("click", e => {
         e.stopPropagation();
         if (tryOpenProp(c, cs, sceneId, sp.id)) {
@@ -2948,10 +3077,30 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
       const tag = cl.uv ? "UV Anomaly Logged to Satchel" : (state.tool === "mic" && cl.mic >= 0.65 ? "Acoustic Anomaly Captured" : (isNew ? "Logged to Evidence Satchel" : "Already in Satchel"));
       document.getElementById("ex-tag").textContent = tag;
       typeInto(document.getElementById("ex-text"), cl.desc, 14);
+      // v10.5: Wire Evidence Collection Kit directly inside #examine-overlay!
+      _activeExamineClueId = cid;
+      _activeExamineClue = cl;
+      const exKw = document.getElementById("ex-kit-wrap");
+      const exKb = document.getElementById("ex-kit-btn");
+      const exPb = document.getElementById("ex-pc-btn");
+      const exPw = document.getElementById("ex-prog-wrap"), exPbar = document.getElementById("ex-prog-bar");
+      const exKr = document.getElementById("ex-kit-row");
+      if (exKw && exKb) {
+        const cm = getCollectionMethod(cid, cl);
+        const done = cs.collectedMethod && cs.collectedMethod[cid];
+        if (exPw && exPbar) { exPw.classList.remove("show"); exPbar.style.width = "0%"; }
+        exKb.textContent = done ? `${done} ✓` : cm.btn;
+        exKb.classList.toggle("done", !!done);
+        if (exPb) exPb.style.display = cm.needsPC ? "" : "none";
+        if (exKr) exKr.style.gridTemplateColumns = cm.needsPC ? "" : "1fr";
+        exKw.style.display = "block";
+      }
       const sb = document.querySelector(`.pano-spot[data-spot-id="${sp.id}"]`); if (sb) sb.classList.add("is-logged");
       updateSceneClueCounter();
     } else {
       sfx.rustle();
+      _activeExamineClueId = null; _activeExamineClue = null;
+      const exKw = document.getElementById("ex-kit-wrap"); if (exKw) exKw.style.display = "none";
       const exTw = document.getElementById("ex-thumb-wrap"); if (exTw) { exTw.style.display = "none"; exTw.innerHTML = ""; }
       document.getElementById("ex-title").textContent = sp.label;
       document.getElementById("ex-tag").textContent = "Routine Check — Nothing unusual";
