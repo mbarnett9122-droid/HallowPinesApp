@@ -225,10 +225,10 @@
   @media (max-width: 760px) and (orientation: portrait) {
     .pano-viewport {
       top: 50%; left: 0; right: 0; bottom: auto;
-      height: 39dvh; max-height: 340px; min-height: 245px;
+      height: 31dvh; max-height: 290px; min-height: 215px;
       transform: translateY(-50%);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
-      mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
     }
   }
   .pano-viewport.tool-inspect { cursor: zoom-in; }
@@ -320,11 +320,12 @@
 
   /* Floating EMF & Audio Mic Meters */
   .meter-box {
-    position: fixed; top: calc(max(10px, env(safe-area-inset-top)) + 52px); left: 12px; z-index: 24;
-    background: rgba(9, 14, 12, 0.92); backdrop-filter: blur(8px);
+    position: fixed; top: auto; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 158px);
+    left: 50%; transform: translateX(-50%); z-index: 24;
+    background: rgba(9, 14, 12, 0.94); backdrop-filter: blur(8px);
     border: 1px solid var(--border-hi); border-radius: 10px;
-    padding: 10px 13px; width: 205px; display: none;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.75);
+    padding: 9px 13px; width: min(300px, calc(100vw - 24px)); display: none;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.78);
   }
   .meter-box.show { display: block; animation: sFade 0.2s ease; }
   .meter-title { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.12em; color: var(--amber-hi); text-transform: uppercase; margin-bottom: 6px; display: flex; justify-content: space-between; }
@@ -734,7 +735,8 @@
       font-size: 0.65rem; padding: 6px 9px; min-height: 36px; flex: 0 1 auto;
     }
     .meter-box {
-      top: calc(max(8px, env(safe-area-inset-top)) + 92px); left: 10px; width: min(210px, calc(100vw - 20px));
+      top: auto; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 162px);
+      left: 50%; transform: translateX(-50%); width: min(320px, calc(100vw - 24px));
     }
 
     .pan-wheel-wrap {
@@ -1049,44 +1051,43 @@
   .lab-status { font-family: var(--mono); font-size: 0.68rem; color: #9be0be; margin-top: 6px; }
 
 
-  /* ---------------- v10.1: REAL ANIMATED INTERACTIVE PROP FLAPS ---------------- */
-  .pano-spot.has-prop { perspective: 560px; overflow: visible; }
-  .prop-cavity {
-    position: absolute; inset: 4%; border-radius: 5px; pointer-events: none;
-    background: radial-gradient(circle at 50% 55%, rgba(212, 164, 86, 0.24) 0%, rgba(12, 10, 8, 0.92) 56%, rgba(4, 5, 5, 0.98) 100%);
-    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.92);
-    opacity: 0; transition: opacity 0.3s ease;
-    display: flex; align-items: center; justify-content: center;
+  /* ---------------- v10.2: CLEAN LOCALIZED PROP PULSE + CLOSE-UP REVEAL CARD ---------------- */
+  .pano-spot.has-prop { overflow: visible; }
+  .prop-pulse-fx {
+    position: absolute; inset: 2%; border-radius: 8px; pointer-events: none;
+    border: 2px solid rgba(242, 194, 102, 0.92);
+    box-shadow: 0 0 22px rgba(242, 186, 92, 0.65), inset 0 0 18px rgba(242, 186, 92, 0.32);
+    opacity: 0; animation: propPulseRing 0.72s ease-out forwards;
   }
-  .prop-cavity::after {
-    content: ""; width: 22%; height: 22%; max-width: 18px; max-height: 18px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 224, 146, 0.95), rgba(212, 152, 62, 0.15) 65%, transparent);
-    box-shadow: 0 0 14px rgba(242, 186, 92, 0.85);
+  @keyframes propPulseRing {
+    0% { opacity: 0.95; transform: scale(0.94); }
+    100% { opacity: 0; transform: scale(1.12); }
   }
-  .prop-flap-patch {
-    position: absolute; inset: 0; border-radius: 4px; pointer-events: none;
-    background-repeat: no-repeat;
-    border: 1px solid rgba(226, 186, 112, 0.34);
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.52);
-    transition: transform 0.62s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.48s ease, box-shadow 0.4s ease;
-    will-change: transform, opacity;
+  #prop-reveal-modal {
+    position: fixed; inset: 0; z-index: 980; background: rgba(4, 7, 6, 0.78);
+    backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center;
+    padding: 16px;
   }
-  .pano-spot.prop-opened .prop-cavity { opacity: 1; }
-  .pano-spot.prop-opened.anim-swing .prop-flap-patch {
-    transform-origin: left center;
-    transform: rotateY(-112deg) scaleX(0.92);
-    opacity: 0.72;
-    box-shadow: 12px 6px 22px rgba(0, 0, 0, 0.75);
+  #prop-reveal-modal.show { display: flex; animation: sFade 0.2s ease; }
+  .prop-reveal-card {
+    width: min(360px, 92vw); background: rgba(11, 16, 14, 0.97);
+    border: 1px solid rgba(212, 164, 86, 0.68); border-radius: 12px;
+    padding: 14px; box-shadow: 0 18px 46px rgba(0,0,0,0.82); color: #e8e2d2;
   }
-  .pano-spot.prop-opened.anim-slide .prop-flap-patch {
-    transform: translateY(34px) scale(0.98);
-    opacity: 0.85;
+  .prop-reveal-thumb {
+    width: 100%; height: 158px; border-radius: 8px; overflow: hidden;
+    background-color: #080b0a; background-repeat: no-repeat;
+    border: 1px solid rgba(212, 164, 86, 0.42); margin-bottom: 10px;
+    position: relative;
   }
-  .pano-spot.prop-opened.anim-lift .prop-flap-patch {
-    transform-origin: bottom center;
-    transform: translateY(-28px) rotate(-18deg);
-    opacity: 0.65;
+  .prop-reveal-badge {
+    position: absolute; top: 8px; left: 8px; font-family: var(--mono); font-size: 0.60rem;
+    letter-spacing: 0.14em; padding: 3px 8px; border-radius: 4px;
+    background: rgba(10, 14, 13, 0.9); border: 1px solid rgba(155, 224, 190, 0.7);
+    color: #9be0be; text-transform: uppercase;
   }
+  .prop-reveal-card h3 { margin: 0 0 6px; font-size: 1.02rem; color: #f3dfb2; }
+  .prop-reveal-card p { margin: 0 0 12px; font-size: 0.84rem; line-height: 1.48; color: #c7d4cc; }
   #scare-overlay.mode-peek img {
     animation: scarePeek 1.05s cubic-bezier(0.18, 0.82, 0.32, 1) forwards !important;
     filter: brightness(0.84) contrast(1.22);
@@ -1110,6 +1111,31 @@
   .tile-fx { z-index: 4 !important; }
   .pano-spot { z-index: 6 !important; }
 
+
+  /* ---------------- v10.2c: EVIDENCE COLLECTION KIT ---------------- */
+  .kit-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+  .kit-btn {
+    flex: 1; min-width: 148px; padding: 9px 12px; border-radius: 7px; font-family: var(--mono);
+    font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+    background: rgba(24, 34, 30, 0.92); border: 1px solid rgba(212, 164, 86, 0.68); color: #f2d598;
+    transition: background 0.2s, transform 0.12s;
+  }
+  .kit-btn:active { transform: scale(0.97); }
+  .kit-btn.done { border-color: rgba(126, 206, 168, 0.72); color: #9be0be; background: rgba(16, 32, 26, 0.92); }
+  .kit-prog-wrap { width: 100%; height: 6px; border-radius: 4px; background: rgba(255,255,255,0.08); overflow: hidden; margin-top: 7px; display: none; }
+  .kit-prog-wrap.show { display: block; }
+  .kit-prog-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #d4a456, #8ee0b8); transition: width 0.62s ease-out; }
+  .kit-sample-badge {
+    display: inline-block; font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.12em;
+    padding: 2px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle;
+    background: rgba(16, 36, 28, 0.92); border: 1px solid rgba(126, 206, 168, 0.58); color: #9be0be;
+  }
+  #kit-shutter-flash {
+    position: fixed; inset: 0; z-index: 9998; pointer-events: none;
+    background: rgba(250, 252, 255, 0.85); opacity: 0;
+  }
+  #kit-shutter-flash.snap { animation: scareFlash 0.18s ease-out forwards; }
+
 </style>
 </head>
 <body>
@@ -1125,12 +1151,12 @@
   <div class="splash-stage" id="splash-stage">
     <canvas id="splash-canvas" width="512" height="512"></canvas>
   </div>
-  <span class="build-badge">BUILD v10.1</span>
+  <span class="build-badge">BUILD v10.2</span>
   <button class="splash-skip" id="splash-skip-btn" type="button">Skip &rarr;</button>
 </div>
 
 <!-- REAL HTML5 BACKGROUND MUSIC PLAYER (./bayou-theme.mp3) + EMBEDDED HORROR FOLEY -->
-<audio id="bg-music" src="./bayou-theme.mp3?v=1010" loop preload="auto"></audio>
+<audio id="bg-music" src="./bayou-theme.mp3?v=1020" loop preload="auto"></audio>
 <audio id="sfx-breath" preload="auto"></audio>
 <audio id="sfx-violin" preload="auto"></audio>
 <audio id="briefing-audio" preload="auto"></audio>
@@ -1140,7 +1166,7 @@
   <div class="board-wrap">
     <div class="board-header">
       <div>
-        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v10.1</div>
+        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v10.2</div>
         <h1 class="title">HOLLOW PINES</h1>
         <p class="subtitle">
           Investigate seamless 360° panoramic crime scenes, cross-reference archived records on the <strong>Field PC</strong>, scrub found-footage <strong>Video Evidence</strong>, and expose lies across three standalone cryptid cases.
@@ -1161,7 +1187,7 @@
     </div>
 
     <div class="case-grid" id="case-grid"></div>
-    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v10.1</div>
+    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v10.2</div>
   </div>
 </section>
 
@@ -1610,6 +1636,14 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
         o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.6);
       });
     },
+    collectKit(method) {
+      if (!state.audioOn) return;
+      if (method === "CASTED") { sfxNoiseBurst(0.28, 0.04, 520, 0.8); setTimeout(() => this.click(140, 0.08, 0.03), 180); }
+      else if (method === "SWABBED") { sfxNoiseBurst(0.14, 0.03, 1800, 1.8); setTimeout(() => this.click(420, 0.03, 0.03), 140); }
+      else if (method === "BAGGED") { this.click(1480, 0.022, 0.035); setTimeout(() => sfxNoiseBurst(0.11, 0.032, 2600, 2.2), 70); }
+      else if (method === "RECORDED") { this.click(310, 0.04, 0.04); setTimeout(() => this.click(680, 0.05, 0.025), 90); }
+      else { sfxNoiseBurst(0.035, 0.055, 3200, 2.8); this.click(240, 0.03, 0.04); }
+    },
     stamp() {
       if (!state.audioOn) return;
       sfxNoiseBurst(0.07, 0.055, 380, 1.1);
@@ -1628,12 +1662,12 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
     clearing: {
       id:"clearing", name:"Fire Tower Clearing", img:ASSETS.scene_clearing,
       spots:[
-        { id:"uv_rune",  x:8,  y:36, w:11, h:32, label:"Pine Trunk Gouges & Resin", uvOnly:true },
-        { id:"tent",     x:21, y:38, w:34, h:43, label:"Collapsed Shredded Tent" },
-        { id:"lantern",  x:35, y:72, w:11, h:17, label:"Tipped Unlit Camp Lantern" },
-        { id:"tower",    x:46, y:2,  w:29, h:64, label:"Wooden Fire Tower" },
-        { id:"tracks",   x:48, y:72, w:33, h:24, label:"Cloven Hoof Prints" },
-        { id:"trailcam", x:78, y:35, w:14, h:28, label:"Pried Metal Trail-Camera Box" }
+        { id:"uv_rune",  x:9,  y:42, w:8,  h:24, label:"Pine Trunk Gouges & Resin", uvOnly:true },
+        { id:"tent",     x:27, y:48, w:17, h:24, label:"Collapsed Shredded Tent" },
+        { id:"lantern",  x:36, y:75, w:8,  h:13, label:"Tipped Unlit Camp Lantern" },
+        { id:"tower",    x:56, y:8,  w:15, h:38, label:"Wooden Fire Tower" },
+        { id:"tracks",   x:62, y:77, w:18, h:15, label:"Cloven Hoof Prints" },
+        { id:"trailcam", x:81, y:38, w:11, h:22, label:"Pried Metal Trail-Camera Box" }
       ]
     },
     station: {
@@ -1652,12 +1686,12 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
     bog: {
       id:"bog", name:"Blackmarsh Bog Boardwalk", img:ASSETS.scene_bog,
       spots:[
-        { id:"padlock",  x:5,  y:56, w:20, h:28, label:"Open Rusted Padlock Chain" },
-        { id:"uv_sap",   x:18, y:78, w:26, h:20, label:"UV Iridescent Fuel Sheen", uvOnly:true },
-        { id:"lights",   x:32, y:6,  w:22, h:26, label:"Pale Marsh Mist Glow" },
-        { id:"boglamp",  x:36, y:51, w:15, h:32, label:"Copper Lantern & Tarp Crate" },
-        { id:"boat",     x:50, y:56, w:29, h:36, label:"Moored Flat-Bottom Skiff" },
-        { id:"breaker_bog", x:80, y:42, w:17, h:30, label:"Open Rusted Breaker Box" }
+        { id:"padlock",  x:6,  y:62, w:13, h:20, label:"Open Rusted Padlock Chain" },
+        { id:"uv_sap",   x:22, y:82, w:16, h:13, label:"UV Iridescent Fuel Sheen", uvOnly:true },
+        { id:"lights",   x:36, y:8,  w:14, h:18, label:"Pale Marsh Mist Glow" },
+        { id:"boglamp",  x:39, y:54, w:10, h:22, label:"Copper Lantern & Tarp Crate" },
+        { id:"boat",     x:57, y:64, w:18, h:22, label:"Moored Flat-Bottom Skiff" },
+        { id:"breaker_bog", x:83, y:44, w:12, h:24, label:"Open Rusted Breaker Box" }
       ]
     },
     boathouse: {
@@ -1684,11 +1718,11 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
     mill: {
       id:"mill", name:"Abandoned Timber Mill", img:ASSETS.scene_mill,
       spots:[
-        { id:"uv_dust",      x:9,  y:36, w:10, h:36, label:"Splintered Pillar & Resin", uvOnly:true },
-        { id:"saw",          x:21, y:48, w:30, h:30, label:"Reel-to-Reel Tape & Mic" },
-        { id:"sawdust",      x:48, y:68, w:34, h:25, label:"Damp Sawdust Trail" },
-        { id:"chute",        x:67, y:2,  w:9,  h:48, label:"Hanging Iron Pulley Hook" },
-        { id:"breaker_mill", x:80, y:30, w:18, h:36, label:"Cracked Breaker Cabinet" }
+        { id:"uv_dust",      x:10, y:42, w:8,  h:26, label:"Splintered Pillar & Resin", uvOnly:true },
+        { id:"saw",          x:26, y:52, w:18, h:22, label:"Reel-to-Reel Tape & Mic" },
+        { id:"sawdust",      x:56, y:73, w:20, h:16, label:"Damp Sawdust Trail" },
+        { id:"chute",        x:68, y:8,  w:8,  h:32, label:"Hanging Iron Pulley Hook" },
+        { id:"breaker_mill", x:83, y:34, w:13, h:26, label:"Cracked Breaker Cabinet" }
       ]
     },
     bridge: {
@@ -2411,7 +2445,7 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
     const vw = window.innerWidth;
     // Keep portrait phones zoomed comfortably OUT (~1.30x-1.46x screen width so full room/clearing reads clearly)
     if (vw < 768 && window.innerHeight > vw) {
-      tileW = Math.min(Math.round(vw * 1.46), Math.max(Math.round(vw * 1.28), Math.round(vh * (16 / 9))));
+      tileW = Math.min(Math.round(vw * 1.18), Math.max(Math.round(vw * 1.06), Math.round(vh * (16 / 9))));
     } else {
       tileW = Math.max(Math.round(vw * 1.30), Math.round(vh * (16 / 9)));
     }
@@ -2507,6 +2541,95 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
     return false;
   }
 
+
+  /* ---------------- v10.2c: EVIDENCE COLLECTION KIT ENGINE ---------------- */
+  function getCollectionMethod(cid, cl) {
+    const id = String(cid || "").toLowerCase();
+    const nm = String((cl && cl.name) || "").toLowerCase();
+    if (id.includes("track") || id.includes("sawdust") || nm.includes("hoof") || nm.includes("print") || nm.includes("boot")) {
+      return { btn:"Pour Plaster Cast", badge:"CASTED", note:"Plaster cast poured & cured" };
+    }
+    if ((cl && cl.uv) || id.startsWith("uv_") || nm.includes("resin") || nm.includes("sheen") || nm.includes("residue") || nm.includes("stain")) {
+      return { btn:"Swab Sample", badge:"SWABBED", note:"Sterile cotton swab sealed in vial" };
+    }
+    if (id.includes("radio") || id.includes("saw") || id.includes("reel") || id.includes("mouth") || id.includes("culvert") || (cl && (cl.mic || 0) >= 0.85)) {
+      return { btn:"Record Sample", badge:"RECORDED", note:"Audio waveform captured to tape" };
+    }
+    if (id.startsWith("hidden_") || ["lantern","boots","logbook","locker","trailcam","padlock","boglamp","tackle","register","hallway","binocs","keycab","levee_crate","crates","bench","corkboard"].some(k => id.includes(k))) {
+      return { btn:"Bag with Tweezers", badge:"BAGGED", note:"Lifted with tweezers & zip-bagged" };
+    }
+    return { btn:"Photograph Evidence", badge:"LOGGED", note:"High-contrast field photo captured" };
+  }
+
+  function runCollectionAction(cid, cl, btnEl, progWrap, progBar, onDone) {
+    const cs = curS();
+    if (!cs.collectedMethod) cs.collectedMethod = {};
+    const m = getCollectionMethod(cid, cl);
+    sfx.collectKit(m.badge);
+    if (m.badge === "LOGGED") {
+      const sh = document.getElementById("kit-shutter-flash");
+      if (sh) { sh.classList.remove("snap"); void sh.offsetWidth; sh.classList.add("snap"); }
+    }
+    if (progWrap && progBar) {
+      progWrap.classList.add("show"); progBar.style.width = "0%";
+      requestAnimationFrame(() => { progBar.style.width = "100%"; });
+    }
+    setTimeout(() => {
+      cs.collectedMethod[cid] = m.badge;
+      save();
+      if (btnEl) { btnEl.textContent = `${m.badge} ✓`; btnEl.classList.add("done"); }
+      showV10Toast(`${m.badge}: ${m.note}`);
+      if (typeof onDone === "function") onDone(m);
+    }, 640);
+  }
+
+  let _activeRevealClueId = null, _activeRevealClue = null;
+  function openPropRevealModal(sceneImg, sp, clue, clueId) {
+    const m = document.getElementById("prop-reveal-modal");
+    const th = document.getElementById("pr-thumb");
+    if (!m || !th) return;
+    _activeRevealClueId = clueId || clue.spot || clue.name;
+    _activeRevealClue = clue;
+    const cm = getCollectionMethod(_activeRevealClueId, clue);
+    const kb = document.getElementById("pr-kit-btn");
+    const pw = document.getElementById("pr-prog-wrap"), pb = document.getElementById("pr-prog-bar");
+    if (pw && pb) { pw.classList.remove("show"); pb.style.width = "0%"; }
+    if (kb) {
+      const done = curS().collectedMethod && curS().collectedMethod[_activeRevealClueId];
+      kb.textContent = done ? `${done} ✓` : cm.btn;
+      kb.classList.toggle("done", !!done);
+    }
+    const cx = sp.x + sp.w / 2, cy = sp.y + sp.h / 2;
+    const spanW = Math.max(18, sp.w * 1.45);
+    const scalePct = Math.max(145, Math.min(340, Math.round((100 / spanW) * 100)));
+    th.style.backgroundImage = `url('${sceneImg}')`;
+    th.style.backgroundSize = `${scalePct}% auto`;
+    th.style.backgroundPosition = `${Math.max(0, Math.min(100, cx)).toFixed(1)}% ${Math.max(0, Math.min(100, cy)).toFixed(1)}%`;
+    document.getElementById("pr-title").textContent = clue.name;
+    document.getElementById("pr-desc").textContent = clue.desc;
+    m.classList.add("show");
+  }
+  
+  document.getElementById("pr-kit-btn")?.addEventListener("click", () => {
+    if (!_activeRevealClue) return;
+    runCollectionAction(_activeRevealClueId, _activeRevealClue, document.getElementById("pr-kit-btn"), document.getElementById("pr-prog-wrap"), document.getElementById("pr-prog-bar"));
+  });
+  document.getElementById("pr-pc-btn")?.addEventListener("click", () => {
+    if (!_activeRevealClue) return;
+    document.getElementById("prop-reveal-modal")?.classList.remove("show");
+    state.pcQuery = (_activeRevealClue.name || "").split(" ")[0] || "";
+    state.pcCat = "labs";
+    openFieldPC();
+    showV10Toast("CRT ANALYSIS READY — CHECK FORENSIC LABS");
+  });
+  document.getElementById("pr-close-btn")?.addEventListener("click", () => {
+    sfx.click(220, 0.04, 0.035);
+    document.getElementById("prop-reveal-modal")?.classList.remove("show");
+  });
+  document.getElementById("prop-reveal-modal")?.addEventListener("click", e => {
+    if (e.target.id === "prop-reveal-modal") e.target.classList.remove("show");
+  });
+
   function tryOpenProp(c, cs, sceneId, spotId) {
     ensureV10State();
     const key = `${c.id}:${sceneId}:${spotId}`;
@@ -2517,7 +2640,13 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
     c.items[prop.clueId] = prop.clue;
     if (!cs.clues.includes(prop.clueId)) cs.clues.push(prop.clueId);
     save();
-    showV10Toast(`DISCOVERED: ${prop.clue.name}`);
+    const _sb = document.querySelector(`.pano-spot[data-spot-id="${spotId}"]`);
+    if (_sb) {
+      const fx = document.createElement("span"); fx.className = "prop-pulse-fx";
+      _sb.appendChild(fx); setTimeout(() => fx.remove(), 760);
+    }
+    const _sp = SCENES[sceneId]?.spots?.find(s => s.id === spotId) || { x:40, y:40, w:20, h:20 };
+    setTimeout(() => openPropRevealModal(SCENES[sceneId].img, _sp, prop.clue, prop.clueId), 140);
     // Unlock deeper scenes automatically when player checks a primary scene prop
     if (sceneId === c.order[0]) {
       const newlyUnlocked = c.order.slice(1, c.order.length >= 3 ? c.order.length - 1 : c.order.length).filter(sid => !cs.unlockedScenes.includes(sid));
@@ -2721,16 +2850,7 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
         + `<span class="spot-fx spot-fx-reticle"></span>`
         + `<span class="spot-logged-tag">LOGGED</span>`
         + (INTERACTIVE_PROPS[`${c.id}:${sceneId}:${sp.id}`]
-          ? (() => {
-              const pKey = `${c.id}:${sceneId}:${sp.id}`;
-              const isOpen = cs.openedProps && cs.openedProps.includes(pKey);
-              const bgSize = `${(100 / Math.max(1, sp.w) * 100).toFixed(2)}% ${(100 / Math.max(1, sp.h) * 100).toFixed(2)}%`;
-              const bx = (sp.w >= 100) ? 0 : (sp.x / (100 - sp.w) * 100).toFixed(2);
-              const by = (sp.h >= 100) ? 0 : (sp.y / (100 - sp.h) * 100).toFixed(2);
-              return `<span class="prop-cavity"></span>`
-                + `<span class="prop-flap-patch" style="background-image:url('${scene.img}');background-size:${bgSize};background-position:${bx}% ${by}%;"></span>`
-                + `<span class="prop-action-chip">${isOpen ? "OPENED" : INTERACTIVE_PROPS[pKey].label}</span>`;
-            })()
+          ? `<span class="prop-action-chip">${cs.openedProps && cs.openedProps.includes(`${c.id}:${sceneId}:${sp.id}`) ? "OPENED" : INTERACTIVE_PROPS[`${c.id}:${sceneId}:${sp.id}`].label}</span>`
           : "");
       btn.setAttribute("aria-label", sp.label);
       btn.style.left = `${sp.x}%`; btn.style.top = `${sp.y}%`;
@@ -4290,12 +4410,18 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
     setTimeout(() => sfx.click(48, 0.16, 0.09), 210);
   }
 
-  function restoreMusicSmooth(targetVol, ms = 1400) {
-    if (!bgMusic || !state.audioOn) return;
-    const start = bgMusic.volume, t0 = performance.now();
+  let scareRestoreFailSafe = null;
+  function restoreMusicSmooth(targetVol = 0.42, ms = 1350) {
+    clearTimeout(scareRestoreFailSafe);
+    if (!bgMusic || !state.audioOn || userMuted) return;
+    const goal = Math.max(0.32, Math.min(0.65, targetVol || 0.42));
+    if (bgMusic.paused) { try { bgMusic.play().catch(() => {}); } catch(_) {} }
+    const start = Number.isFinite(bgMusic.volume) ? bgMusic.volume : 0.12;
+    const t0 = performance.now();
     (function step(now) {
+      if (!state.audioOn || userMuted) return;
       const k = Math.min(1, (now - t0) / ms);
-      try { bgMusic.volume = start + (targetVol - start) * k; } catch(_) {}
+      try { bgMusic.volume = Math.max(0, Math.min(1, start + (goal - start) * k)); } catch(_) {}
       if (k < 1) requestAnimationFrame(step);
     })(t0);
   }
@@ -4316,9 +4442,15 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
     const fl = document.getElementById("scare-flash");
     const prevVol = bgMusic ? Math.max(0.22, bgMusic.volume || 0.32) : 0.32;
 
-    // Smooth automatic music dimming depending on scare mode
-    const duckTo = mode === "silent_peek" ? 0.0 : (mode === "mimic_whisper" ? 0.10 : 0.07);
-    if (bgMusic && state.audioOn) { try { bgMusic.volume = duckTo; } catch(_) {} }
+    // Only dim music for an active, noticeable scare — never leave music dead or silent!
+    const _ent = document.getElementById("active-peeker");
+    if (mode === "silent_peek" && !_ent) return false;
+    const duckTo = mode === "silent_peek" ? 0.10 : (mode === "mimic_whisper" ? 0.12 : 0.09);
+    if (bgMusic && state.audioOn && !userMuted) {
+      try { bgMusic.volume = duckTo; } catch(_) {}
+      clearTimeout(scareRestoreFailSafe);
+      scareRestoreFailSafe = setTimeout(() => restoreMusicSmooth(prevVol, 1200), 2200);
+    }
 
     setTimeout(() => {
       if (mode === "silent_peek") {
@@ -4553,5 +4685,19 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
 })();
 </script>
 <div id="scare-overlay"><img id="scare-img" alt=""></div><div id="scare-flash"></div><div id="v10-toast" class="v10-toast"></div>
+<div id="prop-reveal-modal">
+  <div class="prop-reveal-card">
+    <div class="prop-reveal-thumb" id="pr-thumb"><span class="prop-reveal-badge">OPENED &bull; LOGGED</span></div>
+    <h3 id="pr-title">Hidden Evidence Found</h3>
+    <p id="pr-desc"></p>
+    <div class="kit-prog-wrap" id="pr-prog-wrap"><div class="kit-prog-bar" id="pr-prog-bar"></div></div>
+    <div class="kit-row">
+      <button class="kit-btn" id="pr-kit-btn" type="button">Bag with Tweezers</button>
+      <button class="btn-crt" id="pr-pc-btn" type="button" style="font-size:0.68rem;padding:9px 10px;">Analyze on PC &rarr;</button>
+    </div>
+    <button class="btn-amber" id="pr-close-btn" type="button" style="width:100%;margin-top:8px;">Continue Exploring</button>
+  </div>
+</div>
+<div id="kit-shutter-flash"></div>
 </body>
 </html>
