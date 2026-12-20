@@ -1003,12 +1003,12 @@
   <div class="splash-stage" id="splash-stage">
     <canvas id="splash-canvas" width="512" height="512"></canvas>
   </div>
-  <span class="build-badge">BUILD v9.10</span>
+  <span class="build-badge">BUILD v9.11</span>
   <button class="splash-skip" id="splash-skip-btn" type="button">Skip &rarr;</button>
 </div>
 
 <!-- REAL HTML5 BACKGROUND MUSIC PLAYER (./bayou-theme.mp3) + EMBEDDED HORROR FOLEY -->
-<audio id="bg-music" src="./bayou-theme.mp3" loop preload="auto"></audio>
+<audio id="bg-music" src="./bayou-theme.mp3?v=911" loop preload="auto"></audio>
 <audio id="sfx-breath" preload="auto"></audio>
 <audio id="sfx-violin" preload="auto"></audio>
 <audio id="briefing-audio" preload="auto"></audio>
@@ -1018,7 +1018,7 @@
   <div class="board-wrap">
     <div class="board-header">
       <div>
-        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v9.10</div>
+        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v9.11</div>
         <h1 class="title">HOLLOW PINES</h1>
         <p class="subtitle">
           Investigate seamless 360° panoramic crime scenes, cross-reference archived records on the <strong>Field PC</strong>, scrub found-footage <strong>Video Evidence</strong>, and expose lies across three standalone cryptid cases.
@@ -1039,7 +1039,7 @@
     </div>
 
     <div class="case-grid" id="case-grid"></div>
-    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v9.10</div>
+    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v9.11</div>
   </div>
 </section>
 
@@ -1627,8 +1627,8 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
         lantern: { scene:"clearing",spot:"lantern", kind:"key",     emf:0.3, mic:0.2, name:"Soot-Darkened Camp Lantern", desc:"A brass-framed camp lantern resting upright on the wet ground, soot smudging the inside of the glass chimney. Still faintly warm to the touch—someone set it down intentionally before leaving." },
         tower:   { scene:"clearing",spot:"tower",   kind:"key",     emf:0.6, mic:0.4, name:"Sub-Hatch #4 Padlock", desc:"An old steel hatch beneath the tower stairs, bolted tightly from the INSIDE." },
         radio:   { scene:"station", spot:"radio",   kind:"key",     emf:0.5, mic:0.9, name:"VHF Base Radio & Breaker", desc:"The Sector 4 two-way VHF base radio sits dead with the breaker clicked cleanly off by hand—zero lightning scorch marks. The Audio Mic picks up a steady 18.9 Hz hum." },
-        uv_rune: { scene:"clearing",spot:"uv_rune", kind:"key",     uv:true, emf:0.95, mic:0.7, name:"High UV Pine-Resin Scrape", desc:"Invisible in white light: fresh pine resin glowing faintly violet along parallel bark scrapes high on the cedar trunk—well above normal human reach." },
-        uv_print:{ scene:"station", spot:"uv_print",kind:"key",     uv:true, emf:0.9, mic:0.4, name:"UV Floorboard Palm Print", desc:"Invisible under flashlight: a partial palm print glowing faintly violet on the floorboards beneath the desk, carrying dried pine resin matching Fire Tower Clearing." },
+        uv_rune: { scene:"clearing",spot:"uv_rune", kind:"key",     uv:true, emf:0.95, mic:0.7, name:"UV Pine-Resin Bark Streak", desc:"Invisible in white light: fresh pine resin glowing faintly violet in vertical gravity drips along the left pine trunk bark—well above normal human reach." },
+        uv_print:{ scene:"station", spot:"uv_print",kind:"key",     uv:true, emf:0.9, mic:0.4, name:"UV Desk Drawer Resin Smudge", desc:"Invisible under flashlight: an oily, porous resin smudge glowing faintly violet across the wooden desk drawer front—chemical trace matches pine sap from Fire Tower Clearing." },
         vid_stag:{ scene:"clearing",spot:"vid",     kind:"key",     vid:true, name:"CAM-04 Trail-Cam Frame (02:14:07 AM)", desc:"Flagged trail-cam frame showing a towering nine-foot antlered figure standing dead still between the pines — far taller than Arthur's 6-foot decoy rig." },
         pc_lead_disp:{ scene:"station", spot:"pc",  kind:"key",     pc:true,  name:"Weather Dispatch Contradiction", desc:"Official county weather log confirms zero lightning on Oct 27 — proving Hal flipped the Sector 4 breaker manually." },
         pc_lead_1998:{ scene:"station", spot:"pc",  kind:"key",     pc:true,  name:"1998 Gazette Clipping", desc:"Proves Thomas Bell carried a duplicate key to Sub-Hatch #4 — explaining how Elena could lock it from inside." },
@@ -1719,8 +1719,8 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
         register:{ scene:"diner",    spot:"register", kind:"key",     emf:0.15, mic:0.1, name:"01:15 AM Hauling Slip", desc:"Signed 'H.M.' authorizing off-hours solvent hauling past South Gate." },
         tackle:  { scene:"boathouse",spot:"tackle",   kind:"key",     emf:0.2,  mic:0.1, name:"Contractor Check Stub", desc:"Disposal checks payable straight to Hal Miller inside the rusty tackle box." },
         lights:  { scene:"bog",      spot:"lights",   kind:"key",     emf:0.9,  mic:0.65,name:"Distant Marsh Light & Cold Spot", desc:"Pale cool cyan phosphorescence hanging low over open peat water with zero visible smoke or heat, moving steadily against the coastal breeze." },
-        uv_sap:  { scene:"bog",      spot:"uv_sap",   kind:"key",     uv:true,  emf:0.95, mic:0.6, name:"UV Bioluminescent Trail", desc:"Hidden under UV light: glowing cyan droplets leading off the rotting planks—not diesel runoff." },
-        uv_hand: { scene:"boathouse",spot:"uv_hand",  kind:"key",     uv:true,  emf:0.88, mic:0.4, name:"UV Frost Wall Smudge", desc:"Four elongated glowing prints pressed on the boathouse wall right beside the dock door." },
+        uv_sap:  { scene:"bog",      spot:"uv_sap",   kind:"key",     uv:true,  emf:0.95, mic:0.6, name:"UV Boardwalk Sap Splatter", desc:"Hidden under UV light: irregular wet cyan-fluorescing droplets splattered across the rotting boardwalk planks and piling—lacks petroleum hydrocarbons, ruling out boat diesel." },
+        uv_hand: { scene:"boathouse",spot:"uv_hand",  kind:"key",     uv:true,  emf:0.88, mic:0.4, name:"UV Door Plank Residue Streak", desc:"Four messy vertical drag streaks glowing pale cyan down the sliding wooden boathouse door planks—matching the wet bioluminescent trace on the bog boardwalk." },
         hallway: { scene:"diner",    spot:"hallway",  kind:"key",     emf:0.1,  mic:0.1, name:"Hunters' Pickup Keys", desc:"Hidden on a brass nail in the dark back hallway." },
         vid_mire:{ scene:"bog",      spot:"vid",      kind:"key",     vid:true,  name:"Dock Cam Clip (01:17:12 AM)", desc:"Flagged night-vision clip proving three heatless cyan orbs drifted dead against the coastal wind right past the sunken rowboat." },
         pc_lead_gate:{ scene:"diner",spot:"pc",       kind:"key",     pc:true,   name:"South Gate Sensor Log", desc:"Proves Badge Key #04 opened South Gate for the flatbed at 01:15 AM." },
@@ -1805,8 +1805,8 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
         sawdust:  { scene:"mill",   spot:"sawdust",  kind:"key",     emf:0.2, mic:0.2, name:"01:28 AM Boot Tread", desc:"Fresh disturbed sawdust leading straight to the speaker." },
         boards:   { scene:"bridge", spot:"boards",   kind:"key",     emf:0.5, mic:0.75,name:"Broken Bridge Planks", desc:"Weathered cedar floorboards cracked above the creek water below. Wedged tightly beneath the splintered plank edge lies a warped micro-cassette shell." },
         mouth:    { scene:"bridge", spot:"mouth",    kind:"key",     emf:0.85,mic:0.98,name:"Covered Bridge Fog Exit", desc:"Dense creek fog pooling at the far timber opening. The Audio Mic records a delayed acoustic bounce answering back 17 seconds after the initial sound." },
-        uv_dust:  { scene:"mill",   spot:"uv_dust",  kind:"key",     uv:true, emf:0.92,mic:0.8, name:"UV Acoustic Residue Ring", desc:"Glowing faint violet ring burned directly into the timber beside the saw." },
-        uv_sym:   { scene:"bridge", spot:"uv_sym",   kind:"key",     uv:true, emf:0.96,mic:0.92,name:"UV Bridge Beam Glyph", desc:"Concealed mark glowing under blacklight—older than the bridge's 1976 repaint." },
+        uv_dust:  { scene:"mill",   spot:"uv_dust",  kind:"key",     uv:true, emf:0.92,mic:0.8, name:"UV Timber Pillar Residue Smear", desc:"Faint mottled mildew and bleached mineral residue fluorescing softly violet down the dark vertical timber pillar inside the mill wall—consistent with damp vibration condensation." },
+        uv_sym:   { scene:"bridge", spot:"uv_sym",   kind:"key",     uv:true, emf:0.96,mic:0.92,name:"UV Aged Plank Drip Stain", desc:"Organic dark resin and biological splatter stain soaked deep into the vertical bridge wall planks beneath the 1976 primer coat—reacts faintly under UV/luminol sweep." },
         reel:     { scene:"archive",spot:"reel",     kind:"key",     emf:0.6, mic:0.95,name:"Filtered Voiceprint Reel", desc:"Separates digital playback left from a living vocal tremor right." },
         corkboard:{ scene:"archive",spot:"corkboard",kind:"key",     emf:0.2, mic:0.1, name:"1976 Mill Echo Clipping", desc:"Fifty-year-old police report documenting voices calling sawyers by name." },
         vid_caller:{ scene:"mill",  spot:"vid",      kind:"key",     vid:true, name:"Mill CCTV Loop (01:40:12 AM)", desc:"Flagged security-cam clip showing a digital speaker spike at 01:40:12 followed by a second unrecorded acoustic tremor answering from the fog." },
@@ -2778,14 +2778,14 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
     { id:"pc_tower", cat:"archive", caseId:"stag", date:"MAY 14 // 1998", title:"Sub-Hatch #4 Shelter Maintenance Sheet", text:"Steel service hatch beneath Fire Tower 4 locks from both sides using a heavy brass cylinder key. Last duplicate recorded on the 1998 Thomas Bell inventory." },
     { id:"pc_radio", cat:"dispatch", caseId:"stag", date:"OCT 27 // 02:06", title:"Sector 4 Repeater Fault Telemetry", text:"No lightning surge detected on County Grid Monitor. Breaker switch registered clean manual disconnect at 02:06 AM, leaving a faint 18.9 Hz carrier hum on the dead line." },
     { id:"pc_uv_rune", cat:"lab", caseId:"stag", date:"OCT 27 // 09:05", title:"UV Bark Resin & Height Measurement", text:"Parallel gouges measured 9 ft 2 in above ground on cedar trunk — exceeding Arthur Graves's tallest 6 ft decoy rig. Violet fluorescence indicates oxidized pitch mixed with unindexed sap." },
-    { id:"pc_uv_print", cat:"lab", caseId:"stag", date:"OCT 27 // 09:30", title:"UV Transfer Print — Ranger Office Floor", text:"Partial palm print invisible under white light matches the pale fluorescing pine resin from Fire Tower Clearing, proving someone stood at the clearing before returning to the desk." },
+    { id:"pc_uv_print", cat:"lab", caseId:"stag", date:"OCT 27 // 09:30", title:"UV Resin Smudge — Ranger Desk Drawers", text:"Porous oily smudge invisible under white light on the wooden desk drawer front matches the oxidized pine resin streaked down the left trunk at Fire Tower Clearing." },
     { id:"pc_tent", cat:"lab", caseId:"stag", date:"OCT 27 // 07:45", title:"Ripstop Nylon Tear Analysis (Decoy Check)", text:"Clean linear tear originating at the tent grommet matches stress from a snapped aluminum pole bending in 35 mph gusts — NOT consistent with animal or creature claw marks." },
     { id:"pc_tracks", cat:"lab", caseId:"stag", date:"OCT 27 // 08:05", title:"Hoofprint Casting — Roosevelt Elk Reference", text:"Split-hoof impressions match an adult bull elk in soft clay. Note: two final impressions near the solid bank end cleanly in undisturbed moss with no exit gait." },
     { id:"pc_register", cat:"dispatch", caseId:"mire", date:"NOV 03 // 01:15", title:"After-Hours Solvent Hauling Slip", text:"Carbon-copy hauling slip signed 'H.M.' authorizing flatbed transit past South Gate at 01:15 AM for unregistered barrel staging along Blackmarsh service road." },
     { id:"pc_tackle", cat:"dispatch", caseId:"mire", date:"NOV 01 // 19:20", title:"Waste Hauler Check Stub Reference", text:"Payment stubs issued to Hal Miller by private regional disposal outfit, matching dates of dead-fish blooms logged downstream of Blackmarsh Bog." },
     { id:"pc_lights", cat:"lab", caseId:"mire", date:"NOV 03 // 01:40", title:"Spectral Note: 482 nm Cold Luminescence", text:"Optical reading documents narrow-band cyan glow (482 nm) with zero thermal IR spike and no combustible smoke — inconsistent with kerosene flares or marsh-gas ignition." },
     { id:"pc_uv_sap", cat:"lab", caseId:"mire", date:"NOV 03 // 08:50", title:"UV Boardwalk Droplet Chemistry", text:"Bioluminescent cyan droplets glowing along the boardwalk planks lack petroleum hydrocarbons — ruling out ordinary diesel or boat-oil runoff." },
-    { id:"pc_uv_hand", cat:"lab", caseId:"mire", date:"NOV 03 // 09:15", title:"Boathouse Wall UV Residue Smudge", text:"Four elongated glowing contact smears positioned beside the dock doorway, matching the cold-light cyan trace recovered on the rotting boardwalk planks." },
+    { id:"pc_uv_hand", cat:"lab", caseId:"mire", date:"NOV 03 // 09:15", title:"Boathouse Door Plank UV Drag Streak", text:"Four vertical wet drag streaks fluorescing pale cyan down the vertical sliding door planks, matching the non-petroleum bioluminescent droplets on the rotting boardwalk." },
     { id:"pc_hallway", cat:"dispatch", caseId:"mire", date:"NOV 03 // 06:30", title:"Missing Hunters' Vehicle Note", text:"Blue pickup belonging to both vanished duck hunters remains parked behind Last Light Diner; keys secured by Marge Delaney so the county wouldn't tow the vehicle away." },
     { id:"pc_boat", cat:"lab", caseId:"mire", date:"NOV 03 // 07:20", title:"Mooring Rope Break Check (Decoy Check)", text:"Uneven frayed hemp fibers indicate advanced salt-water rot snapping against the iron cleat during tidal surge — unrelated to foul play or lights." },
     { id:"pc_oil", cat:"lab", caseId:"mire", date:"NOV 03 // 07:45", title:"Kerosene Lamp Residue (Decoy Check)", text:"Empty yellow-flame hurricane lamp containing trace paraffin oil. Spectrum is warm orange (~2200K), ruling out any connection to the cold 482 nm cyan spheres." },
@@ -2793,8 +2793,8 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
     { id:"pc_sawdust", cat:"lab", caseId:"caller", date:"NOV 11 // 08:30", title:"Fresh Boot Tread Over Sawdust", text:"Size-12 tread pattern pressed into undisturbed sawdust leading directly to the Bluetooth speaker bracket at roughly 01:28 AM." },
     { id:"pc_boards", cat:"archive", caseId:"caller", date:"OCT 19 // 1998", title:"Cassette Fragment — Thomas Bell Voice Sample", text:"Micro-cassette wedged beneath loose bridge floorboards contains a short cough matching archived 1998 audio recordings of missing local Thomas Bell." },
     { id:"pc_mouth", cat:"lab", caseId:"caller", date:"NOV 11 // 09:05", title:"Acoustic Comparison: 17-Second Delayed Echo", text:"Waveform analysis confirms the Bluetooth speaker burst at 01:40:12 AM was answered 17 seconds later by an unrecorded live vocal tremor deeper inside the creek fog." },
-    { id:"pc_uv_dust", cat:"lab", caseId:"caller", date:"NOV 11 // 09:40", title:"UV Acoustic Residue Ring (Mill Timber)", text:"Faint violet fluorescing ring embedded into timber grain beside the circular saw mount — concentrated directly at the peak resonance node." },
-    { id:"pc_uv_sym", cat:"archive", caseId:"caller", date:"JUL 02 // 1976", title:"Covered Bridge Paint-Layer Survey", text:"County bridge repaint occurred in 1976. UV-reactive glyph visible under blacklight lies beneath the original primer coat — predating modern vandalism by decades." },
+    { id:"pc_uv_dust", cat:"lab", caseId:"caller", date:"NOV 11 // 09:40", title:"UV Mineral/Mildew Residue (Mill Pillar)", text:"Mottled violet fluorescing condensation and bleached mineral smear embedded along the dark vertical timber wall pillar inside the mill." },
+    { id:"pc_uv_sym", cat:"archive", caseId:"caller", date:"JUL 02 // 1976", title:"Covered Bridge Paint-Layer Survey", text:"County bridge repaint occurred in 1976. Organic UV-reactive biological/resin drip stain soaked into the vertical interior planks lies beneath the original primer coat — predating modern vandalism by decades." },
     { id:"pc_reel", cat:"lab", caseId:"caller", date:"NOV 11 // 10:15", title:"Dual-Track Voiceprint Separation", text:"Arthur Graves's filtered reel cleanly separates compressed digital speaker playback (left channel) from a living, organic vocal tremor (right channel)." },
     { id:"pc_corkboard", cat:"archive", caseId:"caller", date:"NOV 08 // 1976", title:"1976 Mill Sawyer Incident File", text:"Fifty-year-old sheriff log reports night sawyers hearing a familiar voice calling their names from the covered bridge mouth — 17-second echo pattern noted verbatim." },
     { id:"pc_chute", cat:"lab", caseId:"caller", date:"NOV 11 // 07:10", title:"Dropped Flashlight Inspection (Decoy Check)", text:"Standard ranger-issue flashlight dropped by the fleeing night watchman. Scuffs confirm panic drop only, not who rigged the mill audio." },
@@ -3697,39 +3697,180 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
     if (document.getElementById("screen-explore").classList.contains("active")) sizePanorama();
   }
 
+  /* ---------------- FUTURE JUMPSCARE HOOK (DISABLED BY DEFAULT) ---------------- */
+  const SCARE_CONFIG = { enabled: false, cooldownMs: 45000, lastTriggered: 0 };
+  function triggerScare(kind = "flicker") {
+    if (!SCARE_CONFIG.enabled) return false;
+    const now = Date.now();
+    if (now - SCARE_CONFIG.lastTriggered < SCARE_CONFIG.cooldownMs) return false;
+    SCARE_CONFIG.lastTriggered = now;
+    // Future scare plug-in point (flash/shake/audio burst) — intentionally inert when disabled
+    const vpEl = document.getElementById("pano-viewport");
+    if (vpEl && kind === "flicker") {
+      vpEl.style.transition = "filter 90ms ease";
+      vpEl.style.filter = "brightness(1.45) contrast(1.25)";
+      setTimeout(() => { vpEl.style.filter = ""; }, 110);
+    }
+    return true;
+  }
+  window.HOLLOW_PINES_SCARE = { config: SCARE_CONFIG, trigger: triggerScare };
+
+  /* ---------------- LIVE ATMOSPHERIC SCENE FX ENGINE (PAN-SYNCED, 60FPS LIGHT) ---------------- */
+  const fxParticles = Array.from({ length: 42 }, (_, i) => ({
+    x: (i * 197) % 800,
+    y: (i * 131) % 450,
+    r: 0.7 + (i % 4) * 0.48,
+    spd: 0.14 + (i % 5) * 0.09,
+    ph: i * 1.37
+  }));
+
   function drawSceneFXOn(ctx, sceneId) {
-    const w = 800, h = 450, flk = 0.86 + 0.14 * Math.sin(fxTime * 6.1) * Math.cos(fxTime * 2.5);
+    const w = 800, h = 450;
+    const flk = 0.85 + 0.15 * Math.sin(fxTime * 5.8) * Math.cos(fxTime * 2.3);
+    const breath = 0.5 + 0.5 * Math.sin(fxTime * 0.65);
+    const panShift = (typeof panCurrent === "number" ? (panCurrent - 50) : 0) * 0.35;
     ctx.clearRect(0, 0, w, h);
-    const glow = (x, y, r, a) => {
+
+    const glow = (x, y, r, a, rgb = "255,214,138", outer = "226,152,62") => {
       const g = ctx.createRadialGradient(x, y, 2, x, y, r);
-      g.addColorStop(0, `rgba(255,214,138,${a})`); g.addColorStop(0.45, `rgba(226,152,62,${a*0.4})`); g.addColorStop(1, "rgba(226,152,62,0)");
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      g.addColorStop(0, `rgba(${rgb},${a})`);
+      g.addColorStop(0.45, `rgba(${outer},${a * 0.38})`);
+      g.addColorStop(1, `rgba(${outer},0)`);
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
     };
-    const mist = (yF, a) => {
-      for (let i = 0; i < 3; i++) {
-        const mx = ((fxTime * 0.015 + i * 0.42) % 1.4 - 0.2) * w;
-        const g = ctx.createRadialGradient(mx, yF * h, 10, mx, yF * h, 220);
-        g.addColorStop(0, `rgba(116,146,142,${a})`); g.addColorStop(1, "rgba(116,146,142,0)");
-        ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(mx, yF * h, 220, 62, 0, 0, Math.PI * 2); ctx.fill();
+
+    const mistBank = (yF, a, speed, rgb = "128,154,148", scale = 235) => {
+      for (let i = 0; i < 4; i++) {
+        const mx = (((fxTime * speed + i * 0.34) % 1.48) - 0.24) * w + panShift * (0.25 + i * 0.12);
+        const my = yF * h + Math.sin(fxTime * 0.35 + i * 1.7) * 6;
+        const g = ctx.createRadialGradient(mx, my, 12, mx, my, scale);
+        g.addColorStop(0, `rgba(${rgb},${a})`);
+        g.addColorStop(1, `rgba(${rgb},0)`);
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.ellipse(mx, my, scale, 56 + (i % 2) * 14, 0, 0, Math.PI * 2); ctx.fill();
       }
     };
-    if (sceneId === "clearing") { mist(0.62, 0.16); glow(w * 0.53, h * 0.75, 115 * flk, 0.34 * flk); }
-    else if (sceneId === "station") { glow(w * 0.47, h * 0.52, 160 * flk, 0.28 * flk); }
-    else if (sceneId === "bog") {
-      mist(0.50, 0.18);
+
+    const rainStreaks = (count, a, slant = 1.6) => {
+      ctx.strokeStyle = `rgba(182,206,214,${a})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let i = 0; i < count; i++) {
+        const p = fxParticles[i];
+        const rx = ((p.x + fxTime * 48 * slant + i * 17) % (w + 60)) - 30;
+        const ry = ((p.y + fxTime * 310 + i * 31) % (h + 40)) - 20;
+        ctx.moveTo(rx, ry);
+        ctx.lineTo(rx - 5 * slant, ry + 16);
+      }
+      ctx.stroke();
+    };
+
+    const spores = (count, rgb, a, driftUp = true) => {
+      for (let i = 0; i < count; i++) {
+        const p = fxParticles[i];
+        const px = (p.x + Math.sin(fxTime * 0.7 + p.ph) * 18 + fxTime * (driftUp ? 4 : 9)) % w;
+        const py = driftUp
+          ? (h - ((p.y + fxTime * (8 + p.spd * 22)) % h))
+          : ((p.y + fxTime * (6 + p.spd * 12)) % h);
+        const tw = 0.45 + 0.55 * Math.sin(fxTime * 2.1 + p.ph);
+        ctx.fillStyle = `rgba(${rgb},${(a * tw).toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(px, py, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+    };
+
+    const edgeSway = (a = 0.24) => {
+      const sw = Math.sin(fxTime * 0.9) * 8;
+      ctx.fillStyle = `rgba(4,7,6,${a})`;
+      ctx.beginPath();
+      ctx.moveTo(0, 0); ctx.lineTo(42 + sw, 0); ctx.quadraticCurveTo(18 - sw * 0.5, h * 0.45, 28 + sw * 0.4, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(w, 0); ctx.lineTo(w - 38 + sw * 0.6, 0); ctx.quadraticCurveTo(w - 16 + sw, h * 0.5, w - 26 - sw * 0.4, h); ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
+    };
+
+    const waterRipples = (yStart, ySpan, count, a) => {
+      ctx.lineWidth = 1;
+      for (let i = 0; i < count; i++) {
+        const ry = yStart + ((i * 23) % ySpan);
+        const rx = ((i * 157 + Math.sin(fxTime * 0.5 + i) * 26) % (w - 90)) + 45;
+        const rw = 26 + 18 * Math.sin(fxTime * 1.4 + i * 1.9);
+        ctx.strokeStyle = `rgba(148,214,210,${(a * (0.4 + 0.6 * Math.abs(Math.sin(fxTime * 1.1 + i)))).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(rx - rw, ry); ctx.quadraticCurveTo(rx, ry + Math.sin(fxTime * 2.2 + i) * 2.2, rx + rw, ry);
+        ctx.stroke();
+      }
+    };
+
+    if (sceneId === "clearing") {
+      mistBank(0.56, 0.14, 0.011, "118,142,140", 240);
+      mistBank(0.76, 0.11, 0.016, "98,124,122", 210);
+      // Fire tower distant warning beacon pulse
+      const bp = Math.pow(Math.max(0, Math.sin(fxTime * 1.35)), 6);
+      if (bp > 0.04) glow(w * 0.37, h * 0.16, 48 + bp * 26, 0.42 * bp, "255,112,86", "190,42,32");
+      // Camp lantern warm breathing glow
+      glow(w * 0.525, h * 0.74, 112 * flk, 0.30 * flk);
+      spores(18, "228,212,172", 0.24, true);
+      edgeSway(0.22);
+    } else if (sceneId === "station") {
+      glow(w * 0.47, h * 0.52, 165 * flk, 0.27 * flk);
+      // Subtle rain streaking across far window glass
+      ctx.save(); ctx.beginPath(); ctx.rect(w * 0.72, h * 0.08, w * 0.25, h * 0.50); ctx.clip();
+      rainStreaks(14, 0.20, 1.3); ctx.restore();
+      spores(16, "234,208,162", 0.18, false);
+    } else if (sceneId === "bog") {
+      mistBank(0.46, 0.17, 0.014, "108,148,144", 250);
+      mistBank(0.70, 0.12, 0.020, "88,132,126", 200);
       [[0.44,0.34,0],[0.61,0.30,2.1],[0.80,0.29,4.2]].forEach(([bx,by,ph]) => {
-        const wx = (bx + Math.sin(fxTime * 0.55 + ph) * 0.02) * w, wy = (by + Math.cos(fxTime * 0.7 + ph) * 0.02) * h;
-        const wp = 0.65 + 0.35 * Math.sin(fxTime * 2.4 + ph);
-        const g = ctx.createRadialGradient(wx, wy, 2, wx, wy, 48 * wp);
-        g.addColorStop(0, `rgba(206,255,245,${0.55*wp})`); g.addColorStop(1, "rgba(92,224,200,0)");
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(wx, wy, 48 * wp, 0, Math.PI * 2); ctx.fill();
+        const wx = (bx + Math.sin(fxTime * 0.52 + ph) * 0.018) * w;
+        const wy = (by + Math.cos(fxTime * 0.65 + ph) * 0.018) * h;
+        const wp = 0.65 + 0.35 * Math.sin(fxTime * 2.3 + ph);
+        glow(wx, wy, 48 * wp, 0.48 * wp, "202,255,244", "72,216,196");
       });
-      glow(w * 0.57, h * 0.81, 90 * flk, 0.34 * flk);
-    } else if (sceneId === "boathouse") { mist(0.58, 0.18); glow(w * (0.345 + Math.sin(fxTime * 1.1) * 0.008), h * 0.31, 145 * flk, 0.3 * flk); }
-    else if (sceneId === "diner") { glow(w * 0.26, h * 0.29, 110 * flk, 0.24 * flk); glow(w * 0.83, h * 0.20, 120 * flk, 0.24 * flk); }
-    else if (sceneId === "mill") { mist(0.76, 0.16); glow(w * 0.63, h * 0.28, 155 * flk, 0.32 * flk); }
-    else if (sceneId === "bridge") { mist(0.50, 0.24); glow(w * (0.525 + Math.sin(fxTime * 1.1) * 0.012), h * 0.29, 175 * flk, 0.34 * flk); }
-    else if (sceneId === "archive") { glow(w * 0.62, h * 0.56, 165 * flk, 0.3 * flk); }
+      waterRipples(h * 0.58, h * 0.32, 11, 0.18);
+      glow(w * 0.57, h * 0.81, 90 * flk, 0.32 * flk);
+      spores(22, "148,242,226", 0.26, true);
+      edgeSway(0.20);
+    } else if (sceneId === "boathouse") {
+      mistBank(0.56, 0.16, 0.013, "112,142,146", 220);
+      const lx = w * (0.345 + Math.sin(fxTime * 1.15) * 0.009);
+      glow(lx, h * 0.31, 148 * flk, 0.30 * flk);
+      waterRipples(h * 0.72, h * 0.22, 9, 0.22);
+      ctx.save(); ctx.beginPath(); ctx.rect(w * 0.69, h * 0.28, w * 0.22, h * 0.55); ctx.clip();
+      rainStreaks(16, 0.16, 1.4); ctx.restore();
+      spores(16, "218,204,174", 0.20, false);
+    } else if (sceneId === "diner") {
+      // Subtle neon / fluorescent buzz flicker
+      const buzz = Math.sin(fxTime * 17.3) > 0.92 ? 0.55 : 1.0;
+      glow(w * 0.26, h * 0.29, 116 * flk, 0.24 * flk * buzz, "255,134,116", "218,74,64");
+      glow(w * 0.83, h * 0.20, 128 * flk, 0.23 * flk, "255,222,164", "222,168,84");
+      ctx.save(); ctx.beginPath(); ctx.rect(0, h * 0.04, w * 0.28, h * 0.52); ctx.clip();
+      rainStreaks(14, 0.18, 1.2); ctx.restore();
+      spores(14, "244,218,176", 0.16, false);
+    } else if (sceneId === "mill") {
+      mistBank(0.74, 0.16, 0.012, "128,136,132", 240);
+      glow(w * 0.63, h * 0.28, 158 * flk, 0.30 * flk);
+      spores(24, "222,202,166", 0.24, false);
+      edgeSway(0.16);
+    } else if (sceneId === "bridge") {
+      mistBank(0.50, 0.22, 0.015, "120,148,150", 260);
+      mistBank(0.68, 0.12, 0.022, "96,124,128", 190);
+      const bx = w * (0.525 + Math.sin(fxTime * 1.1) * 0.012);
+      glow(bx, h * 0.29, 178 * flk, 0.34 * flk);
+      rainStreaks(12, 0.10, 1.5);
+      spores(16, "214,224,220", 0.18, true);
+      edgeSway(0.24);
+    } else if (sceneId === "archive") {
+      glow(w * 0.62, h * 0.56, 168 * flk, 0.29 * flk);
+      spores(20, "238,214,166", 0.22, false);
+    }
+
+    // Subtle ambient breathing vignette frame
+    const vigA = 0.18 + breath * 0.08;
+    const vg = ctx.createRadialGradient(w * 0.5, h * 0.5, w * 0.28, w * 0.5, h * 0.5, w * 0.68);
+    vg.addColorStop(0, "rgba(0,0,0,0)");
+    vg.addColorStop(1, `rgba(4,6,7,${vigA.toFixed(3)})`);
+    ctx.fillStyle = vg;
+    ctx.fillRect(0, 0, w, h);
   }
 
   function loop() {
