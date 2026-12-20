@@ -1,0 +1,25 @@
+{
+  "name": "Hollow Pines",
+  "short_name": "Hollow Pines",
+  "description": "Pacific Northwest paranormal cryptid detective mystery \u2014 360\u00b0 panoramic scenes, forensic tool bag, and RPG interviews.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0d1112",
+  "theme_color": "#0d1112",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
