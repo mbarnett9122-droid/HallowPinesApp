@@ -994,7 +994,7 @@
   <div class="splash-stage" id="splash-stage">
     <canvas id="splash-canvas" width="512" height="512"></canvas>
   </div>
-  <span class="build-badge">BUILD v9.8</span>
+  <span class="build-badge">BUILD v9.9</span>
   <button class="splash-skip" id="splash-skip-btn" type="button">Skip &rarr;</button>
 </div>
 
@@ -1009,7 +1009,7 @@
   <div class="board-wrap">
     <div class="board-header">
       <div>
-        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v9.8</div>
+        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v9.9</div>
         <h1 class="title">HOLLOW PINES</h1>
         <p class="subtitle">
           Investigate seamless 360° panoramic crime scenes, cross-reference archived records on the <strong>Field PC</strong>, scrub found-footage <strong>Video Evidence</strong>, and expose lies across three standalone cryptid cases.
@@ -1030,7 +1030,7 @@
     </div>
 
     <div class="case-grid" id="case-grid"></div>
-    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v9.8</div>
+    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v9.9</div>
   </div>
 </section>
 
@@ -1613,16 +1613,16 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
         logbook: { scene:"station", spot:"logbook", kind:"key",     emf:0.2, mic:0.1, name:"Altered Patrol Logbook", desc:"White-out covers 02:00–02:30. Under light: 'R4 gate locked. Truck at clearing 02:07 AM.'" },
         boots:   { scene:"station", spot:"boots",   kind:"key",     emf:0.2, mic:0.1, name:"Clay-Caked Ranger Boots", desc:"Size-12 boots drying under the window, crusted with pale red clay unique to Fire Tower Clearing." },
         locker:  { scene:"station", spot:"locker",  kind:"key",     emf:0.3, mic:0.1, name:"Timber Check & Graves Note", desc:"Hush-money stubs inside Hal's locker plus a note from Arthur warning about 18.9 Hz." },
-        lantern: { scene:"clearing",spot:"lantern", kind:"key",     emf:0.3, mic:0.2, name:"Lantern with Clipped Filter Sheet", desc:"A tinted amber plastic lighting filter sheet is clipped and taped inside the brass lantern cage, scorched near the top vent—clearly rigged by hand to cast an eerie glow, not accidental debris." },
+        lantern: { scene:"clearing",spot:"lantern", kind:"key",     emf:0.3, mic:0.2, name:"Soot-Darkened Camp Lantern", desc:"A brass-framed camp lantern resting upright on the wet ground, soot smudging the inside of the glass chimney. Still faintly warm to the touch—someone set it down intentionally before leaving." },
         tower:   { scene:"clearing",spot:"tower",   kind:"key",     emf:0.6, mic:0.4, name:"Sub-Hatch #4 Padlock", desc:"An old steel hatch beneath the tower stairs, bolted tightly from the INSIDE." },
-        radio:   { scene:"station", spot:"radio",   kind:"key",     emf:0.5, mic:0.9, name:"Manually Tripped Breaker & 18.9 Hz Hum", desc:"Zero lightning scorch on the Sector 4 breaker switch—it was clicked off by hand at 02:06. The Audio Mic picks up a steady 18.9 Hz sub-audible carrier hum through the dead line." },
-        uv_rune: { scene:"clearing",spot:"uv_rune", kind:"key",     uv:true, emf:0.95, mic:0.7, name:"High UV Sap & Claw Gouges", desc:"Invisible in normal light: fresh pine resin glowing violet around parallel gouges carved nine feet up the cedar trunk—too high for any human decoy rig." },
-        uv_print:{ scene:"station", spot:"uv_print",kind:"key",     uv:true, emf:0.9, mic:0.4, name:"UV Resin Palm Print", desc:"Invisible under flashlight: a partial handprint transferred onto the floorboards beneath Hal's desk, carrying the same pale violet-fluorescing cedar resin from Fire Tower Clearing." },
+        radio:   { scene:"station", spot:"radio",   kind:"key",     emf:0.5, mic:0.9, name:"VHF Base Radio & Breaker", desc:"The Sector 4 two-way VHF base radio sits dead with the breaker clicked cleanly off by hand—zero lightning scorch marks. The Audio Mic picks up a steady 18.9 Hz hum." },
+        uv_rune: { scene:"clearing",spot:"uv_rune", kind:"key",     uv:true, emf:0.95, mic:0.7, name:"High UV Pine-Resin Scrape", desc:"Invisible in white light: fresh pine resin glowing faintly violet along parallel bark scrapes high on the cedar trunk—well above normal human reach." },
+        uv_print:{ scene:"station", spot:"uv_print",kind:"key",     uv:true, emf:0.9, mic:0.4, name:"UV Floorboard Palm Print", desc:"Invisible under flashlight: a partial palm print glowing faintly violet on the floorboards beneath the desk, carrying dried pine resin matching Fire Tower Clearing." },
         vid_stag:{ scene:"clearing",spot:"vid",     kind:"key",     vid:true, name:"CAM-04 Trail-Cam Frame (02:14:07 AM)", desc:"Flagged trail-cam frame showing a towering nine-foot antlered figure standing dead still between the pines — far taller than Arthur's 6-foot decoy rig." },
         pc_lead_disp:{ scene:"station", spot:"pc",  kind:"key",     pc:true,  name:"Weather Dispatch Contradiction", desc:"Official county weather log confirms zero lightning on Oct 27 — proving Hal flipped the Sector 4 breaker manually." },
         pc_lead_1998:{ scene:"station", spot:"pc",  kind:"key",     pc:true,  name:"1998 Gazette Clipping", desc:"Proves Thomas Bell carried a duplicate key to Sub-Hatch #4 — explaining how Elena could lock it from inside." },
-        tent:    { scene:"clearing",spot:"tent",    kind:"herring", emf:0.1, mic:0.1, name:"Ripped Tent Flap", desc:"A straight vertical tear running up from the aluminum grommet—matches a wind-snapped tent pole tearing the nylon seam, not claws." },
-        tracks:  { scene:"clearing",spot:"tracks",  kind:"herring", emf:0.15,mic:0.1, name:"Deep Cloven Hoof Tracks", desc:"Heavy split-hoof prints pressed into soft red clay. Matches a startled bull elk stride—though two prints near the solid cedar bank stop cleanly in undisturbed moss." }
+        tent:    { scene:"clearing",spot:"tent",    kind:"herring", emf:0.1, mic:0.1, name:"Torn Canvas Tent Flap", desc:"A straight vertical tear along the canvas seam starting at the grommet and cord—consistent with a tent pole snapping under heavy wind, not claws." },
+        tracks:  { scene:"clearing",spot:"tracks",  kind:"herring", emf:0.15,mic:0.1, name:"Clay Trail Hoof Tracks", desc:"Heavy split-hoof impressions pressed deep into the muddy trail. Stride matches a startled Roosevelt bull elk—though two prints near the cedar bank end abruptly in undisturbed moss." }
       },
       suspects:{
         hal:{
@@ -1707,13 +1707,13 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
       items:{
         register:{ scene:"diner",    spot:"register", kind:"key",     emf:0.15, mic:0.1, name:"01:15 AM Hauling Slip", desc:"Signed 'H.M.' authorizing off-hours solvent hauling past South Gate." },
         tackle:  { scene:"boathouse",spot:"tackle",   kind:"key",     emf:0.2,  mic:0.1, name:"Contractor Check Stub", desc:"Disposal checks payable straight to Hal Miller inside the rusty tackle box." },
-        lights:  { scene:"bog",      spot:"lights",   kind:"key",     emf:0.9,  mic:0.65,name:"Unexplained Cold Spot & 482 nm Glow", desc:"Over open water where no flares burn: a sharp temperature drop and pale cyan 482 nm luminescence drifting steadily into the coastal headwind with zero smoke or heat." },
+        lights:  { scene:"bog",      spot:"lights",   kind:"key",     emf:0.9,  mic:0.65,name:"Distant Marsh Light & Cold Spot", desc:"Pale cool cyan phosphorescence hanging low over open peat water with zero visible smoke or heat, moving steadily against the coastal breeze." },
         uv_sap:  { scene:"bog",      spot:"uv_sap",   kind:"key",     uv:true,  emf:0.95, mic:0.6, name:"UV Bioluminescent Trail", desc:"Hidden under UV light: glowing cyan droplets leading off the rotting planks—not diesel runoff." },
         uv_hand: { scene:"boathouse",spot:"uv_hand",  kind:"key",     uv:true,  emf:0.88, mic:0.4, name:"UV Frost Wall Smudge", desc:"Four elongated glowing prints pressed on the boathouse wall right beside the dock door." },
         hallway: { scene:"diner",    spot:"hallway",  kind:"key",     emf:0.1,  mic:0.1, name:"Hunters' Pickup Keys", desc:"Hidden on a brass nail in the dark back hallway." },
         vid_mire:{ scene:"bog",      spot:"vid",      kind:"key",     vid:true,  name:"Dock Cam Clip (01:17:12 AM)", desc:"Flagged night-vision clip proving three heatless cyan orbs drifted dead against the coastal wind right past the sunken rowboat." },
         pc_lead_gate:{ scene:"diner",spot:"pc",       kind:"key",     pc:true,   name:"South Gate Sensor Log", desc:"Proves Badge Key #04 opened South Gate for the flatbed at 01:15 AM." },
-        boat:    { scene:"bog",      spot:"boat",     kind:"herring", emf:0.15, mic:0.1, name:"Frayed Rowboat Mooring Rope", desc:"Waterlogged hemp rope pulled apart in uneven wet strands—looks like salt rot snapping against the cleat during high tide, not a knife cut." },
+        boat:    { scene:"bog",      spot:"boat",     kind:"herring", emf:0.15, mic:0.1, name:"Half-Submerged Rowboat Rope", desc:"Waterlogged hemp mooring rope pulled apart in frayed wet strands beside the splintered oarlock—consistent with salt rot snapping during high tide." },
         oil:     { scene:"boathouse",spot:"oil",      kind:"herring", emf:0.1,  mic:0.1, name:"Empty Kerosene Lamp", desc:"Ordinary yellow-flame oil lamp, unrelated to cyan glow." }
       },
       suspects:{
@@ -1790,10 +1790,10 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
         goLabel:"Enter 360° Scene →"
       },
       items:{
-        saw:      { scene:"mill",   spot:"saw",      kind:"key",     emf:0.3, mic:0.9, name:"Hidden Bluetooth Speaker", desc:"Weatherproof unit clamped behind the circular saw—paired to a ranger tablet." },
+        saw:      { scene:"mill",   spot:"saw",      kind:"key",     emf:0.3, mic:0.9, name:"Rusted Circular Saw & Bracket", desc:"Rusted circular saw blade teeth beside the main frame. Clamped into the shadow behind the steel guard sits a compact weatherproof Bluetooth speaker wired to a dead battery pack." },
         sawdust:  { scene:"mill",   spot:"sawdust",  kind:"key",     emf:0.2, mic:0.2, name:"01:28 AM Boot Tread", desc:"Fresh disturbed sawdust leading straight to the speaker." },
-        boards:   { scene:"bridge", spot:"boards",   kind:"key",     emf:0.5, mic:0.75,name:"1998 Tape Fragment", desc:"Wedged beneath broken floorboards: a cassette capturing Thomas Bell's exact cough." },
-        mouth:    { scene:"bridge", spot:"mouth",    kind:"key",     emf:0.85,mic:0.98,name:"Double-Echo Waveform", desc:"Speaker loop at 01:40:12 answered 17s later by an unrecorded live voice deeper in the fog." },
+        boards:   { scene:"bridge", spot:"boards",   kind:"key",     emf:0.5, mic:0.75,name:"Broken Bridge Planks", desc:"Weathered cedar floorboards cracked above the creek water below. Wedged tightly beneath the splintered plank edge lies a warped micro-cassette shell." },
+        mouth:    { scene:"bridge", spot:"mouth",    kind:"key",     emf:0.85,mic:0.98,name:"Covered Bridge Fog Exit", desc:"Dense creek fog pooling at the far timber opening. The Audio Mic records a delayed acoustic bounce answering back 17 seconds after the initial sound." },
         uv_dust:  { scene:"mill",   spot:"uv_dust",  kind:"key",     uv:true, emf:0.92,mic:0.8, name:"UV Acoustic Residue Ring", desc:"Glowing faint violet ring burned directly into the timber beside the saw." },
         uv_sym:   { scene:"bridge", spot:"uv_sym",   kind:"key",     uv:true, emf:0.96,mic:0.92,name:"UV Bridge Beam Glyph", desc:"Concealed mark glowing under blacklight—older than the bridge's 1976 repaint." },
         reel:     { scene:"archive",spot:"reel",     kind:"key",     emf:0.6, mic:0.95,name:"Filtered Voiceprint Reel", desc:"Separates digital playback left from a living vocal tremor right." },
@@ -1801,7 +1801,7 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
         vid_caller:{ scene:"mill",  spot:"vid",      kind:"key",     vid:true, name:"Mill CCTV Loop (01:40:12 AM)", desc:"Flagged security-cam clip showing a digital speaker spike at 01:40:12 followed by a second unrecorded acoustic tremor answering from the fog." },
         pc_lead_1976:{ scene:"archive",spot:"pc",    kind:"key",     pc:true,  name:"1976 Mill Echo Archive", desc:"Documents the exact 17-second delayed echo decades before modern Bluetooth speakers existed." },
         chute:    { scene:"mill",   spot:"chute",    kind:"herring", emf:0.1, mic:0.1, name:"Dropped Flashlight", desc:"Proves panic, not who rigged the audio." },
-        claws:    { scene:"bridge", spot:"claws",    kind:"herring", emf:0.2, mic:0.1, name:"Weathered Old Beam Gouges", desc:"Deep scratches high on the timber beam, darkened with oxidized sap and dust—definitely years old, unrelated to last night's disturbance." }
+        claws:    { scene:"bridge", spot:"claws",    kind:"herring", emf:0.2, mic:0.1, name:"Carved Wall Timber Gouges", desc:"Deep diagonal gouges cut into the left interior timber wall. Oxidized sap and dust inside the grooves confirm they are years old—not from last night." }
       },
       suspects:{
         hal:{
@@ -1873,13 +1873,13 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
   };
 
   try {
-    const raw = localStorage.getItem("hollow_pines_v9_8");
+    const raw = localStorage.getItem("hollow_pines_v9_9");
     if (raw) {
       const p = JSON.parse(raw);
       if (p.cases) ["stag","mire","caller"].forEach(k => { if (p.cases[k]) state.cases[k] = { ...defaultCS(CASES[k]), ...p.cases[k] }; });
     }
   } catch (_) {}
-  function save() { try { localStorage.setItem("hollow_pines_v9_8", JSON.stringify({ cases: state.cases })); } catch (_) {} }
+  function save() { try { localStorage.setItem("hollow_pines_v9_9", JSON.stringify({ cases: state.cases })); } catch (_) {} }
   const curC = () => CASES[state.caseId];
   const curS = () => state.cases[state.caseId];
 
@@ -2109,9 +2109,9 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
     document.getElementById("board-cole-img").src = ASSETS.portrait_cole;
     const closed = Object.values(state.cases).filter(x => x.status !== "unsolved").length;
     const trues = Object.values(state.cases).filter(x => x.status === "true").length;
-    document.getElementById("st-closed-vf").textContent = `${closed}/3`;
+    const _sc = document.getElementById("st-closed"); if(_sc) _sc.textContent = `${closed}/3`;
     const closedCnt = Object.values(state.cases).filter(cs => cs.status === "true" || cs.status === "closed").length;
-    const scEl = document.getElementById("st-closed"); if (scEl) scEl.textContent = String(closedCnt);
+    const scEl = document.getElementById("st-closed-vf"); if (scEl) scEl.textContent = String(closedCnt);
 
     const grid = document.getElementById("case-grid");
     grid.innerHTML = Object.values(CASES).map(c => {
@@ -2762,7 +2762,7 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
     { id:"pc_logbook", cat:"dispatch", caseId:"stag", date:"OCT 27 // 02:30", title:"Ranger Patrol Ledger — White-Out Audit", text:"County audit flags manual correction fluid over the 02:00–02:30 AM entry of Ranger Hal Miller's Sector 4 ledger. Underlying ink confirms R4 gate lock bypassed at 02:07 AM." },
     { id:"pc_boots", cat:"lab", caseId:"stag", date:"OCT 27 // 07:10", title:"Soil Sample: Red Clay Comparison", text:"Mineralogy matches size-12 boot treads drying inside the Ranger Station directly to the wet clay apron beneath Fire Tower Clearing — unique iron-oxide signature in Sector 4." },
     { id:"pc_locker", cat:"dispatch", caseId:"stag", date:"OCT 24 // 16:40", title:"Timber Consulting Stipend Stubs", text:"Two unfiled contractor checks paid toward Sector 4 patrol oversight, clipped beside a handwritten warning from Arthur Graves noting 18.9 Hz infrasound rolling off the ridge." },
-    { id:"pc_lantern", cat:"lab", caseId:"stag", date:"OCT 27 // 08:20", title:"Lighting Filter Sheet & Adhesive Residue", text:"Amber tinted plastic filter sheet recovered inside a brass lantern cage. Scorch marks along the top vent and tape glue confirm deliberate hand installation — hoax staging." },
+    { id:"pc_lantern", cat:"lab", caseId:"stag", date:"OCT 27 // 08:20", title:"Camp Lantern Soot & Fuel Inspection", text:"Standard brass oil camp lantern left upright near the clearing edge. Heavy soot along the inner glass confirms hours of steady burning; wick residue matches ordinary store-bought kerosene." },
     { id:"pc_tower", cat:"archive", caseId:"stag", date:"MAY 14 // 1998", title:"Sub-Hatch #4 Shelter Maintenance Sheet", text:"Steel service hatch beneath Fire Tower 4 locks from both sides using a heavy brass cylinder key. Last duplicate recorded on the 1998 Thomas Bell inventory." },
     { id:"pc_radio", cat:"dispatch", caseId:"stag", date:"OCT 27 // 02:06", title:"Sector 4 Repeater Fault Telemetry", text:"No lightning surge detected on County Grid Monitor. Breaker switch registered clean manual disconnect at 02:06 AM, leaving a faint 18.9 Hz carrier hum on the dead line." },
     { id:"pc_uv_rune", cat:"lab", caseId:"stag", date:"OCT 27 // 09:05", title:"UV Bark Resin & Height Measurement", text:"Parallel gouges measured 9 ft 2 in above ground on cedar trunk — exceeding Arthur Graves's tallest 6 ft decoy rig. Violet fluorescence indicates oxidized pitch mixed with unindexed sap." },
@@ -3402,8 +3402,11 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
     const imgSrc = scene ? scene.img : c.thumb;
     const cx = sp ? (sp.x + sp.w / 2) : 50;
     const cy = sp ? (sp.y + sp.h / 2) : 50;
-    const bgPos = `${cx.toFixed(1)}% ${cy.toFixed(1)}%`;
-    const bgSize = large ? "220%" : "260%";
+    // Exact tight object-centered crop computed directly from hotspot box (x, y, w, h)
+    const spanW = sp ? Math.max(14, sp.w * 1.45) : 40;
+    const scalePct = Math.max(145, Math.min(360, Math.round((100 / spanW) * 100)));
+    const bgPos = `${Math.max(0, Math.min(100, cx)).toFixed(1)}% ${Math.max(0, Math.min(100, cy)).toFixed(1)}%`;
+    const bgSize = `${large ? Math.round(scalePct * 0.90) : scalePct}% auto`;
 
     let chip = "";
     if (cl.uv) chip = `<div class="ev-thumb-chip uv">${uvOn ? "UV ACTIVE" : "NORMAL LIGHT"}</div>`;
@@ -3536,8 +3539,8 @@ const ASSETS = {"scene_clearing":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
     const evCount = cs.clues.length;
     const suspectName = (c.suspects[cs.accuse] && c.suspects[cs.accuse].name) || "no one definitive";
     if (c.id === "stag") {
-      if (key === "true") return `I pulled the county seal on this one at dawn. Hal Miller tried to bury Elena's disappearance under a fake lightning outage and timber hush money — his altered ledger and size-12 clay boots nailed that lie shut. But the amber lighting filter was only half the story. Between the UV claw gouges nine feet up that cedar and the trail-cam frame I'm keeping out of court, something real walked Ridge 4 that night. Elena's alive inside Sub-Hatch #4, and I'm signing this one TRUE — unexplained. (${evCount} clues logged, ${score}/100.)`;
-      if (key === "hoax") return `I filed Case 01 as a staged prank — lighting filters, old stories, and panicked elk tracks. Part of me still wants to believe that's all it was, even with ${evCount} pieces of evidence sitting on my desk. If that dead repeater kicks back up at 02:14 AM, I'm going to regret closing this folder as FALSE. (${score}/100.)`;
+      if (key === "true") return `I pulled the county seal on this one at dawn. Hal Miller tried to bury Elena's disappearance under a fake lightning outage and timber hush money — his altered ledger and size-12 clay boots nailed that lie shut. But the warm soot-stained lantern left sitting upright was only half the story. Between the UV claw gouges nine feet up that cedar and the trail-cam frame I'm keeping out of court, something real walked Ridge 4 that night. Elena's alive inside Sub-Hatch #4, and I'm signing this one TRUE — unexplained. (${evCount} clues logged, ${score}/100.)`;
+      if (key === "hoax") return `I filed Case 01 as a staged prank — a left-behind camp lantern, old stories, and panicked elk tracks. Part of me still wants to believe that's all it was, even with ${evCount} pieces of evidence sitting on my desk. If that dead repeater kicks back up at 02:14 AM, I'm going to regret closing this folder as FALSE. (${score}/100.)`;
       return `Too many threads stayed loose on Ridge 4. I pointed at ${suspectName}, logged ${evCount} clues, and sealed the folder before the county forced me out. My gut says Hal covered something human — and the woods kept the rest. (${score}/100.)`;
     }
     if (c.id === "mire") {
