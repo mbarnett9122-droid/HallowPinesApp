@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hollow-pines-v9-3';
+const CACHE_NAME = 'hollow-pines-v9-4';
 const CORE_ASSETS = [
   './',
   './index.html',
