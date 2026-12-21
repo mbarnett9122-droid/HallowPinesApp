@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hollow-pines-v11-6';
+const CACHE_NAME = 'hollow-pines-v12-7';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const CORE_ASSETS = [
 ];
 const OPTIONAL_ASSETS = [
   './bayou-theme.mp3',
+  './splash_horror.mp3',
   './intro_c1.mp3',
   './intro_c2.mp3',
   './intro_c3.mp3',
@@ -49,16 +50,40 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const req = event.request;
+  const url = new URL(req.url);
+  const isHTML = req.mode === 'navigate'
+    || (req.headers.get('accept') || '').includes('text/html')
+    || url.pathname.endsWith('/')
+    || url.pathname.endsWith('.html');
+
+  // NETWORK-FIRST for HTML / navigation so Edge Android ALWAYS fetches latest build when online!
+  if (isHTML) {
+    event.respondWith(
+      fetch(req, { cache: 'no-store' })
+        .then((response) => {
+          if (response && response.status === 200) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(req).then((c) => c || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  // Cache-first for static media/audio/icons
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    caches.match(req).then((cached) => {
       if (cached) return cached;
-      return fetch(event.request)
+      return fetch(req)
         .then((response) => {
           if (!response || response.status !== 200 || response.type !== 'basic') {
             return response;
           }
           const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
           return response;
         })
         .catch(() => caches.match('./index.html'));

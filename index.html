@@ -343,31 +343,14 @@
     border: 1px solid var(--border-hi); border-radius: 14px;
     padding: 8px 14px 10px; box-shadow: 0 12px 34px rgba(0,0,0,0.82);
   }
-  .wheel-readout {
-    font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; color: var(--amber-hi);
-    display: flex; align-items: center; gap: 10px;
-  }
-  .wheel-track {
-    position: relative; width: min(310px, 64vw); height: 34px;
-    border-radius: 99px; background: rgba(18,26,23,0.95);
-    border: 1px solid var(--border); overflow: hidden; cursor: ew-resize;
-    display: flex; align-items: center; justify-content: space-between; padding: 0 10px;
-  }
+  
+  
   .wheel-ticks {
     position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-around;
     pointer-events: none; font-family: var(--mono); font-size: 0.62rem; color: var(--muted);
   }
-  .wheel-knob {
-    position: absolute; top: 50%; left: 50%; width: 24px; height: 24px;
-    transform: translate(-50%, -50%); border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #f6ce8b, #b67628);
-    border: 2px solid #fff3db; box-shadow: 0 0 12px rgba(226,164,88,0.8);
-    pointer-events: none;
-  }
-  .wheel-arrow-btn {
-    position: relative; z-index: 2; background: transparent; border: none;
-    color: var(--amber-hi); font-size: 1.3rem; cursor: pointer; padding: 0 6px; min-width: 32px; min-height: 32px;
-  }
+  
+  
 
   /* Bottom-Left Satchel */
   .satchel-fab {
@@ -741,7 +724,7 @@
       width: calc(100vw - 24px); max-width: 380px;
       padding: 6px 12px 8px;
     }
-    .wheel-track { width: 100%; height: 40px; }
+    
     .satchel-fab { bottom: max(10px, env(safe-area-inset-bottom)); left: 10px; padding: 10px 13px; min-height: 44px; font-size: 0.72rem; }
     .toolbag-wrap { bottom: max(10px, env(safe-area-inset-bottom)); right: 10px; }
     .toolbag-fab { padding: 10px 13px; min-height: 44px; font-size: 0.72rem; }
@@ -955,7 +938,7 @@
 
   /* v9.6 buttery-smooth panning & soft edge nudge chevrons */
   .pano-viewport { touch-action: none !important; overscroll-behavior: none; user-select: none; -webkit-user-select: none; }
-  .wheel-track { touch-action: none !important; cursor: pointer; }
+  
   .edge-nudge {
     position: absolute; top: 50%; transform: translateY(-50%); z-index: 22;
     width: 38px; height: 68px; border-radius: 12px;
@@ -1711,10 +1694,6 @@
 
 /* === v11.6 URGENT: 360° COMPASS ARROWS, IN-PLACE CAMERA ZOOM & ATMOSPHERIC POLISH === */
 /* Hide old drag/scroll wheel slider & LEFT/CTR/RIGHT strip */
-.pan-wheel-wrap .wheel-track,
-.pan-wheel-wrap > div:last-child {
-  display: none !important;
-}
 .pan-wheel-wrap {
   padding: 6px 12px 8px !important;
   gap: 6px !important;
@@ -1879,6 +1858,79 @@
 /* Hide unfound sub-clue labels inside zoomed view too — pure tool-based discovery */
 .zi-spot { display: none !important; }
 
+
+/* === v11.8: ZERO VERTICAL SEAMS + CLEAN SINGLE ARROW PAIR === */
+#fg-occluder-layer, .fg-occluder {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+/* Remove duplicate flanking viewport arrows — keep one clean pair in bottom ‹ NORTH • 000° › bar */
+#edge-left-btn, #edge-right-btn {
+  display: none !important;
+}
+/* Ensure #img-a fills #tile-a 1:1 seamlessly with zero offset on UV / Flashlight / Zoom */
+#tile-a > img#img-a {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  display: block !important;
+}
+#tile-a > #uv-reveal-layer,
+#tile-a > #fx-a,
+#tile-a > #spots-a {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+
+/* === v11.8: JUMPSCARE STACKING & VISIBILITY FIX === */
+#tile-a > .peeker-layer {
+  z-index: 14 !important;
+  pointer-events: none !important;
+}
+#scare-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999 !important;
+  pointer-events: none !important;
+}
+#scare-flash {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9998 !important;
+  pointer-events: none !important;
+}
+
+
+/* === v11.9: INSTANT VISUAL SCARE SLAM & SHAKE === */
+#scare-overlay.active img {
+  animation: hpScareSlam 0.42s cubic-bezier(0.08, 0.92, 0.22, 1) forwards !important;
+}
+@keyframes hpScareSlam {
+  0%   { transform: scale(1.24) translate3d(0, 0, 0); opacity: 0.4; }
+  14%  { transform: scale(1.02) translate3d(-6px, 2px, 0); opacity: 1; }
+  28%  { transform: scale(1.05) translate3d(5px, -2px, 0); opacity: 1; }
+  45%  { transform: scale(1.01) translate3d(-3px, 1px, 0); opacity: 1; }
+  100% { transform: scale(1.08) translate3d(0, 0, 0); opacity: 0.96; }
+}
+.hp-shake-hit {
+  animation: hpScreenShake 0.24s linear 1;
+}
+@keyframes hpScreenShake {
+  0%   { transform: translate3d(0, 0, 0); }
+  20%  { transform: translate3d(-7px, 2px, 0); }
+  40%  { transform: translate3d(7px, -3px, 0); }
+  60%  { transform: translate3d(-5px, 1px, 0); }
+  80%  { transform: translate3d(4px, -1px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
 </style>
 </head>
 <body>
@@ -1894,12 +1946,12 @@
   <div class="splash-stage" id="splash-stage">
     <canvas id="splash-canvas" width="512" height="512"></canvas>
   </div>
-  <span class="build-badge">BUILD v11.6</span>
+  <span class="build-badge">BUILD v12.7</span>
   <button class="splash-skip" id="splash-skip-btn" type="button">Skip &rarr;</button>
 </div>
 
 <!-- REAL HTML5 BACKGROUND MUSIC PLAYER (./bayou-theme.mp3) + EMBEDDED HORROR FOLEY -->
-<audio id="bg-music" src="./bayou-theme.mp3?v=1160" loop preload="auto"></audio>
+<audio id="bg-music" src="./bayou-theme.mp3?v=1270" loop preload="auto"></audio>
 <audio id="sfx-breath" preload="auto"></audio>
 <audio id="sfx-violin" preload="auto"></audio>
 <audio id="briefing-audio" preload="auto"></audio>
@@ -1909,7 +1961,7 @@
   <div class="board-wrap">
     <div class="board-header">
       <div>
-        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v11.6</div>
+        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v12.7</div>
         <h1 class="title">HOLLOW PINES</h1>
         <p class="subtitle">
           Investigate seamless 360° panoramic crime scenes, cross-reference archived records on the <strong>Field PC</strong>, scrub found-footage <strong>Video Evidence</strong>, and expose lies across three standalone cryptid cases.
@@ -1930,7 +1982,7 @@
     </div>
 
     <div class="case-grid" id="case-grid"></div>
-    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v11.6</div>
+    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v12.7</div>
   </div>
 </section>
 
@@ -2011,19 +2063,7 @@
       </div>
       <button class="c360-btn" id="c360-right-btn" type="button" aria-label="Rotate Right 90 degrees">&rsaquo;</button>
     </div>
-    <div class="wheel-readout" style="display:none;">
-      <span id="compass-dir">N</span>
-      <span id="compass-deg">000°</span>
-      <span style="color:var(--muted);font-size:0.6rem;">DRAG OR &larr;&rarr;</span>
-    </div>
-    <div class="wheel-track" id="wheel-track">
-      <button class="wheel-arrow-btn" id="pan-left-btn" type="button" aria-label="Pan Left">&lsaquo;</button>
-      <div class="wheel-knob" id="wheel-knob"></div>
-      <button class="wheel-arrow-btn" id="pan-right-btn" type="button" aria-label="Pan Right">&rsaquo;</button>
-    </div>
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 40px 0;font-family:var(--mono);font-size:0.54rem;letter-spacing:0.14em;color:rgba(216,204,178,0.62);pointer-events:none;">
-      <span>LEFT</span><span>&bull;</span><span>CTR</span><span>&bull;</span><span>RIGHT</span>
-    </div>
+
   </div>
 
   <!-- Bottom-Right Compact Tool Bag -->
@@ -3107,12 +3147,13 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     if (id !== "screen-rpg" && typeof stopBriefingAudio === "function") stopBriefingAudio(); document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id)); }
 
   /* ---------------- OPENING SPLASH: FRANTIC 5.2s FLASHLIGHT + HORROR AUDIO ---------------- */
+  // v12.0: Hyper-realistic masculine breathing -> massive creature growl/roar -> terrified man's scream
   const sfxBreath = document.getElementById("sfx-breath");
   const sfxViolin = document.getElementById("sfx-violin");
-  sfxBreath.src = ASSETS.sfx_breath;
-  sfxViolin.src = ASSETS.sfx_violin;
-  sfxBreath.volume = 0.85;
-  sfxViolin.volume = 0.88;
+  sfxBreath.src = "./splash_horror.mp3?v=1270";
+  sfxBreath.volume = 0.94;
+  sfxViolin.src = "";
+  sfxViolin.volume = 0;
 
   let splashClosed = false;
   let splashPlaying = false;
@@ -3142,14 +3183,13 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     const sec = elapsedMs / 1000.0;
     const w = 512, h = 512;
 
-    // Trigger violin sting at exact 2.6s mark when beam snaps dead-center
-    if (!violinFired && sec >= 2.60) {
+    // v12.0: Sync haptic jolt right as the creature growl/roar erupts at 2.60s inside splash_horror.mp3
+    if (!violinFired && sec >= 2.20) {
       violinFired = true;
-      if (navigator.vibrate) { try { navigator.vibrate([40, 80, 120]); } catch (_) {} }
-      if (!userMuted) {
-        try { sfxBreath.pause(); } catch (_) {}
-        sfxViolin.currentTime = 0;
-        sfxViolin.play().catch(() => {});
+      if (navigator.vibrate) { try { navigator.vibrate([60, 45, 160]); } catch (_) {} }
+      // Fallback: if browser blocked autoplay before 2.6s, try starting safely without error
+      if (!userMuted && sfxBreath.paused && sfxBreath.currentTime < 0.2) {
+        sfxBreath.play().catch(() => {});
       }
     }
     // Smoothly fade in ./bayou-theme.mp3 at 4.2s as splash transitions to Case Board
@@ -3424,7 +3464,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     const vw = window.innerWidth;
     // Keep portrait phones zoomed comfortably OUT (~1.30x-1.46x screen width so full room/clearing reads clearly)
     if (vw < 768 && window.innerHeight > vw) {
-      // v11.6: Wide breathable panorama (~2.35x screen width) for genuine exploration across LEFT • CTR • RIGHT
+      // v11.6: Wide breathable panorama (~2.35x screen width) for genuine exploration across 360° compass views
       tileW = Math.max(Math.round(vw * 2.35), Math.round(vh * (16 / 9) * 1.45));
     } else {
       tileW = Math.max(Math.round(vw * 1.65), Math.round(vh * (16 / 9) * 1.15));
@@ -3756,30 +3796,38 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     _zoneEnteredAt = Date.now();
     _zoneTappedAny = false;
     sfx.whoosh();
-    // Parse focal point from z.bgPos (e.g. "22% 72%") or center
+    // Parse exact focal coordinates from z.bgPos (e.g. "22% 72%")
     let fx = 50, fy = 55;
     if (z.bgPos) {
-      const m = String(z.bgPos).match(/(\d+)%\s+(\d+)%/);
+      const m = String(z.bgPos).match(/(\d+(?:\.\d+)?)%\s+(\d+(?:\.\d+)?)%/);
       if (m) { fx = Number(m[1]); fy = Number(m[2]); }
     }
-    // Pan camera to bring zone smoothly into view first, then zoom in place inside #pano-viewport!
-    panTarget = Math.max(0, Math.min(100, fx));
+    const vp = document.getElementById("pano-viewport");
+    const tileA = document.getElementById("tile-a");
+    const izStatus = document.getElementById("iz-status");
+    const cs = curS();
+    const vpW = (vp && vp.clientWidth) ? vp.clientWidth : window.innerWidth;
+    // Align target pixel coordinate dead-center inside #pano-viewport before scaling!
+    const objPx = (fx / 100) * tileW;
+    const maxScroll = Math.max(0, tileW - vpW);
+    const clampedTx = Math.max(-maxScroll, Math.min(0, (vpW / 2) - objPx));
+    panTarget = maxScroll > 0 ? (-clampedTx / maxScroll) * 100 : 50;
+    panCurrent = panTarget;
     curS().angle = panTarget;
     _compassStep = Math.round((panTarget / 100) * 3);
     updateCompassUI();
     renderPanPosition(panTarget);
 
-    const vp = document.getElementById("pano-viewport");
-    const tileA = document.getElementById("tile-a");
-    const izStatus = document.getElementById("iz-status");
-    const cs = curS();
     const foundCnt = (z.clues || []).filter(cid => cs.clues.includes(cid)).length;
     if (izStatus) izStatus.textContent = `${z.label} · ${foundCnt}/${(z.clues || []).length}`;
+    // Slightly bias fy down from top edge so the inline Zoom Out pill never covers the target
+    const safeFy = Math.max(18, Math.min(86, fy));
     if (tileA) {
-      tileA.style.transformOrigin = `${fx}% ${fy}%`;
+      tileA.style.transformOrigin = `${fx}% ${safeFy}%`;
       tileA.style.transform = `scale(2.15)`;
     }
     if (vp) vp.classList.add("is-zoomed");
+    setTimeout(updateUVMask, 60);
   }
   function paintInspectionZoneSpots() {
     if (!_activeZone) return;
@@ -3845,7 +3893,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     const spent = Date.now() - _zoneEnteredAt;
     const now = Date.now();
     // Pull-out jumpscare on exit (~32% chance if interacted or >=3s spent, 22s cooldown, respects Scares toggle)
-    if (state.scaresOn !== false && (_zoneTappedAny || spent >= 3000) && (now - _lastPullScareAt > 22000) && Math.random() < 0.32 && window.HOLLOW_PINES_SCARE) {
+    if (state.scaresOn !== false && spent >= 800 && (now - _lastPullScareAt > 12000) && Math.random() < 0.45 && window.HOLLOW_PINES_SCARE) {
       _lastPullScareAt = now;
       const modes = ["silent_peek", "breathing", "mimic_whisper", "creature_roar"];
       const mode = modes[Math.floor(Math.random() * modes.length)];
@@ -4334,19 +4382,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     ent.innerHTML = `<img src="${ASSETS[cfg.peeker]}" alt="">`;
     pLayer.appendChild(ent);
 
-    const cov = cfg.cover;
-    const occ = document.createElement("div");
-    occ.className = "fg-occluder";
-    occ.style.left = `${cov.x}%`; occ.style.top = `${cov.y}%`;
-    occ.style.width = `${cov.w}%`; occ.style.height = `${cov.h}%`;
-    const bsX = (100 / Math.max(1, cov.w) * 100).toFixed(2);
-    const bsY = (100 / Math.max(1, cov.h) * 100).toFixed(2);
-    const bx = (cov.w >= 100) ? 0 : (cov.x / (100 - cov.w) * 100).toFixed(2);
-    const by = (cov.h >= 100) ? 0 : (cov.y / (100 - cov.h) * 100).toFixed(2);
-    occ.style.backgroundImage = `url('${sceneImg}')`;
-    occ.style.backgroundSize = `${bsX}% ${bsY}%`;
-    occ.style.backgroundPosition = `${bx}% ${by}%`;
-    cLayer.appendChild(occ);
+    // v11.8: Disabled misaligned .fg-occluder duplicate scene-slice (fixed sharp vertical tent/forest seam across all 11 scenes).
   }
 
   let peekActiveTimer = null;
@@ -4375,16 +4411,40 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   }
 
   function rotateCompass(delta) {
-    if (document.getElementById("pano-viewport")?.classList.contains("is-zoomed")) {
-      exitInPlaceZoom(false);
-    }
-    _compassStep = (_compassStep + delta + 4) % 4;
+    const vp = document.getElementById("pano-viewport");
+    if (vp && vp.classList.contains("is-zoomed")) exitInPlaceZoom(false);
+    const prev = _compassStep;
+    const next = (_compassStep + delta + 4) % 4;
+    const isWrap = (prev === 3 && next === 0) || (prev === 0 && next === 3);
+    _compassStep = next;
     const targetPct = _COMPASS_PCTS[_compassStep];
-    panTarget = targetPct;
     curS().angle = targetPct;
     save();
     updateCompassUI();
     sfx.whoosh();
+    if (isWrap && vp) {
+      // Smooth 360° wrap cross-fade on single unbroken painting (zero misaligned clone seam!)
+      vp.style.transition = "opacity 0.16s ease";
+      vp.style.opacity = "0.22";
+      setTimeout(() => {
+        panTarget = targetPct;
+        panCurrent = targetPct;
+        renderPanPosition(targetPct);
+        vp.style.opacity = "1";
+      }, 150);
+    } else {
+      panTarget = targetPct;
+    }
+    // v11.8: Ambient/spin scare roll (~22% chance after 2+ arrow spins, 12s cooldown)
+    window._spinScareTurns = (window._spinScareTurns || 0) + 1;
+    const _nowSc = Date.now();
+    if (state.scaresOn !== false && window._spinScareTurns >= 2 && (_nowSc - _lastPullScareAt > 12000) && Math.random() < 0.22 && window.HOLLOW_PINES_SCARE && typeof window.HOLLOW_PINES_SCARE.trigger === "function") {
+      _lastPullScareAt = _nowSc;
+      window._spinScareTurns = 0;
+      const _modes = ["silent_peek", "breathing", "mimic_whisper", "creature_roar"];
+      const _m = _modes[Math.floor(Math.random() * _modes.length)];
+      window.HOLLOW_PINES_SCARE.trigger(_m);
+    }
   }
 
   document.getElementById("c360-left-btn")?.addEventListener("click", () => rotateCompass(-1));
@@ -4410,11 +4470,11 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     const spent = Date.now() - _zoneEnteredAt;
     const now = Date.now();
     // Preserve rare randomized pull-out jumpscare (~32% chance, 22s cooldown, all 4 modes)
-    if (allowScare && state.scaresOn !== false && (_zoneTappedAny || spent >= 3000) && (now - _lastPullScareAt > 22000) && Math.random() < 0.32 && window.HOLLOW_PINES_SCARE) {
+    if (allowScare && state.scaresOn !== false && spent >= 800 && (now - _lastPullScareAt > 12000) && Math.random() < 0.45 && window.HOLLOW_PINES_SCARE && typeof window.HOLLOW_PINES_SCARE.trigger === "function") {
       _lastPullScareAt = now;
       const modes = ["silent_peek", "breathing", "mimic_whisper", "creature_roar"];
       const mode = modes[Math.floor(Math.random() * modes.length)];
-      window.HOLLOW_PINES_SCARE(mode);
+      window.HOLLOW_PINES_SCARE.trigger(mode);
     }
     _activeZone = null;
   }
@@ -4715,40 +4775,12 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     const maxScroll = Math.max(0, tileW - window.innerWidth);
     const tx = -(val / 100) * maxScroll;
     document.getElementById("pano-strip").style.transform = `translate3d(${tx.toFixed(2)}px, 0, 0)`;
-    const pctVal = Math.round(val);
-    document.getElementById("compass-deg").textContent = `${String(pctVal).padStart(2, "0")}%`;
-    document.getElementById("compass-dir").textContent = pctVal < 30 ? "LEFT" : pctVal > 70 ? "RIGHT" : "CENTER";
-    const knobPct = 10 + (val / 100) * 80;
-    document.getElementById("wheel-knob").style.left = `${knobPct.toFixed(2)}%`;
-    const elb = document.getElementById("edge-left-btn"), erb = document.getElementById("edge-right-btn");
-    if (elb) elb.classList.toggle("at-end", val <= 0.6);
-    if (erb) erb.classList.toggle("at-end", val >= 99.4);
+    // v11.7: Scroll wheel completely removed; sync 360° compass arrows & readout cleanly
+    if (typeof updateCompassUI === "function") updateCompassUI();
     updateUVMask();
   }
 
-  let wheelDrag = false, wheelStartX = 0, wheelStartTarget = 50;
-  const wheelTrack = document.getElementById("wheel-track");
-  function wheelClientToTarget(clientX) {
-    const r = wheelTrack.getBoundingClientRect();
-    const norm = Math.max(0, Math.min(1, (clientX - r.left - 24) / Math.max(1, r.width - 48)));
-    return norm * 100;
-  }
-  wheelTrack.addEventListener("pointerdown", e => {
-    if (e.target.closest("button")) return;
-    wheelDrag = true; wheelStartX = e.clientX;
-    panTarget = wheelClientToTarget(e.clientX);
-    wheelStartTarget = panTarget; panVel = 0;
-    try { wheelTrack.setPointerCapture(e.pointerId); } catch (_) {}
-  });
-  wheelTrack.addEventListener("pointermove", e => {
-    if (!wheelDrag) return;
-    panTarget = wheelClientToTarget(e.clientX);
-    panVel = 0;
-  });
-  wheelTrack.addEventListener("pointerup", () => {
-    if (wheelDrag) { wheelDrag = false; curS().angle = panTarget; save(); }
-  });
-  wheelTrack.addEventListener("pointercancel", () => { wheelDrag = false; });
+  // v11.7: Legacy scroll-wheel drag handlers permanently removed.
 
   const vp = document.getElementById("pano-viewport");
   let sceneDrag = false, sDragX = 0, sLastX = 0, sLastTime = 0, sStartTarget = 50;
@@ -4819,8 +4851,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   bindNudge("edge-left-btn", -1);
   bindNudge("edge-right-btn", 1);
 
-  document.getElementById("pan-left-btn").addEventListener("click", () => { sfx.whoosh(); panTarget = Math.max(0, panTarget - 10); curS().angle = panTarget; save(); });
-  document.getElementById("pan-right-btn").addEventListener("click", () => { sfx.whoosh(); panTarget = Math.min(100, panTarget + 10); curS().angle = panTarget; save(); });
+  // v11.7: Legacy pan-left/right listeners permanently removed.
 
   // Dedicated 60fps inertial RAF loop
   (function panLoop() {
@@ -6440,37 +6471,57 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
       scareRestoreFailSafe = setTimeout(() => restoreMusicSmooth(prevVol, 1200), 2200);
     }
 
+    // v11.9: Zero-telegraphing sudden hit (0-35ms jitter instead of 180ms lag!)
+    const hitDelay = Math.floor(Math.random() * 36);
     setTimeout(() => {
       if (mode === "silent_peek") {
-        // Real in-scene physical peek from behind foreground tree trunk / pillar / doorway!
         triggerInScenePeek(1650);
         playHeartbeat();
-        setTimeout(() => { restoreMusicSmooth(prevVol, 1400); }, 1950);
+        setTimeout(() => restoreMusicSmooth(prevVol, 1200), 1900);
       } else if (mode === "breathing") {
         playBreathScare();
         const vpEl = document.getElementById("pano-viewport");
-        if (vpEl) { vpEl.style.filter = "brightness(0.72) contrast(1.18)"; setTimeout(() => { vpEl.style.filter = ""; }, 1350); }
-        setTimeout(() => restoreMusicSmooth(prevVol, 1400), 1600);
+        if (vpEl) {
+          vpEl.style.filter = "brightness(0.68) contrast(1.22)";
+          setTimeout(() => { vpEl.style.filter = ""; }, 1150);
+        }
+        setTimeout(() => restoreMusicSmooth(prevVol, 1200), 1450);
       } else if (mode === "mimic_whisper") {
         playMimicWhisper();
-        setTimeout(() => restoreMusicSmooth(prevVol, 1400), 1550);
+        const vpEl = document.getElementById("pano-viewport");
+        if (vpEl) {
+          vpEl.classList.remove("hp-shake-hit"); void vpEl.offsetWidth; vpEl.classList.add("hp-shake-hit");
+          setTimeout(() => vpEl.classList.remove("hp-shake-hit"), 280);
+        }
+        setTimeout(() => restoreMusicSmooth(prevVol, 1200), 1400);
       } else if (ov && im && fl) {
         im.src = plate;
         fl.classList.remove("flash"); void fl.offsetWidth; fl.classList.add("flash");
         ov.classList.add("active");
+        const vpEl = document.getElementById("pano-viewport");
+        if (vpEl) {
+          vpEl.classList.remove("hp-shake-hit"); void vpEl.offsetWidth; vpEl.classList.add("hp-shake-hit");
+          setTimeout(() => vpEl.classList.remove("hp-shake-hit"), 280);
+        }
         playFeralRoar();
-        if (navigator.vibrate) try { navigator.vibrate([90, 40, 150]); } catch(_) {}
-        setTimeout(() => { ov.classList.remove("active"); restoreMusicSmooth(prevVol, 1400); }, 720);
+        if (navigator.vibrate) try { navigator.vibrate([110, 35, 160]); } catch(_) {}
+        setTimeout(() => { ov.classList.remove("active"); restoreMusicSmooth(prevVol, 1200); }, 680);
       }
-    }, 180);
+    }, hitDelay);
     return true;
   }
   window.HOLLOW_PINES_SCARE = { config: SCARE_CONFIG, trigger: triggerScare, peek: triggerInScenePeek };
   setInterval(() => {
     if (!SCARE_CONFIG.enabled || state.scaresOn === false) return;
     if (!document.getElementById("screen-explore").classList.contains("active")) return;
-    if (Math.random() < 0.34) triggerInScenePeek(1450);
-  }, 26000);
+    const now = Date.now();
+    if (now - _lastPullScareAt < 12000) return;
+    if (Math.random() < 0.30) {
+      _lastPullScareAt = now;
+      const ambModes = ["breathing", "mimic_whisper", "silent_peek", "creature_roar"];
+      triggerScare(ambModes[Math.floor(Math.random() * ambModes.length)]);
+    }
+  }, 18000);
 
   /* ---------------- LIVE ATMOSPHERIC SCENE FX ENGINE (PAN-SYNCED, 60FPS LIGHT) ---------------- */
   const fxParticles = Array.from({ length: 42 }, (_, i) => ({
