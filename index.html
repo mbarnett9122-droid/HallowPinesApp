@@ -1955,22 +1955,23 @@
   <div class="splash-stage" id="splash-stage">
     <canvas id="splash-canvas" width="512" height="512"></canvas>
   </div>
-  <span class="build-badge">BUILD v12.9</span>
+  <span class="build-badge">BUILD v13.1</span>
   <button class="splash-skip" id="splash-skip-btn" type="button">Skip &rarr;</button>
 </div>
 
 <!-- REAL HTML5 BACKGROUND MUSIC PLAYER (./bayou-theme.mp3) + EMBEDDED HORROR FOLEY -->
-<audio id="bg-music" src="./bayou-theme.mp3?v=1290" loop preload="auto"></audio>
+<audio id="bg-music" src="./bayou-theme.mp3?v=1310" loop preload="auto"></audio>
 <audio id="sfx-breath" preload="auto"></audio>
 <audio id="sfx-violin" preload="auto"></audio>
 <audio id="briefing-audio" preload="auto"></audio>
+<audio id="intro-audio" preload="auto"></audio>
 
 <!-- 1. CASE BOARD -->
 <section class="screen active" id="screen-board">
   <div class="board-wrap">
     <div class="board-header">
       <div>
-        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v12.9</div>
+        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v13.1</div>
         <h1 class="title">HOLLOW PINES</h1>
         <p class="subtitle">
           Investigate seamless 360° panoramic crime scenes, cross-reference archived records on the <strong>Field PC</strong>, scrub found-footage <strong>Video Evidence</strong>, and expose lies across three standalone cryptid cases.
@@ -1991,7 +1992,7 @@
     </div>
 
     <div class="case-grid" id="case-grid"></div>
-    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v12.9</div>
+    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v13.1</div>
   </div>
 </section>
 
@@ -2129,7 +2130,10 @@
 <div class="cutscene-screen" id="cutscene-screen">
   <div class="cutscene-bar">
     <span class="cutscene-kicker" id="cs-kicker">HOLLOW PINES</span>
-    <button class="btn-ghost" id="cs-skip-btn" type="button" style="padding:5px 11px;">Skip &rarr;</button>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button class="btn-ghost" id="cs-replay-btn" type="button" style="display:none;padding:5px 10px;border-color:rgba(212,164,86,0.55);color:#f3dfb2;">&#9654; Voice</button>
+      <button class="btn-ghost" id="cs-skip-btn" type="button" style="padding:5px 11px;">Skip &rarr;</button>
+    </div>
   </div>
   <div class="cutscene-frame">
     <img id="cs-img" alt="Cutscene">
@@ -2787,7 +2791,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         clueId:"vid_stag", clueName:"CAM-04 Trail-Cam Frame (02:14:07 AM)",
         clueDesc:"Flagged trail-cam frame showing a towering nine-foot antlered figure standing dead still between the pines — far taller than Arthur's 6-foot decoy rig."
       },
-      intro:[{ img:ASSETS.scene_clearing, kicker:"CASE 01 // OCTOBER 27", sub:"CASE 01", main:"THE STAG-WALKER", text:"Hollow Pines smells of wet cedar and secrets. At 02:14 AM, Elena Vance's campsite went quiet below the wooden fire tower.", audio:"./intro_c1.mp3" }],
+      intro:[{ img:ASSETS.scene_clearing, kicker:"CASE 01 // OCTOBER 27", sub:"CASE 01", main:"THE STAG-WALKER", text:"Hollow Pines smells of wet cedar and secrets. At 02:14 AM, Elena Vance's campsite went quiet below the wooden fire tower.", audio:"./intro_c1.mp3?v=1310" }],
       briefing:{
         npc:"hal", audio:"./briefing-case1.mp3",
         opening:"Glad county finally sent somebody, Cole. Hell, I'm beat. Look, Elena Vance's tent is torn to shit up near the Fire Tower clearing, lantern still warm, weird prints in the clay. Folks are spinning Stag-Walker stories again, and there's a damn trail-cam frame I can't explain. Just check the clearing, check my desk, and don't go past that ridge alone after dark.",
@@ -2888,7 +2892,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         clueId:"vid_mire", clueName:"Dock Cam Clip (01:17:12 AM)",
         clueDesc:"Flagged night-vision clip proving three heatless cyan orbs drifted dead against the coastal wind right past the sunken rowboat."
       },
-      intro:[{ img:ASSETS.scene_bog, kicker:"CASE 02 // NOVEMBER 03", sub:"CASE 02", main:"THE MIRE-LANTERN", text:"Cold cyan spheres hover silently over the rotting boardwalk of Blackmarsh Bog—moving dead against the coastal wind.", audio:"./intro_c2.mp3" }],
+      intro:[{ img:ASSETS.scene_bog, kicker:"CASE 02 // NOVEMBER 03", sub:"CASE 02", main:"THE MIRE-LANTERN", text:"Cold cyan spheres hover silently over the rotting boardwalk of Blackmarsh Bog—moving dead against the coastal wind.", audio:"./intro_c2.mp3?v=1310" }],
       briefing:{
         npc:"marge", audio:"./briefing-case2.mp3",
         opening:"Pour yourself some coffee, Cole, you're gonna need it. Two of my regulars vanished out on Blackmarsh Bog last night. Their pickup's still sitting outside my window. County cops won't touch that place, say it's swamp gas. Bullshit. People saw pale blue lights moving dead against the wind. I've lost enough neighbors in this town. Go look at that boardwalk and find those boys.",
@@ -2980,7 +2984,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         clueId:"vid_caller", clueName:"Mill CCTV Loop (01:40:12 AM)",
         clueDesc:"Flagged security-cam clip showing a digital speaker spike at 01:40:12 followed by a second unrecorded acoustic tremor answering from the fog."
       },
-      intro:[{ img:ASSETS.scene_mill, kicker:"CASE 03 // NOVEMBER 11", sub:"CASE 03", main:"THE PALE CALLER", text:"Inside the abandoned mill, sawdust catches the lone work-lamp. At 01:40 AM, a dead man's cough echoed across Cedar Creek.", audio:"./intro_c3.mp3" }],
+      intro:[{ img:ASSETS.scene_mill, kicker:"CASE 03 // NOVEMBER 11", sub:"CASE 03", main:"THE PALE CALLER", text:"Inside the abandoned mill, sawdust catches the lone work-lamp. At 01:40 AM, a dead man's cough echoed across Cedar Creek.", audio:"./intro_c3.mp3?v=1310" }],
       briefing:{
         npc:"arthur", audio:"./briefing-case3.mp3",
         opening:"Shut the door, Cole. You hear how quiet it is outside? That ain't normal. My reel-to-reel caught it at one-forty in the morning near Cedar Creek Mill. Something calling out in a dead man's voice, pulling folks onto the covered bridge. Everyone in town thinks I lost my damn mind, calls it a prank. Check my tapes. Something's been nesting in that timber line since ninety-eight, and it's waking up.",
@@ -3162,7 +3166,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   // v12.0: Hyper-realistic masculine breathing -> massive creature growl/roar -> terrified man's scream
   const sfxBreath = document.getElementById("sfx-breath");
   const sfxViolin = document.getElementById("sfx-violin");
-  sfxBreath.src = "./splash_horror.mp3?v=1290";
+  sfxBreath.src = "./splash_horror.mp3?v=1310";
   sfxBreath.volume = 0.94;
   sfxViolin.src = "";
   sfxViolin.volume = 0;
@@ -3337,49 +3341,100 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   let csQueue = [], csCallback = null;
   let _introAudio = null;
   let _introFadeTimer = null;
-  function stopIntroNarration(fadeOut = false) {
-    if (_introFadeTimer) { clearInterval(_introFadeTimer); _introFadeTimer = null; }
-    if (!_introAudio) return;
-    const a = _introAudio;
-    _introAudio = null;
-    if (fadeOut && !a.paused && a.volume > 0.04) {
-      const startVol = a.volume;
-      let step = 0;
-      const steps = 6;
-      _introFadeTimer = setInterval(() => {
-        step++;
-        a.volume = Math.max(0, startVol * (1 - step / steps));
-        if (step >= steps) {
-          clearInterval(_introFadeTimer);
-          _introFadeTimer = null;
-          try { a.pause(); a.currentTime = 0; } catch (_) {}
-        }
-      }, 30);
+  let _introLastUrl = "";
+  function _setIntroBtnState(mode) {
+    const btn = document.getElementById("cs-replay-btn");
+    if (!btn) return;
+    if (!_introLastUrl) { btn.style.display = "none"; return; }
+    btn.style.display = "inline-flex";
+    if (mode === "playing") {
+      btn.innerHTML = "&#128266; Playing…";
+      btn.style.borderColor = "rgba(126, 206, 168, 0.78)";
+      btn.style.color = "#b7f0d2";
+    } else if (mode === "blocked") {
+      btn.innerHTML = "&#9654; Tap for Voice";
+      btn.style.borderColor = "rgba(245, 190, 90, 0.9)";
+      btn.style.color = "#ffe0a3";
     } else {
+      btn.innerHTML = "&#9654; Replay Voice";
+      btn.style.borderColor = "rgba(212, 164, 86, 0.55)";
+      btn.style.color = "#f3dfb2";
+    }
+  }
+  function _getIntroEl() {
+    let a = document.getElementById("intro-audio");
+    if (!a) { a = new Audio(); a.id = "intro-audio"; a.preload = "auto"; }
+    return a;
+  }
+  function stopIntroNarration(clearUrl = false) {
+    const a = document.getElementById("intro-audio");
+    if (a) {
       try { a.pause(); a.currentTime = 0; } catch (_) {}
     }
+    if (_introAudio && _introAudio !== a) {
+      try { _introAudio.pause(); _introAudio.currentTime = 0; } catch (_) {}
+    }
+    _introAudio = null;
+    if (clearUrl) _introLastUrl = "";
+    _setIntroBtnState("idle");
     if (state.audioOn && bgMusic && !userMuted) {
       fadeMusicTo(0.58, 700);
     }
   }
-  function playIntroNarration(url) {
-    stopIntroNarration(false);
-    if (!state.audioOn || userMuted || !url) return;
+  function playIntroNarration(url, forcePlay = false) {
+    if (!url) { stopIntroNarration(true); return; }
+    _introLastUrl = url;
+    if (!forcePlay && (!state.audioOn || userMuted)) {
+      _setIntroBtnState("blocked");
+      return;
+    }
+    if (forcePlay && userMuted) {
+      userMuted = false;
+      state.audioOn = true;
+      if (typeof setAudioButtons === "function") setAudioButtons();
+    }
+    const a = _getIntroEl();
+    try { a.pause(); } catch (_) {}
     try {
-      const a = new Audio(url);
-      a.volume = 0.94;
+      const wantSrc = url;
+      if (!a.getAttribute("data-src") || a.getAttribute("data-src") !== wantSrc) {
+        a.setAttribute("data-src", wantSrc);
+        a.src = wantSrc;
+      }
+      a.currentTime = 0;
+      a.volume = 0.96;
       _introAudio = a;
-      if (bgMusic && !userMuted) fadeMusicTo(0.16, 450);
-      const restore = () => {
+      if (bgMusic && !userMuted) fadeMusicTo(0.16, 400);
+      _setIntroBtnState("playing");
+      const onEnd = () => {
         if (_introAudio === a) _introAudio = null;
+        _setIntroBtnState("idle");
         if (state.audioOn && bgMusic && !userMuted) fadeMusicTo(0.58, 850);
       };
-      a.addEventListener("ended", restore, { once: true });
-      a.addEventListener("error", restore, { once: true });
+      const onErr = () => {
+        if (_introAudio === a) _introAudio = null;
+        _setIntroBtnState("blocked");
+        if (state.audioOn && bgMusic && !userMuted) fadeMusicTo(0.58, 700);
+      };
+      a.onended = onEnd;
+      a.onerror = onErr;
+      // v13.0: SYNCHRONOUS .play() directly inside user gesture chain (Edge Android safe!)
       const p = a.play();
-      if (p && typeof p.catch === "function") p.catch(restore);
-    } catch (_) {}
+      if (p && typeof p.then === "function") {
+        p.then(() => { _setIntroBtnState("playing"); }).catch(() => {
+          _introAudio = null;
+          _setIntroBtnState("blocked");
+          if (state.audioOn && bgMusic && !userMuted) fadeMusicTo(0.58, 600);
+        });
+      }
+    } catch (_) {
+      _setIntroBtnState("blocked");
+    }
   }
+  document.getElementById("cs-replay-btn")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (_introLastUrl) playIntroNarration(_introLastUrl, true);
+  });
 
   function playCutscene(slides, onDone) {
     sfx.thud();
@@ -3410,11 +3465,8 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     } else { tc.style.display = "none"; }
     typeInto(document.getElementById("cs-caption"), s.text || "", 20);
     if (s.audio) {
-      setTimeout(() => {
-        if (document.getElementById("cutscene-screen").classList.contains("active")) {
-          playIntroNarration(s.audio);
-        }
-      }, 220);
+      // v13.0: Call SYNCHRONOUSLY inside user gesture (removes 220ms setTimeout that blocked Edge Android autoplay!)
+      playIntroNarration(s.audio, false);
     } else {
       stopIntroNarration(true);
     }
