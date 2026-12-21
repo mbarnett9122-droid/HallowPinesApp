@@ -1940,6 +1940,242 @@
   100% { transform: translate3d(0, 0, 0); }
 }
 
+
+/* === HOLLOW PINES v14.0: FULL-HEIGHT FLEX VIEWPORT, CRISP NIGHT LIGHTING & 4-MODE HORROR === */
+#screen-explore.active {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  align-items: stretch !important;
+  height: 100dvh !important;
+  width: 100vw !important;
+  overflow: hidden !important;
+  background: #050809 !important;
+  padding: 0 !important;
+}
+
+#screen-explore > .float-top {
+  order: 1 !important;
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  width: 100% !important;
+  flex: 0 0 auto !important;
+  padding: max(6px, env(safe-area-inset-top)) 8px 6px !important;
+  box-sizing: border-box !important;
+  background: linear-gradient(180deg, rgba(4,7,7,0.96) 0%, rgba(4,7,7,0.86) 100%) !important;
+  border-bottom: 1px solid rgba(212,164,86,0.16) !important;
+  z-index: 25 !important;
+}
+
+#screen-explore > #pano-viewport {
+  order: 2 !important;
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  border-top: 1px solid rgba(212,164,86,0.18) !important;
+  border-bottom: 1px solid rgba(212,164,86,0.18) !important;
+  box-shadow: inset 0 0 36px rgba(2,5,5,0.44), inset 0 -18px 26px rgba(4,8,8,0.38) !important;
+  background: #070b0b !important;
+}
+
+#screen-explore > .hp-bottom-dock {
+  order: 3 !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  padding: 6px 10px max(8px, env(safe-area-inset-bottom)) !important;
+  box-sizing: border-box !important;
+  background: linear-gradient(0deg, rgba(4,7,7,0.98) 0%, rgba(4,7,7,0.90) 100%) !important;
+  border-top: 1px solid rgba(212,164,86,0.16) !important;
+  z-index: 28 !important;
+}
+
+#screen-explore .hp-bottom-dock .pan-wheel-wrap {
+  position: relative !important;
+  bottom: auto !important;
+  left: auto !important;
+  transform: none !important;
+  width: 100% !important;
+  max-width: 440px !important;
+  margin: 0 auto !important;
+  padding: 5px 10px 6px !important;
+}
+
+#screen-explore .hp-dock-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 440px !important;
+  margin: 0 auto !important;
+}
+
+#screen-explore .hp-dock-row .satchel-fab,
+#screen-explore .hp-dock-row .toolbag-wrap {
+  position: relative !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+}
+
+#screen-explore .hp-dock-row .tool-tray {
+  position: absolute !important;
+  bottom: calc(100% + 8px) !important;
+  right: 0 !important;
+  z-index: 40 !important;
+}
+
+/* Lift crushed darkness veil so paintings shine cleanly with moody depth */
+.tool-overlay.flashlight {
+  background: radial-gradient(
+    circle 210px at var(--fx, 50%) var(--fy, 50%),
+    rgba(255, 228, 178, 0.14) 0%,
+    rgba(10, 16, 16, 0.08) 42%,
+    rgba(5, 9, 10, 0.34) 76%,
+    rgba(4, 7, 8, 0.46) 100%
+  ) !important;
+}
+
+.tool-overlay.uv {
+  background:
+    radial-gradient(circle 225px at var(--fx, 50%) var(--fy, 50%),
+      rgba(155, 115, 255, 0.24) 0%,
+      rgba(42, 20, 104, 0.36) 48%,
+      rgba(8, 5, 22, 0.62) 92%),
+    rgba(34, 16, 82, 0.18) !important;
+}
+
+.pano-tile img {
+  filter: contrast(1.07) saturate(1.09) brightness(1.06) !important;
+}
+
+/* v14.0: Full-height creature manifestation (stands right in front of us ~2.0s!) */
+@keyframes hpManifestHold {
+  0%   { opacity: 0; transform: scale(1.16) translateY(8px); filter: contrast(1.24) brightness(1.18); }
+  9%   { opacity: 1; transform: scale(1.04) translateY(0); filter: contrast(1.20) brightness(1.10); }
+  22%  { opacity: 1; transform: scale(1.06) translateX(-4px); }
+  38%  { opacity: 1; transform: scale(1.05) translateX(3px); }
+  62%  { opacity: 0.96; transform: scale(1.07) translateX(-2px); }
+  82%  { opacity: 0.92; transform: scale(1.08) translateX(2px); }
+  92%  { opacity: 0.45; transform: scale(1.11); filter: brightness(0.75) contrast(1.3); }
+  100% { opacity: 0; transform: scale(1.14); }
+}
+
+#scare-overlay.mode-manifest.active img {
+  animation: hpManifestHold 2.05s cubic-bezier(0.16, 0.85, 0.25, 1) forwards !important;
+}
+
+/* v14.0: Glowing Eyes in the Distant Treeline (z-index 17 above darkness veil!) */
+#hp-eyes-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 17;
+  overflow: hidden;
+  display: none;
+}
+#hp-eyes-layer.active { display: block; }
+.hp-eye-pair {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0) 72%);
+  transform: translate(-50%, -50%);
+  animation: hpEyesBlink 2.85s ease-in-out forwards;
+}
+.hp-eye-dot {
+  width: 7px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--eye-col, #ffcb6b);
+  box-shadow: 0 0 8px 2px var(--eye-col, #ffcb6b), 0 0 18px 4px var(--eye-glow, rgba(255,190,90,0.55));
+}
+@keyframes hpEyesBlink {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.85); }
+  14%  { opacity: 0.96; transform: translate(-50%, -50%) scale(1); }
+  46%  { opacity: 0.95; transform: translate(-50%, -50%) scaleY(1); }
+  51%  { opacity: 0.12; transform: translate(-50%, -50%) scaleY(0.1); }
+  56%  { opacity: 1; transform: translate(-50%, -50%) scaleY(1.06); }
+  84%  { opacity: 0.9; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.92); }
+}
+
+/* v14.0: High-contrast edge/tree peeking silhouette (z-index 16 above tool-overlay!) */
+#hp-edge-peek {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 16;
+  overflow: hidden;
+  display: none;
+}
+#hp-edge-peek.active { display: block; }
+#hp-edge-peek img {
+  position: absolute;
+  bottom: 6%;
+  height: 44%;
+  width: auto;
+  max-width: 48%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 14px rgba(0,0,0,0.95)) drop-shadow(0 0 5px rgba(200,220,235,0.28)) brightness(0.82) contrast(1.32);
+}
+#hp-edge-peek.side-left img {
+  left: -6%;
+  animation: hpPeekLeft 2.25s cubic-bezier(0.22, 0.85, 0.3, 1) forwards;
+}
+#hp-edge-peek.side-right img {
+  right: -6%;
+  transform: scaleX(-1);
+  animation: hpPeekRight 2.25s cubic-bezier(0.22, 0.85, 0.3, 1) forwards;
+}
+@keyframes hpPeekLeft {
+  0%   { opacity: 0; transform: translateX(-65%) rotate(-6deg); }
+  16%  { opacity: 0.98; transform: translateX(0%) rotate(2deg); }
+  48%  { opacity: 0.98; transform: translateX(4%) translateY(-3px) rotate(3deg); }
+  78%  { opacity: 0.96; transform: translateX(0%) rotate(1deg); }
+  100% { opacity: 0; transform: translateX(-70%) rotate(-8deg); }
+}
+@keyframes hpPeekRight {
+  0%   { opacity: 0; transform: scaleX(-1) translateX(-65%) rotate(-6deg); }
+  16%  { opacity: 0.98; transform: scaleX(-1) translateX(0%) rotate(2deg); }
+  48%  { opacity: 0.98; transform: scaleX(-1) translateX(4%) translateY(-3px) rotate(3deg); }
+  78%  { opacity: 0.96; transform: scaleX(-1) translateX(0%) rotate(1deg); }
+  100% { opacity: 0; transform: scaleX(-1) translateX(-70%) rotate(-8deg); }
+}
+
+/* v14.0: Subtle viewport vignette pulse for distant howl */
+@keyframes hpHowlPulse {
+  0%   { box-shadow: inset 0 0 36px rgba(2,5,5,0.44); }
+  30%  { box-shadow: inset 0 0 110px rgba(4,8,14,0.88), inset 0 0 28px rgba(140,175,210,0.16); }
+  72%  { box-shadow: inset 0 0 88px rgba(4,8,14,0.72); }
+  100% { box-shadow: inset 0 0 36px rgba(2,5,5,0.44); }
+}
+#pano-viewport.howl-pulse {
+  animation: hpHowlPulse 2.5s ease-in-out forwards !important;
+}
+
 </style>
 </head>
 <body>
@@ -1955,12 +2191,12 @@
   <div class="splash-stage" id="splash-stage">
     <canvas id="splash-canvas" width="512" height="512"></canvas>
   </div>
-  <span class="build-badge">BUILD v13.1</span>
+  <span class="build-badge">BUILD v14.0</span>
   <button class="splash-skip" id="splash-skip-btn" type="button">Skip &rarr;</button>
 </div>
 
 <!-- REAL HTML5 BACKGROUND MUSIC PLAYER (./bayou-theme.mp3) + EMBEDDED HORROR FOLEY -->
-<audio id="bg-music" src="./bayou-theme.mp3?v=1310" loop preload="auto"></audio>
+<audio id="bg-music" src="./bayou-theme.mp3?v=1400" loop preload="auto"></audio>
 <audio id="sfx-breath" preload="auto"></audio>
 <audio id="sfx-violin" preload="auto"></audio>
 <audio id="briefing-audio" preload="auto"></audio>
@@ -1971,7 +2207,7 @@
   <div class="board-wrap">
     <div class="board-header">
       <div>
-        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v13.1</div>
+        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v14.0</div>
         <h1 class="title">HOLLOW PINES</h1>
         <p class="subtitle">
           Investigate seamless 360° panoramic crime scenes, cross-reference archived records on the <strong>Field PC</strong>, scrub found-footage <strong>Video Evidence</strong>, and expose lies across three standalone cryptid cases.
@@ -1992,7 +2228,7 @@
     </div>
 
     <div class="case-grid" id="case-grid"></div>
-    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v13.1</div>
+    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v14.0</div>
   </div>
 </section>
 
@@ -2017,6 +2253,8 @@
       <span class="iz-status" id="iz-status">INSPECTING</span>
     </div>
     <div class="tool-overlay flashlight" id="tool-overlay"></div>
+    <div id="hp-edge-peek" aria-hidden="true"><img id="hp-edge-peek-img" alt=""></div>
+    <div id="hp-eyes-layer" aria-hidden="true"></div>
   </div>
 
     <button class="edge-nudge left" id="edge-left-btn" type="button" aria-label="Pan Left">&lsaquo;</button>
@@ -2056,10 +2294,18 @@
   </div>
 
   <!-- Bottom-Left Satchel -->
-  <button class="satchel-fab" id="satchel-btn" type="button">Satchel (0)</button>
+  
 
   <!-- Centered Bottom 360° Compass / Pan Wheel -->
-  <div class="pan-wheel-wrap">
+  
+
+  <!-- Bottom-Right Compact Tool Bag -->
+  
+
+
+
+  <div class="hp-bottom-dock">
+    <div class="pan-wheel-wrap">
     <div class="compass-360-bar">
       <button class="c360-btn" id="c360-left-btn" type="button" aria-label="Rotate Left 90 degrees">&lsaquo;</button>
       <div class="c360-center">
@@ -2075,9 +2321,9 @@
     </div>
 
   </div>
-
-  <!-- Bottom-Right Compact Tool Bag -->
-  <div class="toolbag-wrap">
+    <div class="hp-dock-row">
+      <button class="satchel-fab" id="satchel-btn" type="button">Satchel (0)</button>
+      <div class="toolbag-wrap">
     <div class="tool-tray" id="tool-tray">
       <button class="tool-btn active" data-tool="flashlight" type="button">🔦 Flashlight</button>
       <button class="tool-btn uv-tool" data-tool="uv" type="button">🟣 UV Blacklight</button>
@@ -2088,8 +2334,8 @@
     </div>
     <button class="toolbag-fab" id="toolbag-fab" type="button">Tool Bag: <span id="active-tool-lbl">Flashlight</span></button>
   </div>
-
-
+    </div>
+  </div>
 </section>
 
 <!-- 3. SEPARATE FULL-SCREEN INTERVIEWS / BRIEFING SCREEN -->
@@ -2791,7 +3037,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         clueId:"vid_stag", clueName:"CAM-04 Trail-Cam Frame (02:14:07 AM)",
         clueDesc:"Flagged trail-cam frame showing a towering nine-foot antlered figure standing dead still between the pines — far taller than Arthur's 6-foot decoy rig."
       },
-      intro:[{ img:ASSETS.scene_clearing, kicker:"CASE 01 // OCTOBER 27", sub:"CASE 01", main:"THE STAG-WALKER", text:"Hollow Pines smells of wet cedar and secrets. At 02:14 AM, Elena Vance's campsite went quiet below the wooden fire tower.", audio:"./intro_c1.mp3?v=1310" }],
+      intro:[{ img:ASSETS.scene_clearing, kicker:"CASE 01 // OCTOBER 27", sub:"CASE 01", main:"THE STAG-WALKER", text:"Hollow Pines smells of wet cedar and secrets. At 02:14 AM, Elena Vance's campsite went quiet below the wooden fire tower.", audio:"./intro_c1.mp3?v=1400" }],
       briefing:{
         npc:"hal", audio:"./briefing-case1.mp3",
         opening:"Glad county finally sent somebody, Cole. Hell, I'm beat. Look, Elena Vance's tent is torn to shit up near the Fire Tower clearing, lantern still warm, weird prints in the clay. Folks are spinning Stag-Walker stories again, and there's a damn trail-cam frame I can't explain. Just check the clearing, check my desk, and don't go past that ridge alone after dark.",
@@ -2892,7 +3138,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         clueId:"vid_mire", clueName:"Dock Cam Clip (01:17:12 AM)",
         clueDesc:"Flagged night-vision clip proving three heatless cyan orbs drifted dead against the coastal wind right past the sunken rowboat."
       },
-      intro:[{ img:ASSETS.scene_bog, kicker:"CASE 02 // NOVEMBER 03", sub:"CASE 02", main:"THE MIRE-LANTERN", text:"Cold cyan spheres hover silently over the rotting boardwalk of Blackmarsh Bog—moving dead against the coastal wind.", audio:"./intro_c2.mp3?v=1310" }],
+      intro:[{ img:ASSETS.scene_bog, kicker:"CASE 02 // NOVEMBER 03", sub:"CASE 02", main:"THE MIRE-LANTERN", text:"Cold cyan spheres hover silently over the rotting boardwalk of Blackmarsh Bog—moving dead against the coastal wind.", audio:"./intro_c2.mp3?v=1400" }],
       briefing:{
         npc:"marge", audio:"./briefing-case2.mp3",
         opening:"Pour yourself some coffee, Cole, you're gonna need it. Two of my regulars vanished out on Blackmarsh Bog last night. Their pickup's still sitting outside my window. County cops won't touch that place, say it's swamp gas. Bullshit. People saw pale blue lights moving dead against the wind. I've lost enough neighbors in this town. Go look at that boardwalk and find those boys.",
@@ -2984,7 +3230,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         clueId:"vid_caller", clueName:"Mill CCTV Loop (01:40:12 AM)",
         clueDesc:"Flagged security-cam clip showing a digital speaker spike at 01:40:12 followed by a second unrecorded acoustic tremor answering from the fog."
       },
-      intro:[{ img:ASSETS.scene_mill, kicker:"CASE 03 // NOVEMBER 11", sub:"CASE 03", main:"THE PALE CALLER", text:"Inside the abandoned mill, sawdust catches the lone work-lamp. At 01:40 AM, a dead man's cough echoed across Cedar Creek.", audio:"./intro_c3.mp3?v=1310" }],
+      intro:[{ img:ASSETS.scene_mill, kicker:"CASE 03 // NOVEMBER 11", sub:"CASE 03", main:"THE PALE CALLER", text:"Inside the abandoned mill, sawdust catches the lone work-lamp. At 01:40 AM, a dead man's cough echoed across Cedar Creek.", audio:"./intro_c3.mp3?v=1400" }],
       briefing:{
         npc:"arthur", audio:"./briefing-case3.mp3",
         opening:"Shut the door, Cole. You hear how quiet it is outside? That ain't normal. My reel-to-reel caught it at one-forty in the morning near Cedar Creek Mill. Something calling out in a dead man's voice, pulling folks onto the covered bridge. Everyone in town thinks I lost my damn mind, calls it a prank. Check my tapes. Something's been nesting in that timber line since ninety-eight, and it's waking up.",
@@ -3166,7 +3412,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   // v12.0: Hyper-realistic masculine breathing -> massive creature growl/roar -> terrified man's scream
   const sfxBreath = document.getElementById("sfx-breath");
   const sfxViolin = document.getElementById("sfx-violin");
-  sfxBreath.src = "./splash_horror.mp3?v=1310";
+  sfxBreath.src = "./splash_horror.mp3?v=1400";
   sfxBreath.volume = 0.94;
   sfxViolin.src = "";
   sfxViolin.volume = 0;
@@ -3524,18 +3770,15 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   let tileW = 1600;
   function sizePanorama() {
     const vpEl = document.getElementById("pano-viewport");
-    const vh = (vpEl && vpEl.clientHeight) ? vpEl.clientHeight : Math.round(window.innerHeight * 0.42);
+    const vh = (vpEl && vpEl.clientHeight) ? vpEl.clientHeight : Math.round(window.innerHeight * 0.60);
     const vw = (vpEl && vpEl.clientWidth) ? vpEl.clientWidth : window.innerWidth;
-    // v12.8: True wide 360° panoramic travel across all 4 cardinal stops (0° / 90° / 180° / 270° -> 0°)
-    if (vw < 768 && window.innerHeight > vw) {
-      tileW = Math.max(Math.round(vw * 3.0), Math.round(vh * (16 / 9) * 1.45));
-    } else {
-      tileW = Math.max(Math.round(vw * 2.2), Math.round(vh * (16 / 9) * 1.25));
-    }
+    // v14.0: Full-height natural 16:9 fit — ZERO vertical chopping, crisp detail, generous 360° pan!
+    const nat169 = Math.round(vh * (16 / 9));
+    tileW = Math.max(nat169, Math.round(vw * 1.65));
     const tileA = document.getElementById("tile-a");
     const strip = document.getElementById("pano-strip");
-    if (tileA) tileA.style.width = `${tileW}px`;
-    if (strip) strip.style.width = `${tileW}px`;
+    if (tileA) { tileA.style.width = `${tileW}px`; tileA.style.height = "100%"; }
+    if (strip) { strip.style.width = `${tileW}px`; strip.style.height = "100%"; }
     const fxA = document.getElementById("fx-a");
     if (fxA) { fxA.width = 800; fxA.height = 450; }
     applyPanoramaAngle();
@@ -3890,7 +4133,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     const safeFy = Math.max(18, Math.min(86, fy));
     if (tileA) {
       tileA.style.transformOrigin = `${fx}% ${safeFy}%`;
-      tileA.style.transform = `scale(2.15)`;
+      tileA.style.transform = `scale(2.0)`;
     }
     if (vp) vp.classList.add("is-zoomed");
     setTimeout(updateUVMask, 60);
@@ -4505,7 +4748,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     // v11.8: Ambient/spin scare roll (~22% chance after 2+ arrow spins, 12s cooldown)
     window._spinScareTurns = (window._spinScareTurns || 0) + 1;
     const _nowSc = Date.now();
-    if (state.scaresOn !== false && window._spinScareTurns >= 2 && (_nowSc - _lastPullScareAt > 12000) && Math.random() < 0.22 && window.HOLLOW_PINES_SCARE && typeof window.HOLLOW_PINES_SCARE.trigger === "function") {
+    if (state.scaresOn !== false && window._spinScareTurns >= 2 && (_nowSc - _lastPullScareAt > 12000) && Math.random() < 0.25 && window.HOLLOW_PINES_SCARE && typeof window.HOLLOW_PINES_SCARE.trigger === "function") {
       _lastPullScareAt = _nowSc;
       window._spinScareTurns = 0;
       const _modes = ["silent_peek", "breathing", "mimic_whisper", "creature_roar"];
@@ -6464,103 +6707,155 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   }
 
   /* ---------------- LIVE 4-MODE JUMPSCARE ENGINE WITH MUSIC DIMMING (v10.1) ---------------- */
-  const SCARE_MODES = ["silent_peek", "breathing", "creature_roar", "mimic_whisper"];
-  const SCARE_CONFIG = { enabled: true, cooldownMs: 70000, lastTriggered: 0, startTs: Date.now(), modeIdx: 0 };
+  const SCARE_MODES = ["manifest_growl", "distant_eyes", "edge_peek", "distant_howl"];
+  const SCARE_CONFIG = { enabled: true, cooldownMs: 12000, lastTriggered: 0, startTs: Date.now(), modeIdx: 0 };
 
   function playFeralRoar() {
+    // v14.0: Heavy organic multi-layer low-end predator growl (NO cheesy square beep, NO clipping!)
     if (!state.audioOn) return;
     const ctx = ensureSfxCtx(); if (!ctx) return;
     if (ctx.state === "suspended") ctx.resume().catch(() => {});
     const now = ctx.currentTime;
-    // Layer 1: deep guttural chest growl sweeping downward
-    const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), g1 = ctx.createGain(), f1 = ctx.createBiquadFilter();
-    o1.type = "sawtooth"; o2.type = "square";
-    o1.frequency.setValueAtTime(165, now); o1.frequency.exponentialRampToValueAtTime(52, now + 0.92);
-    o2.frequency.setValueAtTime(171, now); o2.frequency.exponentialRampToValueAtTime(48, now + 0.92);
-    f1.type = "bandpass"; f1.frequency.setValueAtTime(420, now); f1.frequency.exponentialRampToValueAtTime(170, now + 0.9); f1.Q.setValueAtTime(2.6, now);
-    g1.gain.setValueAtTime(0.001, now); g1.gain.linearRampToValueAtTime(0.24, now + 0.08); g1.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
-    o1.connect(f1); o2.connect(f1); f1.connect(g1); g1.connect(ctx.destination);
-    o1.start(now); o2.start(now); o1.stop(now + 0.98); o2.stop(now + 0.98);
-    // Layer 2: wet feral rasp noise through formant sweep
-    const len = Math.floor(ctx.sampleRate * 0.9);
+    const dur = 1.65;
+    // Soft wave shaper for organic throat grit
+    const shaper = ctx.createWaveShaper();
+    const curve = new Float32Array(256);
+    for (let i = 0; i < 256; i++) {
+      const x = (i / 127.5) - 1;
+      curve[i] = Math.tanh(x * 2.1);
+    }
+    shaper.curve = curve;
+
+    // Layer 1: deep guttural vocal-cord chest vibration (112 -> 68 Hz)
+    const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), lfo = ctx.createOscillator(), lfoG = ctx.createGain();
+    o1.type = "sawtooth"; o2.type = "triangle";
+    o1.frequency.setValueAtTime(112, now);
+    o1.frequency.exponentialRampToValueAtTime(84, now + 0.45);
+    o1.frequency.exponentialRampToValueAtTime(68, now + dur);
+    o2.frequency.setValueAtTime(56, now);
+    o2.frequency.exponentialRampToValueAtTime(42, now + dur);
+    lfo.frequency.setValueAtTime(29, now); lfoG.gain.setValueAtTime(11, now);
+    lfo.connect(lfoG); lfoG.connect(o1.frequency);
+
+    const f1 = ctx.createBiquadFilter(); f1.type = "bandpass";
+    f1.frequency.setValueAtTime(280, now); f1.frequency.exponentialRampToValueAtTime(185, now + dur); f1.Q.setValueAtTime(1.8, now);
+    const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.setValueAtTime(75, now);
+    const g1 = ctx.createGain();
+    g1.gain.setValueAtTime(0.001, now);
+    g1.gain.linearRampToValueAtTime(0.26, now + 0.06);
+    g1.gain.setValueAtTime(0.24, now + 1.15);
+    g1.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    o1.connect(shaper); o2.connect(shaper); shaper.connect(f1); f1.connect(hp); hp.connect(g1); g1.connect(ctx.destination);
+    o1.start(now); o2.start(now); lfo.start(now);
+    o1.stop(now + dur + 0.05); o2.stop(now + dur + 0.05); lfo.stop(now + dur + 0.05);
+
+    // Layer 2: raw wet throat-air rasp modulated by breathing cadence
+    const len = Math.floor(ctx.sampleRate * dur);
     const buf = ctx.createBuffer(1, len, ctx.sampleRate), data = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.sin(Math.min(1, i / (len * 0.15)) * Math.PI * 0.5) * (1 - i / len);
+    for (let i = 0; i < len; i++) {
+      const t = i / len;
+      const fry = 0.65 + 0.35 * Math.sin(i / (ctx.sampleRate * 0.006));
+      const env = Math.sin(Math.min(1, t * 12) * Math.PI * 0.5) * (1 - Math.pow(t, 2.2));
+      data[i] = (Math.random() * 2 - 1) * fry * env;
+    }
     const ns = ctx.createBufferSource(); ns.buffer = buf;
-    const fn = ctx.createBiquadFilter(); fn.type = "bandpass"; fn.frequency.setValueAtTime(1180, now); fn.frequency.exponentialRampToValueAtTime(340, now + 0.85); fn.Q.setValueAtTime(3.2, now);
-    const gn = ctx.createGain(); gn.gain.setValueAtTime(0.20, now); gn.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+    const fn = ctx.createBiquadFilter(); fn.type = "bandpass";
+    fn.frequency.setValueAtTime(640, now); fn.frequency.exponentialRampToValueAtTime(340, now + dur); fn.Q.setValueAtTime(2.4, now);
+    const gn = ctx.createGain(); gn.gain.setValueAtTime(0.20, now); gn.gain.exponentialRampToValueAtTime(0.001, now + dur);
     ns.connect(fn); fn.connect(gn); gn.connect(ctx.destination); ns.start(now);
   }
 
-  function playMimicWhisper() {
+  function playDistantHowl(caseId) {
     if (!state.audioOn) return;
     const ctx = ensureSfxCtx(); if (!ctx) return;
     if (ctx.state === "suspended") ctx.resume().catch(() => {});
     const now = ctx.currentTime;
-    const len = Math.floor(ctx.sampleRate * 1.45);
-    const buf = ctx.createBuffer(1, len, ctx.sampleRate), data = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) {
-      const env = Math.sin((i / len) * Math.PI);
-      const syll = 0.45 + 0.55 * Math.abs(Math.sin(i / (ctx.sampleRate * 0.17)));
-      data[i] = (Math.random() * 2 - 1) * env * syll;
+    const dur = 2.45;
+    const o = ctx.createOscillator(), o2 = ctx.createOscillator(), bp = ctx.createBiquadFilter(), g = ctx.createGain();
+    o.type = "triangle"; o2.type = "sine";
+    if (caseId === "stag") {
+      // Deep echoing buck-bellow / ridge howl
+      o.frequency.setValueAtTime(165, now); o.frequency.linearRampToValueAtTime(235, now + 0.55); o.frequency.exponentialRampToValueAtTime(128, now + dur);
+      o2.frequency.setValueAtTime(330, now); o2.frequency.linearRampToValueAtTime(470, now + 0.55); o2.frequency.exponentialRampToValueAtTime(256, now + dur);
+      bp.frequency.setValueAtTime(420, now); bp.Q.setValueAtTime(3.2, now);
+    } else if (caseId === "mire") {
+      // Mournful reed-wail across black water
+      o.frequency.setValueAtTime(420, now); o.frequency.linearRampToValueAtTime(515, now + 0.65); o.frequency.exponentialRampToValueAtTime(305, now + dur);
+      o2.frequency.setValueAtTime(424, now); o2.frequency.linearRampToValueAtTime(521, now + 0.65); o2.frequency.exponentialRampToValueAtTime(309, now + dur);
+      bp.frequency.setValueAtTime(640, now); bp.Q.setValueAtTime(4.0, now);
+    } else {
+      // Pale Caller: hollow distant double whistle-call
+      o.frequency.setValueAtTime(560, now); o.frequency.exponentialRampToValueAtTime(480, now + 0.9);
+      o.frequency.setValueAtTime(520, now + 1.1); o.frequency.exponentialRampToValueAtTime(390, now + dur);
+      o2.frequency.setValueAtTime(280, now); o2.frequency.exponentialRampToValueAtTime(195, now + dur);
+      bp.frequency.setValueAtTime(720, now); bp.Q.setValueAtTime(5.2, now);
     }
-    const ns = ctx.createBufferSource(); ns.buffer = buf;
-    const flt = ctx.createBiquadFilter(); flt.type = "bandpass"; flt.frequency.setValueAtTime(760, now); flt.frequency.linearRampToValueAtTime(1020, now + 0.65); flt.Q.setValueAtTime(4.8, now);
-    const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
-    const g = ctx.createGain(); g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 1.45);
-    ns.connect(flt);
-    if (pan) { pan.pan.setValueAtTime(-0.7, now); pan.pan.linearRampToValueAtTime(0.75, now + 1.4); flt.connect(pan); pan.connect(g); }
-    else flt.connect(g);
-    g.connect(ctx.destination); ns.start(now);
+    bp.type = "bandpass";
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.linearRampToValueAtTime(0.14, now + 0.42);
+    g.gain.setValueAtTime(0.11, now + 1.45);
+    g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    o.connect(bp); o2.connect(bp); bp.connect(g); g.connect(ctx.destination);
+    o.start(now); o2.start(now); o.stop(now + dur + 0.05); o2.stop(now + dur + 0.05);
   }
 
+  function playMimicWhisper() { return playDistantHowl(curC().id); }
   function playBreathScare() {
     if (!state.audioOn) return;
     try {
-      const ctx = sfx.ensure();
-      if (!ctx) return;
+      const ctx = ensureSfxCtx(); if (!ctx) return;
       if (ctx.state === "suspended") ctx.resume().catch(() => {});
       const now = ctx.currentTime;
-      // Non-verbal eerie room-gust + subtle low timber creak/sub-hit (zero legacy voice clip!)
       const len = Math.floor(ctx.sampleRate * 0.95);
       const buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
       for (let i = 0; i < len; i++) {
         const t = i / len;
-        const env = Math.sin(Math.min(1, t * 2.4) * Math.PI * 0.5) * Math.pow(1 - t, 1.35);
-        d[i] = (Math.random() * 2 - 1) * env;
+        d[i] = (Math.random() * 2 - 1) * Math.sin(Math.min(1, t * 2.5) * Math.PI * 0.5) * Math.pow(1 - t, 1.4);
       }
       const ns = ctx.createBufferSource(); ns.buffer = buf;
       const bp = ctx.createBiquadFilter(); bp.type = "bandpass";
-      bp.frequency.setValueAtTime(240, now);
-      bp.frequency.exponentialRampToValueAtTime(520, now + 0.35);
-      bp.frequency.exponentialRampToValueAtTime(190, now + 0.90);
-      bp.Q.setValueAtTime(2.6, now);
-      const g = ctx.createGain();
-      g.gain.setValueAtTime(0.001, now);
-      g.gain.linearRampToValueAtTime(0.16, now + 0.03);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.92);
-      ns.connect(bp); bp.connect(g); g.connect(ctx.destination);
-      ns.start(now);
-      // Faint low eerie sub-pulse underneath
-      const osc = ctx.createOscillator(); osc.type = "triangle";
-      osc.frequency.setValueAtTime(74, now);
-      osc.frequency.exponentialRampToValueAtTime(46, now + 0.48);
-      const og = ctx.createGain();
-      og.gain.setValueAtTime(0.001, now);
-      og.gain.linearRampToValueAtTime(0.14, now + 0.02);
-      og.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
-      osc.connect(og); og.connect(ctx.destination);
-      osc.start(now); osc.stop(now + 0.54);
+      bp.frequency.setValueAtTime(280, now); bp.frequency.exponentialRampToValueAtTime(580, now + 0.35); bp.Q.setValueAtTime(2.6, now);
+      const g = ctx.createGain(); g.gain.setValueAtTime(0.12, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.92);
+      ns.connect(bp); bp.connect(g); g.connect(ctx.destination); ns.start(now);
     } catch(_) {}
   }
 
   function playHeartbeat() {
     if (!state.audioOn) return;
-    sfx.click(58, 0.13, 0.12);
-    setTimeout(() => sfx.click(48, 0.16, 0.09), 210);
+    sfx.click(58, 0.14, 0.16);
+    setTimeout(() => sfx.click(46, 0.17, 0.12), 210);
+  }
+
+  function triggerDistantEyes(caseId) {
+    const layer = document.getElementById("hp-eyes-layer");
+    if (!layer) return;
+    const col = caseId === "stag" ? "#ffcb6b" : caseId === "mire" ? "#7ef9ff" : "#f0f4ff";
+    const glow = caseId === "stag" ? "rgba(255,190,90,0.62)" : caseId === "mire" ? "rgba(110,245,255,0.62)" : "rgba(235,245,255,0.58)";
+    const xs = [22, 34, 66, 78];
+    const ex = xs[Math.floor(Math.random() * xs.length)] + (Math.random() * 6 - 3);
+    const ey = 26 + Math.random() * 18;
+    layer.innerHTML = `<div class="hp-eye-pair" style="left:${ex.toFixed(1)}%;top:${ey.toFixed(1)}%;--eye-col:${col};--eye-glow:${glow};"><span class="hp-eye-dot"></span><span class="hp-eye-dot"></span></div>`;
+    layer.classList.remove("active"); void layer.offsetWidth; layer.classList.add("active");
+    playBreathScare();
+    setTimeout(() => { layer.classList.remove("active"); layer.innerHTML = ""; }, 2900);
+  }
+
+  function triggerEdgePeek(caseId) {
+    const wrap = document.getElementById("hp-edge-peek");
+    const img = document.getElementById("hp-edge-peek-img");
+    if (!wrap || !img) return;
+    img.src = caseId === "stag" ? ASSETS.peek_stag : caseId === "mire" ? ASSETS.peek_mire : ASSETS.peek_caller;
+    const side = Math.random() < 0.5 ? "side-left" : "side-right";
+    wrap.className = "";
+    void wrap.offsetWidth;
+    wrap.className = `active ${side}`;
+    playHeartbeat();
+    playBreathScare();
+    setTimeout(() => { wrap.className = ""; }, 2300);
   }
 
   let scareRestoreFailSafe = null;
-  function restoreMusicSmooth(targetVol = 0.42, ms = 1350) {
+  function restoreMusicSmooth(targetVol = 0.42, ms = 1200) {
     clearTimeout(scareRestoreFailSafe);
     if (!bgMusic || !state.audioOn || userMuted) return;
     const goal = Math.max(0.32, Math.min(0.65, targetVol || 0.42));
@@ -6578,80 +6873,82 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   function triggerScare(forcedMode) {
     if (!SCARE_CONFIG.enabled || state.scaresOn === false) return false;
     const now = Date.now();
-    if (!forcedMode && now - SCARE_CONFIG.startTs < 10000) return false;
+    if (!forcedMode && now - SCARE_CONFIG.startTs < 8000) return false;
     if (!forcedMode && now - SCARE_CONFIG.lastTriggered < SCARE_CONFIG.cooldownMs) return false;
     if (!forcedMode && !document.getElementById("screen-explore").classList.contains("active")) return false;
     SCARE_CONFIG.lastTriggered = now;
 
-    const mode = forcedMode || SCARE_MODES[SCARE_CONFIG.modeIdx++ % SCARE_MODES.length];
+    // Normalize legacy mode aliases to the 4 v14.0 encounters
+    const alias = {
+      creature_roar: "manifest_growl",
+      plate: "manifest_growl",
+      silent_peek: "edge_peek",
+      breathing: "distant_eyes",
+      mimic_whisper: "distant_howl"
+    };
+    const rawMode = forcedMode ? (alias[forcedMode] || forcedMode) : SCARE_MODES[SCARE_CONFIG.modeIdx++ % SCARE_MODES.length];
+    const mode = SCARE_MODES.includes(rawMode) ? rawMode : SCARE_MODES[SCARE_CONFIG.modeIdx++ % SCARE_MODES.length];
     const c = curC();
     const plate = c.id === "stag" ? ASSETS.scare_stag : c.id === "mire" ? ASSETS.scare_mire : ASSETS.scare_caller;
     const ov = document.getElementById("scare-overlay");
     const im = document.getElementById("scare-img");
     const fl = document.getElementById("scare-flash");
-    const prevVol = bgMusic ? Math.max(0.22, bgMusic.volume || 0.32) : 0.32;
+    const vpEl = document.getElementById("pano-viewport");
+    const prevVol = bgMusic ? Math.max(0.24, bgMusic.volume || 0.34) : 0.34;
 
-    // Only dim music for an active, noticeable scare — never leave music dead or silent!
-    const _ent = document.getElementById("active-peeker");
-    if (mode === "silent_peek" && !_ent) return false;
-    const duckTo = mode === "silent_peek" ? 0.10 : (mode === "mimic_whisper" ? 0.12 : 0.09);
     if (bgMusic && state.audioOn && !userMuted) {
-      try { bgMusic.volume = duckTo; } catch(_) {}
+      try { bgMusic.volume = mode === "manifest_growl" ? 0.06 : 0.12; } catch(_) {}
       clearTimeout(scareRestoreFailSafe);
-      scareRestoreFailSafe = setTimeout(() => restoreMusicSmooth(prevVol, 1200), 2200);
+      scareRestoreFailSafe = setTimeout(() => restoreMusicSmooth(prevVol, 1200), 3000);
     }
 
-    // v11.9: Zero-telegraphing sudden hit (0-35ms jitter instead of 180ms lag!)
-    const hitDelay = Math.floor(Math.random() * 36);
+    const hitDelay = Math.floor(Math.random() * 28);
     setTimeout(() => {
-      if (mode === "silent_peek") {
-        triggerInScenePeek(1650);
-        playHeartbeat();
-        setTimeout(() => restoreMusicSmooth(prevVol, 1200), 1900);
-      } else if (mode === "breathing") {
-        playBreathScare();
-        const vpEl = document.getElementById("pano-viewport");
-        if (vpEl) {
-          vpEl.style.filter = "brightness(0.68) contrast(1.22)";
-          setTimeout(() => { vpEl.style.filter = ""; }, 1150);
-        }
-        setTimeout(() => restoreMusicSmooth(prevVol, 1200), 1450);
-      } else if (mode === "mimic_whisper") {
-        playMimicWhisper();
-        const vpEl = document.getElementById("pano-viewport");
-        if (vpEl) {
-          vpEl.classList.remove("hp-shake-hit"); void vpEl.offsetWidth; vpEl.classList.add("hp-shake-hit");
-          setTimeout(() => vpEl.classList.remove("hp-shake-hit"), 280);
-        }
-        setTimeout(() => restoreMusicSmooth(prevVol, 1200), 1400);
-      } else if (ov && im && fl) {
+      if (mode === "manifest_growl" && ov && im && fl) {
         im.src = plate;
         fl.classList.remove("flash"); void fl.offsetWidth; fl.classList.add("flash");
+        ov.classList.add("mode-manifest");
         ov.classList.add("active");
-        const vpEl = document.getElementById("pano-viewport");
         if (vpEl) {
           vpEl.classList.remove("hp-shake-hit"); void vpEl.offsetWidth; vpEl.classList.add("hp-shake-hit");
-          setTimeout(() => vpEl.classList.remove("hp-shake-hit"), 280);
+          setTimeout(() => vpEl.classList.remove("hp-shake-hit"), 420);
         }
         playFeralRoar();
-        if (navigator.vibrate) try { navigator.vibrate([110, 35, 160]); } catch(_) {}
-        setTimeout(() => { ov.classList.remove("active"); restoreMusicSmooth(prevVol, 1200); }, 680);
+        if (navigator.vibrate) try { navigator.vibrate([120, 40, 180, 35, 90]); } catch(_) {}
+        setTimeout(() => {
+          ov.classList.remove("active");
+          ov.classList.remove("mode-manifest");
+          restoreMusicSmooth(prevVol, 1200);
+        }, 2050);
+      } else if (mode === "distant_eyes") {
+        triggerDistantEyes(c.id);
+        setTimeout(() => restoreMusicSmooth(prevVol, 1200), 2600);
+      } else if (mode === "edge_peek") {
+        triggerEdgePeek(c.id);
+        setTimeout(() => restoreMusicSmooth(prevVol, 1200), 2200);
+      } else {
+        // distant_howl
+        playDistantHowl(c.id);
+        if (vpEl) {
+          vpEl.classList.remove("howl-pulse"); void vpEl.offsetWidth; vpEl.classList.add("howl-pulse");
+          setTimeout(() => vpEl.classList.remove("howl-pulse"), 2550);
+        }
+        setTimeout(() => restoreMusicSmooth(prevVol, 1200), 2550);
       }
     }, hitDelay);
     return true;
   }
-  window.HOLLOW_PINES_SCARE = { config: SCARE_CONFIG, trigger: triggerScare, peek: triggerInScenePeek };
+  window.HOLLOW_PINES_SCARE = { config: SCARE_CONFIG, trigger: triggerScare, peek: triggerEdgePeek, eyes: triggerDistantEyes, howl: playDistantHowl };
   setInterval(() => {
     if (!SCARE_CONFIG.enabled || state.scaresOn === false) return;
     if (!document.getElementById("screen-explore").classList.contains("active")) return;
     const now = Date.now();
     if (now - _lastPullScareAt < 12000) return;
-    if (Math.random() < 0.30) {
+    if (Math.random() < 0.35) {
       _lastPullScareAt = now;
-      const ambModes = ["breathing", "mimic_whisper", "silent_peek", "creature_roar"];
-      triggerScare(ambModes[Math.floor(Math.random() * ambModes.length)]);
+      triggerScare();
     }
-  }, 18000);
+  }, 16000);
 
   /* ---------------- LIVE ATMOSPHERIC SCENE FX ENGINE (PAN-SYNCED, 60FPS LIGHT) ---------------- */
   const fxParticles = Array.from({ length: 42 }, (_, i) => ({
