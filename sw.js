@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hollow-pines-v14-3';
+const CACHE_NAME = 'hollow-pines-v15-4';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -7,16 +7,20 @@ const CORE_ASSETS = [
   './icon-512.png'
 ];
 const OPTIONAL_ASSETS = [
-  './bayou-theme.mp3',
-  './amb_forest.mp3',
-  './amb_marsh.mp3',
-  './amb_indoor_wood.mp3',
-  './amb_diner.mp3',
-  './amb_mill.mp3',
-  './splash_horror.mp3',
-  './intro_c1.mp3',
-  './intro_c2.mp3',
-  './intro_c3.mp3',
+  './bayou-theme.mp3?v=1500',
+  './amb_forest.mp3?v=1520',
+  './amb_marsh.mp3?v=1520',
+  './amb_indoor_wood.mp3?v=1520',
+  './amb_diner.mp3?v=1520',
+  './amb_mill.mp3?v=1520',
+  './scare_twig.mp3?v=1520',
+  './scare_creak.mp3?v=1520',
+  './scare_rustle.mp3?v=1520',
+  './scare_distant_call.mp3?v=1520',
+  './splash_horror.mp3?v=1540',
+  './intro_c1.mp3?v=1500',
+  './intro_c2.mp3?v=1500',
+  './intro_c3.mp3?v=1500',
   './briefing-case1.mp3',
   './briefing-case2.mp3',
   './briefing-case3.mp3',

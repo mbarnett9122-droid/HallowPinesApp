@@ -1928,17 +1928,7 @@
   45%  { transform: scale(1.01) translate3d(-3px, 1px, 0); opacity: 1; }
   100% { transform: scale(1.08) translate3d(0, 0, 0); opacity: 0.96; }
 }
-.hp-shake-hit {
-  animation: hpScreenShake 0.24s linear 1;
-}
-@keyframes hpScreenShake {
-  0%   { transform: translate3d(0, 0, 0); }
-  20%  { transform: translate3d(-7px, 2px, 0); }
-  40%  { transform: translate3d(7px, -3px, 0); }
-  60%  { transform: translate3d(-5px, 1px, 0); }
-  80%  { transform: translate3d(4px, -1px, 0); }
-  100% { transform: translate3d(0, 0, 0); }
-}
+/* v14.7: hpScreenShake removed — subtle atmospheric dread only */
 
 
 /* === HOLLOW PINES v14.0: FULL-HEIGHT FLEX VIEWPORT, CRISP NIGHT LIGHTING & 4-MODE HORROR === */
@@ -2178,45 +2168,7 @@
 
 
 /* === HOLLOW PINES v14.1: IN-SCENE MANIFESTATION & FIELD PC DEDUCTION MINI-GAME === */
-#hp-manifest-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 18;
-  display: none;
-  align-items: flex-end;
-  justify-content: center;
-  overflow: hidden;
-  background: radial-gradient(ellipse at 50% 60%, rgba(0,0,0,0.08) 0%, rgba(2,4,5,0.72) 85%);
-}
-#hp-manifest-layer.active {
-  display: flex;
-  animation: hpManifestBg 1.9s ease-out forwards;
-}
-#hp-manifest-layer img {
-  height: 78%;
-  width: auto;
-  max-width: 86%;
-  object-fit: contain;
-  margin-bottom: -2%;
-  filter: drop-shadow(0 0 26px rgba(0,0,0,0.96)) drop-shadow(0 0 12px rgba(205,220,235,0.22)) contrast(1.26) brightness(0.90);
-  animation: hpManifestCutout 1.9s cubic-bezier(0.14, 0.88, 0.24, 1) forwards;
-}
-@keyframes hpManifestBg {
-  0%   { opacity: 0; }
-  10%  { opacity: 1; }
-  80%  { opacity: 0.92; }
-  100% { opacity: 0; }
-}
-@keyframes hpManifestCutout {
-  0%   { opacity: 0; transform: scale(0.72) translateY(28px); }
-  10%  { opacity: 1; transform: scale(1.04) translateY(0); }
-  26%  { opacity: 1; transform: scale(1.06) translateX(-4px); }
-  44%  { opacity: 0.98; transform: scale(1.07) translateX(4px); }
-  68%  { opacity: 0.94; transform: scale(1.09) translateX(-2px); }
-  85%  { opacity: 0.65; transform: scale(1.12) translateY(6px); }
-  100% { opacity: 0; transform: scale(1.16) translateY(14px); }
-}
+/* v14.7: #hp-manifest-layer pop-up cutout removed */
 
 /* Field PC Deduction Mini-Game */
 .pc-deduct-box {
@@ -2314,6 +2266,95 @@
   100% { opacity: 0; transform: scaleX(-1) translate(-88%, 14px) rotate(-13deg) scale(0.88); }
 }
 
+
+/* === HOLLOW PINES v14.7: TRUE WORLD-SPACE DEPTH-LAYERED PEEK (INSIDE #tile-a) === */
+#tile-a > .peeker-layer {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 12 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+}
+.hp-peek-clip {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 12;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+}
+.hp-peek-shadow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: transform 0.65s cubic-bezier(0.22, 0.72, 0.28, 1), opacity 0.48s ease-out;
+}
+.hp-peek-clip.tint-outdoor .hp-peek-shadow {
+  filter: brightness(0.26) contrast(1.42) saturate(0.22) drop-shadow(0 0 6px rgba(145, 178, 200, 0.22));
+}
+.hp-peek-clip.tint-indoor .hp-peek-shadow {
+  filter: brightness(0.22) contrast(1.46) saturate(0.18) drop-shadow(0 0 5px rgba(185, 148, 102, 0.16));
+}
+.hp-peek-clip.dir-right .hp-peek-shadow {
+  transform: translateX(-106%) scale(0.98);
+  transform-origin: left bottom;
+}
+.hp-peek-clip.dir-left .hp-peek-shadow {
+  transform: translateX(106%) scaleX(-1) scale(0.98);
+  transform-origin: right bottom;
+}
+.hp-peek-clip.dir-right.is-peeking .hp-peek-shadow {
+  opacity: 0.90;
+  transform: translateX(-18%) scale(1.00);
+  animation: hpPeekBreatheR 2.6s ease-in-out 0.62s both;
+}
+.hp-peek-clip.dir-left.is-peeking .hp-peek-shadow {
+  opacity: 0.90;
+  transform: translateX(18%) scaleX(-1) scale(1.00);
+  animation: hpPeekBreatheL 2.6s ease-in-out 0.62s both;
+}
+@keyframes hpPeekBreatheR {
+  0%   { transform: translateX(-18%) translateY(0px) scale(1.00); }
+  50%  { transform: translateX(-14%) translateY(-2px) scale(1.018); }
+  100% { transform: translateX(-18%) translateY(0px) scale(1.00); }
+}
+@keyframes hpPeekBreatheL {
+  0%   { transform: translateX(18%) scaleX(-1) translateY(0px) scale(1.00); }
+  50%  { transform: translateX(14%) scaleX(-1) translateY(-2px) scale(1.018); }
+  100% { transform: translateX(18%) scaleX(-1) translateY(0px) scale(1.00); }
+}
+.hp-world-eyes {
+  position: absolute;
+  display: inline-flex;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 13;
+  opacity: 0;
+  animation: hpEyesBlink 3.1s ease-in-out forwards;
+}
+.hp-world-eyes span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--eye-col, #e8c98a);
+  box-shadow: 0 0 8px 2px var(--eye-glow, rgba(232,201,138,0.55));
+}
+@keyframes hpEyesBlink {
+  0%   { opacity: 0; }
+  18%  { opacity: 0.78; }
+  36%  { opacity: 0.72; }
+  41%  { opacity: 0.08; }
+  46%  { opacity: 0.80; }
+  78%  { opacity: 0.62; }
+  100% { opacity: 0; }
+}
+
 </style>
 </head>
 <body>
@@ -2329,12 +2370,12 @@
   <div class="splash-stage" id="splash-stage">
     <canvas id="splash-canvas" width="512" height="512"></canvas>
   </div>
-  <span class="build-badge">BUILD v14.3</span>
+  <span class="build-badge">BUILD v15.4</span>
   <button class="splash-skip" id="splash-skip-btn" type="button">Skip &rarr;</button>
 </div>
 
 <!-- REAL HTML5 BACKGROUND MUSIC PLAYER (./bayou-theme.mp3) + EMBEDDED HORROR FOLEY -->
-<audio id="bg-music" src="./bayou-theme.mp3?v=1430" loop preload="auto"></audio>
+<audio id="bg-music" src="./bayou-theme.mp3?v=1500" loop preload="auto"></audio>
 <audio id="sfx-breath" preload="auto"></audio>
 <audio id="sfx-violin" preload="auto"></audio>
 <audio id="briefing-audio" preload="auto"></audio>
@@ -2346,7 +2387,7 @@
   <div class="board-wrap">
     <div class="board-header">
       <div>
-        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v14.3</div>
+        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v15.4</div>
         <h1 class="title">HOLLOW PINES</h1>
         <p class="subtitle">
           Investigate seamless 360° panoramic crime scenes, cross-reference archived records on the <strong>Field PC</strong>, scrub found-footage <strong>Video Evidence</strong>, and expose lies across three standalone cryptid cases.
@@ -2367,7 +2408,7 @@
     </div>
 
     <div class="case-grid" id="case-grid"></div>
-    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v14.3</div>
+    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v15.4</div>
   </div>
 </section>
 
@@ -2392,10 +2433,8 @@
       <span class="iz-status" id="iz-status">INSPECTING</span>
     </div>
     <div class="tool-overlay flashlight" id="tool-overlay"></div>
-    <div id="hp-edge-peek" aria-hidden="true"><img id="hp-edge-peek-img" alt=""></div>
-    <div id="hp-eyes-layer" aria-hidden="true"></div>
-    <div id="hp-manifest-layer" aria-hidden="true"><img id="hp-manifest-img" alt=""></div>
-  </div>
+        <div id="hp-eyes-layer" aria-hidden="true"></div>
+      </div>
 
     <button class="edge-nudge left" id="edge-left-btn" type="button" aria-label="Pan Left">&lsaquo;</button>
   <button class="edge-nudge right" id="edge-right-btn" type="button" aria-label="Pan Right">&rsaquo;</button>
@@ -3224,7 +3263,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         clueId:"vid_stag", clueName:"CAM-04 Trail-Cam Frame (02:14:07 AM)",
         clueDesc:"Flagged trail-cam frame showing a towering nine-foot antlered figure standing dead still between the pines — far taller than Arthur's 6-foot decoy rig."
       },
-      intro:[{ img:ASSETS.scene_clearing, kicker:"CASE 01 // OCTOBER 27", sub:"CASE 01", main:"THE STAG-WALKER", text:"Hollow Pines smells of wet cedar and secrets. At 02:14 AM, Elena Vance's campsite went quiet below the wooden fire tower.", audio:"./intro_c1.mp3?v=1430" }],
+      intro:[{ img:ASSETS.scene_clearing, kicker:"CASE 01 // OCTOBER 27", sub:"CASE 01", main:"THE STAG-WALKER", text:"Hollow Pines smells of wet cedar and secrets. At 02:14 AM, Elena Vance's campsite went quiet below the wooden fire tower.", audio:"./intro_c1.mp3?v=1500" }],
       briefing:{
         npc:"hal", audio:"./briefing-case1.mp3",
         opening:"Glad county finally sent somebody, Cole. Hell, I'm beat. Look, Elena Vance's tent is torn to shit up near the Fire Tower clearing, lantern still warm, weird prints in the clay. Folks are spinning Stag-Walker stories again, and there's a damn trail-cam frame I can't explain. Just check the clearing, check my desk, and don't go past that ridge alone after dark.",
@@ -3335,7 +3374,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         clueId:"vid_mire", clueName:"Dock Cam Clip (01:17:12 AM)",
         clueDesc:"Flagged night-vision clip proving three heatless cyan orbs drifted dead against the coastal wind right past the sunken rowboat."
       },
-      intro:[{ img:ASSETS.scene_bog, kicker:"CASE 02 // NOVEMBER 03", sub:"CASE 02", main:"THE MIRE-LANTERN", text:"Cold cyan spheres hover silently over the rotting boardwalk of Blackmarsh Bog—moving dead against the coastal wind.", audio:"./intro_c2.mp3?v=1430" }],
+      intro:[{ img:ASSETS.scene_bog, kicker:"CASE 02 // NOVEMBER 03", sub:"CASE 02", main:"THE MIRE-LANTERN", text:"Cold cyan spheres hover silently over the rotting boardwalk of Blackmarsh Bog—moving dead against the coastal wind.", audio:"./intro_c2.mp3?v=1500" }],
       briefing:{
         npc:"marge", audio:"./briefing-case2.mp3",
         opening:"Pour yourself some coffee, Cole, you're gonna need it. Two of my regulars vanished out on Blackmarsh Bog last night. Their pickup's still sitting outside my window. County cops won't touch that place, say it's swamp gas. Bullshit. People saw pale blue lights moving dead against the wind. I've lost enough neighbors in this town. Go look at that boardwalk and find those boys.",
@@ -3444,7 +3483,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         clueId:"vid_caller", clueName:"Mill CCTV Loop (01:40:12 AM)",
         clueDesc:"Flagged security-cam clip showing a digital speaker spike at 01:40:12 followed by a second unrecorded acoustic tremor answering from the fog."
       },
-      intro:[{ img:ASSETS.scene_mill, kicker:"CASE 03 // NOVEMBER 11", sub:"CASE 03", main:"THE PALE CALLER", text:"Inside the abandoned mill, sawdust catches the lone work-lamp. At 01:40 AM, a dead man's cough echoed across Cedar Creek.", audio:"./intro_c3.mp3?v=1430" }],
+      intro:[{ img:ASSETS.scene_mill, kicker:"CASE 03 // NOVEMBER 11", sub:"CASE 03", main:"THE PALE CALLER", text:"Inside the abandoned mill, sawdust catches the lone work-lamp. At 01:40 AM, a dead man's cough echoed across Cedar Creek.", audio:"./intro_c3.mp3?v=1500" }],
       briefing:{
         npc:"arthur", audio:"./briefing-case3.mp3",
         opening:"Shut the door, Cole. You hear how quiet it is outside? That ain't normal. My reel-to-reel caught it at one-forty in the morning near Cedar Creek Mill. Something calling out in a dead man's voice, pulling folks onto the covered bridge. Everyone in town thinks I lost my damn mind, calls it a prank. Check my tapes. Something's been nesting in that timber line since ninety-eight, and it's waking up.",
@@ -3645,7 +3684,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   // v12.0: Hyper-realistic masculine breathing -> massive creature growl/roar -> terrified man's scream
   const sfxBreath = document.getElementById("sfx-breath");
   const sfxViolin = document.getElementById("sfx-violin");
-  sfxBreath.src = "./splash_horror.mp3?v=1430";
+  sfxBreath.src = "./splash_horror.mp3?v=1540";
   sfxBreath.volume = 0.94;
   sfxViolin.src = "";
   sfxViolin.volume = 0;
@@ -4435,11 +4474,9 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     const spent = Date.now() - _zoneEnteredAt;
     const now = Date.now();
     // Pull-out jumpscare on exit (~32% chance if interacted or >=3s spent, 22s cooldown, respects Scares toggle)
-    if (state.scaresOn !== false && spent >= 800 && (now - _lastPullScareAt > 12000) && Math.random() < 0.45 && window.HOLLOW_PINES_SCARE) {
+    if (state.scaresOn !== false && spent >= 800 && (now - _lastPullScareAt > 55000) && Math.random() < 0.14 && window.HOLLOW_PINES_SCARE) {
       _lastPullScareAt = now;
-      const modes = ["silent_peek", "breathing", "mimic_whisper", "creature_roar"];
-      const mode = modes[Math.floor(Math.random() * modes.length)];
-      setTimeout(() => window.HOLLOW_PINES_SCARE.trigger(mode), 260);
+      setTimeout(() => window.HOLLOW_PINES_SCARE.trigger(), 260);
     }
     _activeZone = null;
   });
@@ -4953,42 +4990,80 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   }
 
 
-  /* ---------------- v10.1b: PER-SCENE FOREGROUND COVER OCCLUDERS & PEEKERS ---------------- */
+  /* ---------------- v14.7: TRUE DEPTH-LAYERED WORLD-SPACE PEEK ANCHORS (INSIDE #tile-a) ---------------- */
   const SCENE_PEEK_CONFIG = {
-    clearing:  { peeker:"peek_stag",   cover:{ x:4,  y:0,  w:16, h:100 }, ent:{ x:13, y:24, w:16, h:46 }, hideX:"-55%" },
-    station:   { peeker:"peek_stag",   cover:{ x:56, y:24, w:13, h:54  }, ent:{ x:65, y:26, w:14, h:42 }, hideX:"-55%" },
-    loft:      { peeker:"peek_stag",   cover:{ x:0,  y:10, w:10, h:76  }, ent:{ x:6,  y:20, w:15, h:44 }, hideX:"-60%" },
-    bog:       { peeker:"peek_mire",   cover:{ x:68, y:0,  w:14, h:56  }, ent:{ x:61, y:20, w:13, h:34 }, hideX:"58%"  },
-    boathouse: { peeker:"peek_mire",   cover:{ x:59, y:22, w:12, h:64  }, ent:{ x:67, y:30, w:13, h:36 }, hideX:"-58%" },
-    diner:     { peeker:"peek_mire",   cover:{ x:41, y:26, w:7,  h:42  }, ent:{ x:45, y:28, w:11, h:32 }, hideX:"-52%" },
-    levee:     { peeker:"peek_mire",   cover:{ x:74, y:24, w:12, h:40  }, ent:{ x:66, y:32, w:13, h:34 }, hideX:"55%"  },
-    mill:      { peeker:"peek_caller", cover:{ x:7,  y:0,  w:12, h:100 }, ent:{ x:14, y:22, w:15, h:46 }, hideX:"-58%" },
-    bridge:    { peeker:"peek_caller", cover:{ x:3,  y:16, w:13, h:68  }, ent:{ x:11, y:26, w:14, h:42 }, hideX:"-58%" },
-    archive:   { peeker:"peek_caller", cover:{ x:10, y:12, w:10, h:68  }, ent:{ x:16, y:26, w:14, h:42 }, hideX:"-58%" },
-    cellar:    { peeker:"peek_caller", cover:{ x:6,  y:22, w:19, h:66  }, ent:{ x:20, y:24, w:15, h:44 }, hideX:"-58%" }
+    clearing:  { peeker:"peek_stag",   tint:"outdoor", anchors:[
+      { label:"left tree edge",          side:"right", x:18, y:24, w:13, h:42 },
+      { label:"tower corner leg",        side:"right", x:64, y:26, w:12, h:40 },
+      { label:"right Douglas fir trunk", side:"left",  x:74, y:22, w:13, h:44 }
+    ]},
+    station:   { peeker:"peek_stag",   tint:"indoor",  anchors:[
+      { label:"interior doorframe",      side:"right", x:65, y:25, w:12, h:40 },
+      { label:"left wall corner",        side:"right", x:10, y:26, w:12, h:40 }
+    ]},
+    loft:      { peeker:"peek_stag",   tint:"outdoor", anchors:[
+      { label:"left window post",        side:"right", x:8,  y:22, w:13, h:42 },
+      { label:"right railing beam",      side:"left",  x:72, y:22, w:13, h:42 }
+    ]},
+    bog:       { peeker:"peek_mire",   tint:"outdoor", anchors:[
+      { label:"right cypress trunk",     side:"left",  x:58, y:20, w:13, h:36 },
+      { label:"left marsh tree",         side:"right", x:16, y:24, w:12, h:36 }
+    ]},
+    boathouse: { peeker:"peek_mire",   tint:"indoor",  anchors:[
+      { label:"right doorway post",      side:"right", x:67, y:28, w:12, h:36 },
+      { label:"support timber pillar",   side:"left",  x:22, y:28, w:12, h:36 }
+    ]},
+    diner:     { peeker:"peek_mire",   tint:"indoor",  anchors:[
+      { label:"counter pillar",          side:"right", x:46, y:26, w:11, h:32 },
+      { label:"far doorway corner",      side:"left",  x:72, y:24, w:11, h:34 }
+    ]},
+    levee:     { peeker:"peek_mire",   tint:"outdoor", anchors:[
+      { label:"right piling post",       side:"left",  x:63, y:30, w:12, h:34 },
+      { label:"left dike post",          side:"right", x:14, y:30, w:12, h:34 }
+    ]},
+    mill:      { peeker:"peek_caller", tint:"outdoor", anchors:[
+      { label:"left timber beam",        side:"right", x:16, y:22, w:13, h:44 },
+      { label:"right mill post",         side:"left",  x:70, y:24, w:13, h:42 }
+    ]},
+    bridge:    { peeker:"peek_caller", tint:"outdoor", anchors:[
+      { label:"left bridge pylon",       side:"right", x:13, y:24, w:13, h:40 },
+      { label:"right truss frame",       side:"left",  x:72, y:26, w:12, h:38 }
+    ]},
+    archive:   { peeker:"peek_caller", tint:"indoor",  anchors:[
+      { label:"left shelf pillar",       side:"right", x:17, y:25, w:12, h:40 },
+      { label:"right doorway jamb",      side:"left",  x:66, y:24, w:12, h:40 }
+    ]},
+    cellar:    { peeker:"peek_caller", tint:"indoor",  anchors:[
+      { label:"stone corner pillar",     side:"right", x:22, y:24, w:13, h:42 },
+      { label:"right support column",    side:"left",  x:64, y:25, w:12, h:40 }
+    ]}
   };
+  let _activePeekAnchorIdx = 0;
 
-  function setupScenePeekerLayers(sceneId, sceneImg) {
+  function setupScenePeekerLayers(sceneId) {
     const pLayer = document.getElementById("peeker-layer");
     const cLayer = document.getElementById("fg-occluder-layer");
     if (!pLayer || !cLayer) return;
-    pLayer.innerHTML = ""; cLayer.innerHTML = "";
+    pLayer.innerHTML = "";
+    cLayer.innerHTML = "";
     const cfg = SCENE_PEEK_CONFIG[sceneId];
-    if (!cfg || !ASSETS[cfg.peeker]) return;
+    if (!cfg || !ASSETS[cfg.peeker] || !cfg.anchors || !cfg.anchors.length) return;
 
-    const ent = document.createElement("div");
-    ent.className = "peeker-entity";
-    ent.id = "active-peeker";
-    ent.style.left = `${cfg.ent.x}%`; ent.style.top = `${cfg.ent.y}%`;
-    ent.style.width = `${cfg.ent.w}%`; ent.style.height = `${cfg.ent.h}%`;
-    ent.style.transform = `translateX(${cfg.hideX})`;
-    ent.innerHTML = `<img src="${ASSETS[cfg.peeker]}" alt="">`;
-    pLayer.appendChild(ent);
-
-    // v11.8: Disabled misaligned .fg-occluder duplicate scene-slice (fixed sharp vertical tent/forest seam across all 11 scenes).
+    cfg.anchors.forEach((a, idx) => {
+      const clip = document.createElement("div");
+      clip.className = `hp-peek-clip dir-${a.side} tint-${cfg.tint || "outdoor"}`;
+      clip.dataset.anchorLabel = a.label;
+      clip.dataset.anchorIdx = String(idx);
+      clip.style.left = `${a.x}%`;
+      clip.style.top = `${a.y}%`;
+      clip.style.width = `${a.w}%`;
+      clip.style.height = `${a.h}%`;
+      clip.innerHTML = `<img class="hp-peek-shadow" src="${ASSETS[cfg.peeker]}" alt="">`;
+      pLayer.appendChild(clip);
+    });
   }
 
-  let peekActiveTimer = null;
+    let peekActiveTimer = null;
   function triggerInScenePeek(holdMs = 1550) {
     if (state.scaresOn === false) return false;
     const ent = document.getElementById("active-peeker");
@@ -5042,12 +5117,10 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     // v11.8: Ambient/spin scare roll (~22% chance after 2+ arrow spins, 12s cooldown)
     window._spinScareTurns = (window._spinScareTurns || 0) + 1;
     const _nowSc = Date.now();
-    if (state.scaresOn !== false && window._spinScareTurns >= 2 && (_nowSc - _lastPullScareAt > 12000) && Math.random() < 0.25 && window.HOLLOW_PINES_SCARE && typeof window.HOLLOW_PINES_SCARE.trigger === "function") {
+    if (state.scaresOn !== false && window._spinScareTurns >= 3 && (_nowSc - _lastPullScareAt > 55000) && Math.random() < 0.08 && window.HOLLOW_PINES_SCARE && typeof window.HOLLOW_PINES_SCARE.trigger === "function") {
       _lastPullScareAt = _nowSc;
       window._spinScareTurns = 0;
-      const _modes = ["silent_peek", "breathing", "mimic_whisper", "creature_roar"];
-      const _m = _modes[Math.floor(Math.random() * _modes.length)];
-      window.HOLLOW_PINES_SCARE.trigger(_m);
+      window.HOLLOW_PINES_SCARE.trigger();
     }
   }
 
@@ -5078,11 +5151,9 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     const spent = Date.now() - _zoneEnteredAt;
     const now = Date.now();
     // Preserve rare randomized pull-out jumpscare (~32% chance, 22s cooldown, all 4 modes)
-    if (allowScare && state.scaresOn !== false && spent >= 800 && (now - _lastPullScareAt > 12000) && Math.random() < 0.45 && window.HOLLOW_PINES_SCARE && typeof window.HOLLOW_PINES_SCARE.trigger === "function") {
+    if (allowScare && state.scaresOn !== false && spent >= 800 && (now - _lastPullScareAt > 55000) && Math.random() < 0.14 && window.HOLLOW_PINES_SCARE && typeof window.HOLLOW_PINES_SCARE.trigger === "function") {
       _lastPullScareAt = now;
-      const modes = ["silent_peek", "breathing", "mimic_whisper", "creature_roar"];
-      const mode = modes[Math.floor(Math.random() * modes.length)];
-      window.HOLLOW_PINES_SCARE.trigger(mode);
+      window.HOLLOW_PINES_SCARE.trigger();
     }
     _activeZone = null;
   }
@@ -7005,17 +7076,17 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
 
   /* ---------------- v14.1: SCENE NIGHT AMBIENCE CONTROLLER (CUTS MUSIC IN ALL 11 SCENES!) ---------------- */
   const SCENE_AMB_MAP = {
-    clearing:  "./amb_forest.mp3?v=1430",
-    loft:      "./amb_forest.mp3?v=1430",
-    bog:       "./amb_marsh.mp3?v=1430",
-    levee:     "./amb_marsh.mp3?v=1430",
-    station:   "./amb_indoor_wood.mp3?v=1430",
-    boathouse: "./amb_indoor_wood.mp3?v=1430",
-    archive:   "./amb_indoor_wood.mp3?v=1430",
-    diner:     "./amb_diner.mp3?v=1430",
-    mill:      "./amb_mill.mp3?v=1430",
-    bridge:    "./amb_mill.mp3?v=1430",
-    cellar:    "./amb_mill.mp3?v=1430"
+    clearing:  "./amb_forest.mp3?v=1520",
+    loft:      "./amb_forest.mp3?v=1520",
+    bog:       "./amb_marsh.mp3?v=1520",
+    levee:     "./amb_marsh.mp3?v=1520",
+    station:   "./amb_indoor_wood.mp3?v=1520",
+    boathouse: "./amb_indoor_wood.mp3?v=1520",
+    archive:   "./amb_indoor_wood.mp3?v=1520",
+    diner:     "./amb_diner.mp3?v=1520",
+    mill:      "./amb_mill.mp3?v=1520",
+    bridge:    "./amb_mill.mp3?v=1520",
+    cellar:    "./amb_mill.mp3?v=1520"
   };
   const ambientNightEl = document.getElementById("ambient-night");
   let _inExploreScene = false;
@@ -7052,7 +7123,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
       _fadeAudioEl(bgMusic, 0, 600, true);
       if (ambientNightEl) {
         const sid = (typeof curC === "function" && curC() && curC().order) ? curC().order[curS().sceneIdx] : "clearing";
-        const wantUrl = SCENE_AMB_MAP[sid] || "./amb_forest.mp3?v=1430";
+        const wantUrl = SCENE_AMB_MAP[sid] || "./amb_forest.mp3?v=1520";
         if (_activeAmbUrl !== wantUrl) {
           _activeAmbUrl = wantUrl;
           // Smooth crossfade out old track, swap source, fade in new track!
@@ -7162,8 +7233,8 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     o1.start(now); o2.start(now); o1.stop(now + dur + 0.04); o2.stop(now + dur + 0.04);
   }
 
-  const SCARE_MODES = ["manifest_growl", "edge_peek", "distant_eyes", "distant_howl", "twig_snap", "distant_scream"];
-  const SCARE_CONFIG = { enabled: true, cooldownMs: 12000, lastTriggered: 0, startTs: Date.now(), modeIdx: 0 };
+  const SCARE_MODES = ["twig_snap", "timber_shift", "leaf_rustle", "distant_call", "distant_eyes", "edge_peek"];
+  const SCARE_CONFIG = { enabled: true, cooldownMs: 55000, peekCooldownMs: 75000, lastTriggered: 0, lastPeekAt: 0, startTs: Date.now(), modeIdx: 0 };
 
   function playFeralRoar() {
     // v14.0: Heavy organic multi-layer low-end predator growl (NO cheesy square beep, NO clipping!)
@@ -7282,34 +7353,61 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   }
 
   function triggerDistantEyes(caseId) {
-    const layer = document.getElementById("hp-eyes-layer");
-    if (!layer) return;
-    const col = caseId === "stag" ? "#ffcb6b" : caseId === "mire" ? "#7ef9ff" : "#f0f4ff";
-    const glow = caseId === "stag" ? "rgba(255,190,90,0.62)" : caseId === "mire" ? "rgba(110,245,255,0.62)" : "rgba(235,245,255,0.58)";
-    const INDOOR_SCENES = new Set(["station","loft","boathouse","diner","archive","cellar"]);
-    const _curSid = (curC() && curC().order) ? curC().order[curS().sceneIdx] : "clearing";
-    const isIndoor = INDOOR_SCENES.has(_curSid);
-    const xs = isIndoor ? [11, 16, 84, 89] : [22, 34, 66, 78];
-    const ex = xs[Math.floor(Math.random() * xs.length)] + (Math.random() * 4 - 2);
-    const ey = isIndoor ? (18 + Math.random() * 20) : (26 + Math.random() * 18);
-    layer.innerHTML = `<div class="hp-eye-pair" style="left:${ex.toFixed(1)}%;top:${ey.toFixed(1)}%;--eye-col:${col};--eye-glow:${glow};"><span class="hp-eye-dot"></span><span class="hp-eye-dot"></span></div>`;
-    layer.classList.remove("active"); void layer.offsetWidth; layer.classList.add("active");
-    playBreathScare();
-    setTimeout(() => { layer.classList.remove("active"); layer.innerHTML = ""; }, 2900);
+    const pLayer = document.getElementById("peeker-layer");
+    if (!pLayer) return;
+    const sc = curS();
+    const sid = sc ? sc.id : "clearing";
+    // Grounded world-space lower-to-mid eye level ONLY (strictly 52%–68%, NEVER sky/above 48%!)
+    const EYE_ZONES = {
+      clearing:  [{x:16,y:58},{x:28,y:62},{x:72,y:56},{x:84,y:60}],
+      bog:       [{x:18,y:60},{x:56,y:56},{x:76,y:62}],
+      bridge:    [{x:15,y:58},{x:74,y:60},{x:46,y:64}],
+      mill:      [{x:18,y:57},{x:70,y:61},{x:82,y:64}],
+      levee:     [{x:16,y:61},{x:64,y:58},{x:78,y:64}],
+      station:   [{x:13,y:58},{x:68,y:56},{x:80,y:62}],
+      loft:      [{x:12,y:58},{x:74,y:55},{x:62,y:64}],
+      boathouse: [{x:22,y:60},{x:69,y:56},{x:81,y:63}],
+      diner:     [{x:47,y:58},{x:73,y:55},{x:19,y:64}],
+      archive:   [{x:19,y:59},{x:68,y:56},{x:82,y:65}],
+      cellar:    [{x:24,y:60},{x:65,y:57},{x:79,y:64}]
+    };
+    const isIndoor = ["station","loft","boathouse","diner","archive","cellar"].includes(sid);
+    const col = caseId === "stag" ? "#e8c98a" : caseId === "mire" ? "#a6e0b8" : "#d9d4ea";
+    const glow = caseId === "stag" ? "rgba(232,201,138,0.52)" : caseId === "mire" ? "rgba(166,224,184,0.48)" : "rgba(217,212,234,0.46)";
+    const spots = EYE_ZONES[sid] || [{x:22,y:58},{x:72,y:60}];
+    const pick = spots[Math.floor(Math.random() * spots.length)];
+    const ex = Math.max(8, Math.min(90, pick.x + (Math.random() * 2.4 - 1.2)));
+    // Strictly clamp to 52%–68% (outdoor 54%–66%, indoor 52%–68%)
+    const ey = isIndoor
+      ? Math.max(52, Math.min(68, pick.y + (Math.random() * 4 - 2)))
+      : Math.max(54, Math.min(66, pick.y + (Math.random() * 4 - 2)));
+    pLayer.querySelectorAll(".hp-world-eyes").forEach(n => n.remove());
+    const eyes = document.createElement("div");
+    eyes.className = "hp-world-eyes";
+    eyes.style.cssText = `left:${ex.toFixed(1)}%;top:${ey.toFixed(1)}%;--eye-col:${col};--eye-glow:${glow};`;
+    eyes.innerHTML = "<span></span><span></span>";
+    pLayer.appendChild(eyes);
+    // v14.7: Dead silence — zero fake synth breath!
+    setTimeout(() => { eyes.remove(); }, 3200);
   }
 
-  function triggerEdgePeek(caseId) {
-    const wrap = document.getElementById("hp-edge-peek");
-    const img = document.getElementById("hp-edge-peek-img");
-    if (!wrap || !img) return;
-    img.src = caseId === "stag" ? ASSETS.peek_stag : caseId === "mire" ? ASSETS.peek_mire : ASSETS.peek_caller;
-    const side = Math.random() < 0.5 ? "side-left" : "side-right";
-    wrap.className = "";
-    void wrap.offsetWidth;
-    wrap.className = `active ${side}`;
-    playHeartbeat();
-    playBreathScare();
-    setTimeout(() => { wrap.className = ""; }, 2300);
+  function triggerEdgePeek() {
+    const pLayer = document.getElementById("peeker-layer");
+    if (!pLayer) return false;
+    const clips = Array.from(pLayer.querySelectorAll(".hp-peek-clip"));
+    if (!clips.length) return false;
+    const clip = clips[_activePeekAnchorIdx % clips.length];
+    _activePeekAnchorIdx++;
+    clips.forEach(c => c.classList.remove("is-peeking"));
+    void clip.offsetWidth;
+    const holdMs = 2000 + Math.floor(Math.random() * 800); // 2.0–2.8s quiet hold
+    clip.classList.add("is-peeking");
+    // v14.7: Dead silent shadow peek — zero fake synth sound!
+    clearTimeout(peekActiveTimer);
+    peekActiveTimer = setTimeout(() => {
+      clip.classList.remove("is-peeking");
+    }, 620 + holdMs);
+    return true;
   }
 
   let scareRestoreFailSafe = null;
@@ -7329,88 +7427,157 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     })(t0);
   }
 
+  // v14.7: Preload & play 4 real 48 kHz / 128 kbps stereo micro-foley scare SFX MP3s
+  const SCARE_SFX_FILES = {
+    twig: "./scare_twig.mp3?v=1520",
+    creak: "./scare_creak.mp3?v=1520",
+    rustle: "./scare_rustle.mp3?v=1520",
+    distant_call: "./scare_distant_call.mp3?v=1520"
+  };
+  const _scareAudioPool = {};
+  function _getScareAudioEl(key) {
+    const src = SCARE_SFX_FILES[key];
+    if (!src) return null;
+    if (!_scareAudioPool[key]) {
+      const a = new Audio(src);
+      a.preload = "auto";
+      a.playsInline = true;
+      _scareAudioPool[key] = a;
+    }
+    return _scareAudioPool[key];
+  }
+  // Warm preload silently once ready
+  try { Object.keys(SCARE_SFX_FILES).forEach(k => _getScareAudioEl(k)); } catch(_) {}
+
+  const _scareBufCache = {};
+  async function _playScareFile(key, volume = 0.72, panVal = 0.0) {
+    if (!state.audioOn || userMuted) return;
+    const url = SCARE_SFX_FILES[key];
+    if (!url) return;
+    const vol = Math.max(0, Math.min(1, volume));
+    // Prefer Web Audio StereoPannerNode for subtle spatial placement; fall back cleanly to HTMLAudioElement
+    try {
+      const ctx = ensureSfxCtx();
+      if (ctx && ctx.state !== "closed") {
+        if (ctx.state === "suspended") { await ctx.resume().catch(() => {}); }
+        if (!_scareBufCache[key]) {
+          const resp = await fetch(url);
+          if (resp.ok) {
+            const arr = await resp.arrayBuffer();
+            _scareBufCache[key] = await ctx.decodeAudioData(arr);
+          }
+        }
+        if (_scareBufCache[key]) {
+          const src = ctx.createBufferSource();
+          src.buffer = _scareBufCache[key];
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(vol, ctx.currentTime);
+          if (typeof ctx.createStereoPanner === "function") {
+            const p = ctx.createStereoPanner();
+            p.pan.setValueAtTime(Math.max(-0.85, Math.min(0.85, panVal)), ctx.currentTime);
+            src.connect(g); g.connect(p); p.connect(ctx.destination);
+          } else {
+            src.connect(g); g.connect(ctx.destination);
+          }
+          src.start(ctx.currentTime);
+          return;
+        }
+      }
+    } catch(_) {}
+    try {
+      const el = _getScareAudioEl(key);
+      if (el) {
+        el.currentTime = 0;
+        el.volume = vol;
+        el.play().catch(() => {});
+      }
+    } catch(_) {}
+  }
+
+  function playWoodKnockOrTwig() {
+    _playScareFile("twig", 0.74, (Math.random() * 1.2 - 0.6));
+  }
+  function playSoftTimberShift() {
+    _playScareFile("creak", 0.62, (Math.random() * 1.0 - 0.5));
+  }
+  function playLeafRustle(vol = 0.58) {
+    _playScareFile("rustle", vol, (Math.random() * 0.8 - 0.4));
+  }
+  function playRealDistantCall() {
+    _playScareFile("distant_call", 0.48, (Math.random() * 1.1 - 0.55));
+  }
+
+  function pickWeightedScareMode(now) {
+    const canPeek = (now - (SCARE_CONFIG.lastPeekAt || 0)) >= (SCARE_CONFIG.peekCooldownMs || 75000);
+    const r = Math.random();
+    if (canPeek) {
+      if (r < 0.25) return "twig_snap";
+      if (r < 0.47) return "timber_shift";
+      if (r < 0.65) return "leaf_rustle";
+      if (r < 0.78) return "distant_call";
+      if (r < 0.90) return "distant_eyes";
+      return "edge_peek";
+    }
+    if (r < 0.30) return "twig_snap";
+    if (r < 0.56) return "timber_shift";
+    if (r < 0.76) return "leaf_rustle";
+    if (r < 0.90) return "distant_call";
+    return "distant_eyes";
+  }
+
   function triggerScare(forcedMode) {
     if (!SCARE_CONFIG.enabled || state.scaresOn === false) return false;
     const now = Date.now();
-    if (!forcedMode && now - SCARE_CONFIG.startTs < 8000) return false;
+    if (!forcedMode && now - SCARE_CONFIG.startTs < 12000) return false;
     if (!forcedMode && now - SCARE_CONFIG.lastTriggered < SCARE_CONFIG.cooldownMs) return false;
     if (!forcedMode && !document.getElementById("screen-explore").classList.contains("active")) return false;
     SCARE_CONFIG.lastTriggered = now;
 
-    // Normalize legacy mode aliases to the 4 v14.0 encounters
+    // Normalize legacy aliases to real v14.7 micro-foley MP3s or silent world-space visuals
     const alias = {
-      creature_roar: "manifest_growl",
-      plate: "manifest_growl",
+      creature_roar: "distant_call",
+      plate: "timber_shift",
+      manifest_growl: "edge_peek",
       silent_peek: "edge_peek",
       breathing: "distant_eyes",
-      mimic_whisper: "distant_howl"
+      mimic_whisper: "leaf_rustle",
+      distant_howl: "distant_call",
+      distant_scream: "twig_snap"
     };
-    const rawMode = forcedMode ? (alias[forcedMode] || forcedMode) : SCARE_MODES[SCARE_CONFIG.modeIdx++ % SCARE_MODES.length];
-    const mode = SCARE_MODES.includes(rawMode) ? rawMode : SCARE_MODES[SCARE_CONFIG.modeIdx++ % SCARE_MODES.length];
-    const c = curC();
-    const plate = c.id === "stag" ? ASSETS.scare_stag : c.id === "mire" ? ASSETS.scare_mire : ASSETS.scare_caller;
-    const ov = document.getElementById("scare-overlay");
-    const im = document.getElementById("scare-img");
-    const fl = document.getElementById("scare-flash");
-    const vpEl = document.getElementById("pano-viewport");
-    const prevVol = bgMusic ? Math.max(0.24, bgMusic.volume || 0.34) : 0.34;
+    const requested = forcedMode ? (alias[forcedMode] || forcedMode) : pickWeightedScareMode(now);
+    const mode = SCARE_MODES.includes(requested) ? requested : "twig_snap";
+    if (mode === "edge_peek" && !forcedMode && (now - (SCARE_CONFIG.lastPeekAt || 0)) < (SCARE_CONFIG.peekCooldownMs || 75000)) {
+      return triggerScare("leaf_rustle");
+    }
 
-    // v14.1: Duck amb_*.mp3 cleanly inside scenes (hard 2.2s restore failsafe!)
-    if (_inExploreScene) {
-      duckSceneAmbienceForScare(mode === "manifest_growl" ? 0.16 : 0.28, 2200);
-    } else if (bgMusic && state.audioOn && !userMuted) {
-      try { bgMusic.volume = mode === "manifest_growl" ? 0.06 : 0.12; } catch(_) {}
-      clearTimeout(scareRestoreFailSafe);
-      scareRestoreFailSafe = setTimeout(() => restoreMusicSmooth(prevVol, 1200), 2200);
+    const c = curC();
+    const prevVol = bgMusic ? Math.max(0.24, bgMusic.volume || 0.34) : 0.34;
+    // Duck active amb_*.mp3 smoothly for audio cues with hard 2.2s restore failsafe
+    if (_inExploreScene && ["twig_snap","timber_shift","leaf_rustle","distant_call"].includes(mode)) {
+      duckSceneAmbienceForScare(mode === "distant_call" ? 0.42 : 0.50, 2200);
     }
 
     const hitDelay = Math.floor(Math.random() * 28);
     setTimeout(() => {
-      if (mode === "manifest_growl") {
-        // v14.1: Render transparent feathered creature cutout RIGHT OVER the current scene (NO separate forest cutaway!)
-        const mWrap = document.getElementById("hp-manifest-layer");
-        const mImg = document.getElementById("hp-manifest-img");
-        const cutout = c.id === "stag" ? ASSETS.peek_stag : c.id === "mire" ? ASSETS.peek_mire : ASSETS.peek_caller;
-        if (mWrap && mImg && cutout) {
-          mImg.src = cutout;
-          mWrap.classList.remove("active"); void mWrap.offsetWidth; mWrap.classList.add("active");
-        }
-        if (vpEl) {
-          vpEl.classList.remove("hp-shake-hit"); void vpEl.offsetWidth; vpEl.classList.add("hp-shake-hit");
-          setTimeout(() => vpEl.classList.remove("hp-shake-hit"), 420);
-        }
-        playFeralRoar();
-        if (navigator.vibrate) try { navigator.vibrate([120, 40, 180, 35, 90]); } catch(_) {}
-        setTimeout(() => {
-          if (mWrap) mWrap.classList.remove("active");
-          restoreMusicSmooth(prevVol, 1200);
-        }, 1900);
+      if (mode === "edge_peek") {
+        SCARE_CONFIG.lastPeekAt = Date.now();
+        triggerEdgePeek();
+        // Mostly dead silent; occasional ultra-faint leaf rustle (30% chance)
+        if (Math.random() < 0.30) playLeafRustle(0.24);
       } else if (mode === "distant_eyes") {
         triggerDistantEyes(c.id);
-        setTimeout(() => restoreMusicSmooth(prevVol, 1200), 2600);
-      } else if (mode === "edge_peek") {
-        triggerEdgePeek(c.id);
+      } else if (mode === "timber_shift") {
+        playSoftTimberShift();
+        setTimeout(() => restoreMusicSmooth(prevVol, 1100), 2200);
+      } else if (mode === "leaf_rustle") {
+        playLeafRustle(0.58);
+        setTimeout(() => restoreMusicSmooth(prevVol, 1000), 2100);
+      } else if (mode === "distant_call") {
+        playRealDistantCall();
         setTimeout(() => restoreMusicSmooth(prevVol, 1200), 2200);
-      } else if (mode === "twig_snap") {
-        playTwigSnap();
-        if (vpEl) {
-          vpEl.classList.remove("hp-shake-hit"); void vpEl.offsetWidth; vpEl.classList.add("hp-shake-hit");
-          setTimeout(() => vpEl.classList.remove("hp-shake-hit"), 180);
-        }
-      } else if (mode === "distant_scream") {
-        playDistantScream();
-        if (vpEl) {
-          vpEl.classList.remove("howl-pulse"); void vpEl.offsetWidth; vpEl.classList.add("howl-pulse");
-          setTimeout(() => vpEl.classList.remove("howl-pulse"), 2200);
-        }
       } else {
-        // distant_howl
-        playDistantHowl(c.id);
-        if (vpEl) {
-          vpEl.classList.remove("howl-pulse"); void vpEl.offsetWidth; vpEl.classList.add("howl-pulse");
-          setTimeout(() => vpEl.classList.remove("howl-pulse"), 2550);
-        }
-        setTimeout(() => restoreMusicSmooth(prevVol, 1200), 2550);
+        playWoodKnockOrTwig();
+        setTimeout(() => restoreMusicSmooth(prevVol, 900), 1400);
       }
     }, hitDelay);
     return true;
@@ -7420,12 +7587,13 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     if (!SCARE_CONFIG.enabled || state.scaresOn === false) return;
     if (!document.getElementById("screen-explore").classList.contains("active")) return;
     const now = Date.now();
-    if (now - _lastPullScareAt < 12000) return;
-    if (Math.random() < 0.35) {
+    if (now - _lastPullScareAt < 55000) return;
+    if (now - SCARE_CONFIG.lastTriggered < SCARE_CONFIG.cooldownMs) return;
+    if (Math.random() < 0.18) {
       _lastPullScareAt = now;
       triggerScare();
     }
-  }, 16000);
+  }, 38000);
 
   /* ---------------- LIVE ATMOSPHERIC SCENE FX ENGINE (PAN-SYNCED, 60FPS LIGHT) ---------------- */
   const fxParticles = Array.from({ length: 42 }, (_, i) => ({
