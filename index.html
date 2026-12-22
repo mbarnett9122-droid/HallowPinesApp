@@ -238,7 +238,7 @@
   .pano-tile img {
     width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;
   }
-  #tile-b { display: none !important; }
+  #tile-b { display: block !important; flex-shrink: 0; height: 100%; position: relative; }
   .pano-viewport::before, .pano-viewport::after { content:""; position:absolute; top:0; bottom:0; width:36px; z-index:4; pointer-events:none; }
   .pano-viewport::before { left:0; background:linear-gradient(90deg, rgba(6,9,8,0.58), transparent); }
   .pano-viewport::after { right:0; background:linear-gradient(270deg, rgba(6,9,8,0.58), transparent); }
@@ -1040,214 +1040,111 @@
     margin-top: 6px; font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.12em;
     color: rgba(220,210,195,0.52); text-transform: uppercase; z-index: 9952;
   }
-  /* ---------------- v15.5: 3D FIELD LAPTOP OPENING SEQUENCE (ANALYZE CLUES) ---------------- */
+  /* ---------------- v15.6: TACTILE 3/4 RUGGEDIZED FIELD LAPTOP OPENING SEQUENCE ---------------- */
   #laptop-anim-overlay {
     position: fixed; inset: 0; z-index: 9960; display: none;
     align-items: center; justify-content: center; flex-direction: column;
-    background: radial-gradient(ellipse at 50% 54%, #101511 0%, #050706 54%, #020203 100%);
+    background: radial-gradient(ellipse at 50% 48%, #151c17 0%, #070a08 52%, #020303 100%);
     overflow: hidden; touch-action: manipulation;
   }
   #laptop-anim-overlay.playing { display: flex; }
   .la-stage {
-    position: relative; width: min(90vw, 430px); height: 310px;
-    perspective: 1100px; transform-style: preserve-3d;
+    position: relative; width: min(94vw, 460px); aspect-ratio: 4 / 3;
+    perspective: 1200px; transform-style: preserve-3d;
     display: flex; align-items: center; justify-content: center;
   }
   .la-rig {
-    position: relative; width: 320px; height: 220px;
-    transform-style: preserve-3d;
-    transform: rotateX(18deg) rotateY(-8deg) scale(0.96);
-    will-change: transform;
+    position: relative; width: 92%; max-width: 410px;
+    transform-origin: 50% 42%;
+    will-change: transform, opacity;
   }
   #laptop-anim-overlay.playing .la-rig {
-    animation: laRigDive 1.85s cubic-bezier(0.24, 0.72, 0.22, 1) forwards;
+    animation: laRigZoom 1.90s cubic-bezier(0.22, 0.72, 0.20, 1) forwards;
   }
-  .la-base {
-    position: absolute; left: 0; right: 0; bottom: 18px; height: 152px;
+  .la-svg-laptop {
+    width: 100%; height: auto; display: block;
+    filter: drop-shadow(0 28px 42px rgba(0,0,0,0.92));
+  }
+  .la-svg-lid {
+    transform-box: fill-box;
     transform-origin: 50% 100%;
-    transform: rotateX(68deg);
-    transform-style: preserve-3d;
-    background: linear-gradient(180deg, #1b1f1c 0%, #121513 78%, #0a0c0a 100%);
-    border: 2px solid #303831;
-    border-radius: 10px 10px 14px 14px;
-    box-shadow: 0 24px 48px rgba(0,0,0,0.88), inset 0 1px 0 rgba(205,220,198,0.12), inset 0 -10px 18px rgba(0,0,0,0.55);
-    padding: 14px 16px 12px;
+    transform: perspective(900px) rotateX(-76deg);
+    opacity: 0.92;
   }
-  .la-base::after {
-    content: ""; position: absolute; left: -2px; right: -2px; bottom: -16px; height: 16px;
-    background: linear-gradient(180deg, #252b26 0%, #111411 100%);
-    border: 1px solid #323a33; border-top: none; border-radius: 0 0 10px 10px;
-    transform-origin: 50% 0%; transform: rotateX(-90deg);
+  #laptop-anim-overlay.playing .la-svg-lid {
+    animation: laSvgLidOpen 1.90s cubic-bezier(0.18, 0.84, 0.24, 1) forwards;
   }
-  .la-kbd {
-    display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px;
-    margin-bottom: 10px;
-  }
-  .la-kbd i {
-    display: block; height: 11px; border-radius: 2px;
-    background: #101210; border: 1px solid #2a312b;
-    box-shadow: 0 1px 0 rgba(0,0,0,0.7);
-  }
-  .la-kbd i.wide { grid-column: span 2; }
-  .la-kbd i.space { grid-column: span 6; }
-  .la-trackpad {
-    width: 72px; height: 34px; margin: 0 auto; border-radius: 4px;
-    background: #0d0f0d; border: 1px solid #2a312b;
-    box-shadow: inset 0 1px 4px rgba(0,0,0,0.8);
-  }
-  .la-leds {
-    position: absolute; left: 16px; bottom: 12px; display: flex; gap: 6px;
-  }
-  .la-led {
-    width: 5px; height: 5px; border-radius: 50%; background: #262e27;
-  }
-  #laptop-anim-overlay.playing .la-led.pwr {
-    animation: laLedAmber 1.85s ease forwards;
-  }
-  #laptop-anim-overlay.playing .la-led.hdd {
-    animation: laLedGreen 1.85s steps(3) forwards;
-  }
-  .la-screen-spill {
-    position: absolute; inset: 0; border-radius: 8px; pointer-events: none;
-    background: radial-gradient(ellipse at 50% 8%, rgba(235,190,96,0.28) 0%, rgba(120,175,115,0.08) 48%, transparent 78%);
+  .la-svg-screen-glow {
     opacity: 0;
   }
-  #laptop-anim-overlay.playing .la-screen-spill {
-    animation: laSpillOn 1.85s ease forwards;
+  #laptop-anim-overlay.playing .la-svg-screen-glow {
+    animation: laGlowOn 1.90s ease forwards;
   }
-  .la-lid {
-    position: absolute; left: 0; right: 0; top: 8px; height: 186px;
-    transform-origin: 50% 100%;
-    transform-style: preserve-3d;
-    transform: rotateX(-92deg);
-    will-change: transform;
-  }
-  #laptop-anim-overlay.playing .la-lid {
-    animation: laLidOpen 1.85s cubic-bezier(0.20, 0.82, 0.24, 1) forwards;
-  }
-  .la-lid-back, .la-lid-front {
-    position: absolute; inset: 0; border-radius: 10px 10px 4px 4px;
-    backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  }
-  .la-lid-back {
-    transform: rotateY(180deg);
-    background: linear-gradient(145deg, #252c26 0%, #171b18 56%, #0f1210 100%);
-    border: 2px solid #384139;
-    box-shadow: inset 0 1px 0 rgba(220,232,214,0.16), 0 12px 30px rgba(0,0,0,0.85);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .la-lid-back::before {
-    content: "BARNEYCORP FIELD UNIT";
-    font-family: var(--mono); font-size: 0.52rem; letter-spacing: 0.2em;
-    color: rgba(212,186,128,0.42); border: 1px solid rgba(212,186,128,0.22);
-    padding: 5px 10px; border-radius: 3px;
-  }
-  .la-latch {
-    position: absolute; top: -4px; width: 28px; height: 8px; border-radius: 2px;
-    background: linear-gradient(180deg, #9aa49a 0%, #4b524c 100%);
-    border: 1px solid #222623;
-  }
-  .la-latch.l { left: 52px; }
-  .la-latch.r { right: 52px; }
-  #laptop-anim-overlay.playing .la-latch {
-    animation: laLatchPop 1.85s ease forwards;
-  }
-  .la-lid-front {
-    background: linear-gradient(180deg, #212622 0%, #141715 100%);
-    border: 2px solid #3a433b;
-    padding: 12px 12px 16px;
-    box-shadow: inset 0 1px 0 rgba(220,232,214,0.14);
-  }
-  .la-screen {
-    position: relative; width: 100%; height: 100%; border-radius: 4px;
-    background: #050806; border: 1px solid #2c372e; overflow: hidden;
-    display: flex; flex-direction: column; justify-content: center; padding: 12px 14px;
-    box-shadow: inset 0 0 24px rgba(0,0,0,0.92);
-  }
-  .la-screen::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.28) 0px, rgba(0,0,0,0.28) 1px, transparent 1px, transparent 3px);
-    opacity: 0.72;
-  }
-  .la-screen-beam {
-    position: absolute; left: 0; right: 0; top: 50%; height: 3px;
-    background: rgba(246,210,132,0.95);
-    box-shadow: 0 0 22px 6px rgba(240,192,98,0.65);
-    opacity: 0; transform: translateY(-50%) scaleX(0.05);
-  }
-  #laptop-anim-overlay.playing .la-screen-beam {
-    animation: laBeamFlash 1.85s ease forwards;
-  }
-  .la-boot-text {
-    position: relative; z-index: 2;
-    font-family: var(--mono); font-size: 0.60rem; line-height: 1.55;
-    letter-spacing: 0.08em; color: rgba(235,198,118,0.94);
-    text-shadow: 0 0 8px rgba(235,198,118,0.45);
+  .la-svg-boot {
     opacity: 0;
   }
-  #laptop-anim-overlay.playing .la-boot-text {
-    animation: laBootShow 1.85s ease forwards;
+  #laptop-anim-overlay.playing .la-svg-boot {
+    animation: laBootFade 1.90s ease forwards;
   }
-  .la-boot-text .ok { color: rgba(154,224,158,0.92); }
+  .la-svg-latch {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  #laptop-anim-overlay.playing .la-svg-latch {
+    animation: laLatchRelease 1.90s ease forwards;
+  }
+  .la-svg-spill {
+    opacity: 0;
+  }
+  #laptop-anim-overlay.playing .la-svg-spill {
+    animation: laGlowOn 1.90s ease forwards;
+  }
   .la-black-bloom {
     position: fixed; inset: 0; pointer-events: none;
-    background: radial-gradient(circle at 50% 48%, rgba(24,30,22,0.35) 0%, #020203 68%);
+    background: radial-gradient(circle at 50% 44%, rgba(16,24,18,0.28) 0%, #020203 70%);
     opacity: 0; z-index: 9961;
   }
-  #laptop-anim-overlay.playing .la-black-bloom { animation: laBlackFade 1.85s ease forwards; }
+  #laptop-anim-overlay.playing .la-black-bloom { animation: laBlackFade 1.90s ease forwards; }
   .la-caption {
-    margin-top: 16px; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.16em;
+    margin-top: 10px; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.16em;
     color: rgba(240,207,144,0.9); text-transform: uppercase; z-index: 9962;
   }
   .la-skip {
-    margin-top: 6px; font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.12em;
+    margin-top: 5px; font-family: var(--mono); font-size: 0.54rem; letter-spacing: 0.12em;
     color: rgba(220,210,195,0.52); text-transform: uppercase; z-index: 9962;
   }
   #pc-modal.emerge-from-laptop .modal-panel {
     animation: laModalEmerge 0.42s cubic-bezier(0.18, 0.88, 0.24, 1) forwards;
   }
-  @keyframes laRigDive {
-    0%        { transform: rotateX(18deg) rotateY(-8deg) scale(0.95); }
-    22%       { transform: rotateX(14deg) rotateY(-4deg) scale(1.00); }
-    64%       { transform: rotateX(4deg) rotateY(0deg) scale(1.08); }
-    100%      { transform: rotateX(0deg) rotateY(0deg) scale(2.45); }
+  @keyframes laRigZoom {
+    0%        { transform: translateY(10px) scale(0.92); opacity: 0.96; }
+    24%       { transform: translateY(4px) scale(0.98); opacity: 1; }
+    68%       { transform: translateY(0px) scale(1.06); opacity: 1; }
+    100%      { transform: translateY(12px) scale(2.15); opacity: 0.92; }
   }
-  @keyframes laLidOpen {
-    0%, 10%   { transform: rotateX(-92deg); }
-    48%, 100% { transform: rotateX(-4deg); }
+  @keyframes laSvgLidOpen {
+    0%, 10%   { transform: perspective(900px) rotateX(-76deg); }
+    48%, 100% { transform: perspective(900px) rotateX(0deg); }
   }
-  @keyframes laLatchPop {
-    0%, 6%    { transform: translateY(0px); }
-    12%, 100% { transform: translateY(-4px); opacity: 0.65; }
+  @keyframes laLatchRelease {
+    0%, 8%    { transform: translateY(0px); opacity: 1; }
+    16%, 100% { transform: translateY(-3px); opacity: 0.5; }
   }
-  @keyframes laBeamFlash {
-    0%, 44%   { opacity: 0; transform: translateY(-50%) scaleX(0.06); }
-    50%       { opacity: 1; transform: translateY(-50%) scaleX(1.0); }
-    58%, 100% { opacity: 0; transform: translateY(-50%) scaleX(1.0) scaleY(18); }
+  @keyframes laGlowOn {
+    0%, 40%   { opacity: 0; }
+    56%, 100% { opacity: 1; }
   }
-  @keyframes laBootShow {
-    0%, 50%   { opacity: 0; transform: translateY(3px); }
-    62%, 100% { opacity: 1; transform: translateY(0px); }
-  }
-  @keyframes laSpillOn {
+  @keyframes laBootFade {
     0%, 46%   { opacity: 0; }
-    64%, 100% { opacity: 1; }
-  }
-  @keyframes laLedAmber {
-    0%, 10%   { background: #262e27; box-shadow: none; }
-    16%, 100% { background: #f2bf66; box-shadow: 0 0 8px rgba(242,191,102,0.85); }
-  }
-  @keyframes laLedGreen {
-    0%, 46%   { background: #262e27; box-shadow: none; }
-    52%, 100% { background: #74d987; box-shadow: 0 0 7px rgba(116,217,135,0.85); }
+    58%, 100% { opacity: 1; }
   }
   @keyframes laBlackFade {
-    0%, 74%   { opacity: 0; }
+    0%, 76%   { opacity: 0; }
     100%      { opacity: 0.96; }
   }
   @keyframes laModalEmerge {
-    0%   { opacity: 0; transform: scale(0.90) translateY(10px); filter: brightness(1.18); }
-    100% { opacity: 1; transform: scale(1) translateY(0); filter: brightness(1); }
+    0%   { opacity: 0; transform: scale(0.92) translateY(8px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
   }
 
   #satchel-modal.emerge-from-bag .modal-panel {
@@ -1564,30 +1461,35 @@
   }
   .prop-rig.open .prop-glint { opacity: 0.92; transform: scale(1); }
 
-  /* Tent triangular canvas flap — strictly clipped to tent opening, NO trees/sky! */
+  /* v15.6: Tent flap strictly aligned to the RIGHT painted doorway (x:23-31.8%, y:63.5-83%) with soft feathering */
   .prop-rig.rig-tent .prop-cavity {
-    inset: 14% 16% 6% 18%;
+    left: 61%; top: 22%; width: 38%; height: 78%; right: auto; bottom: auto;
     border-radius: 0;
-    clip-path: polygon(50% 6%, 8% 98%, 92% 98%);
-    background: linear-gradient(180deg, rgba(2,3,3,0.96) 0%, rgba(6,8,7,0.88) 70%, rgba(10,12,10,0.45) 100%);
+    clip-path: polygon(51% 2%, 4% 98%, 96% 98%);
+    background: radial-gradient(ellipse at 50% 62%, rgba(2,3,3,0.72) 0%, rgba(4,6,5,0.42) 60%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.45s ease;
   }
+  .prop-rig.rig-tent.animating.open .prop-cavity { opacity: 0.85; }
+  .prop-rig.rig-tent .prop-glint { left: 79%; top: 68%; }
   .prop-flap-door {
     position: absolute; inset: 0; pointer-events: none;
     opacity: 0;
-    transition: transform 0.52s cubic-bezier(0.22, 0.85, 0.25, 1), opacity 0.2s ease;
+    transition: transform 0.56s cubic-bezier(0.22, 0.85, 0.25, 1), opacity 0.35s ease;
     backface-visibility: hidden;
   }
-  .prop-rig.animating .prop-flap-door { opacity: 1; }
+  .prop-rig.animating:not(.settled) .prop-flap-door { opacity: 0.88; }
   .prop-rig.rig-tent .prop-flap-door {
-    inset: 14% 16% 6% 18%;
-    clip-path: polygon(50% 6%, 8% 98%, 92% 98%);
-    background: linear-gradient(125deg, #6e6754 0%, #4d4839 58%, #2e2b22 100%);
-    transform-origin: 84% 58%;
-    filter: drop-shadow(-3px 2px 6px rgba(0,0,0,0.7));
+    left: 61%; top: 22%; width: 38%; height: 78%; right: auto; bottom: auto;
+    clip-path: polygon(51% 2%, 4% 98%, 96% 98%);
+    background: linear-gradient(115deg, rgba(108,100,78,0.58) 0%, rgba(62,58,45,0.68) 60%, rgba(28,26,20,0.45) 100%);
+    transform-origin: 90% 52%;
+    -webkit-mask-image: linear-gradient(to left, #000 35%, transparent 100%);
+    mask-image: linear-gradient(to left, #000 35%, transparent 100%);
   }
   .prop-rig.rig-tent.open .prop-flap-door {
-    transform: perspective(260px) rotateY(-68deg) skewY(-8deg) translateX(26%);
-    opacity: 0.92;
+    transform: perspective(260px) rotateY(-64deg) translateX(22%);
+    opacity: 0;
   }
 
   /* Hinged metal/wood door swing */
@@ -2580,7 +2482,7 @@
   <div class="splash-stage" id="splash-stage">
     <canvas id="splash-canvas" width="512" height="512"></canvas>
   </div>
-  <span class="build-badge">BUILD v15.5</span>
+  <span class="build-badge">BUILD v15.6</span>
   <button class="splash-skip" id="splash-skip-btn" type="button">Skip &rarr;</button>
 </div>
 
@@ -2597,7 +2499,7 @@
   <div class="board-wrap">
     <div class="board-header">
       <div>
-        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v15.5</div>
+        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v15.6</div>
         <h1 class="title">HOLLOW PINES</h1>
         <p class="subtitle">
           Investigate seamless 360° panoramic crime scenes, cross-reference archived records on the <strong>Field PC</strong>, scrub found-footage <strong>Video Evidence</strong>, and expose lies across three standalone cryptid cases.
@@ -2618,7 +2520,7 @@
     </div>
 
     <div class="case-grid" id="case-grid"></div>
-    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v15.5</div>
+    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v15.6</div>
   </div>
 </section>
 
@@ -2632,7 +2534,7 @@
         <div class="uv-reveal-layer" id="uv-reveal-layer"></div>
         <div id="spots-a"></div>
       </div>
-      <div class="pano-tile" id="tile-b" style="display:none;">
+      <div class="pano-tile" id="tile-b">
         <img id="img-b" alt="Panorama B">
         <canvas class="tile-fx" id="fx-b"></canvas>
       </div>
@@ -2719,6 +2621,7 @@
       <button class="tool-btn" data-tool="emf" type="button">📟 EMF Meter</button>
       <button class="tool-btn" data-tool="mic" type="button">🎙 Audio Mic</button>
       <button class="tool-btn" data-tool="inspect" type="button">✋ Inspect / Collect</button>
+    <button class="tool-btn" data-tool="multitool" type="button">🔧 Multi-Tool</button>
       <div id="tool-tip-line" style="font-family:var(--mono);font-size:0.60rem;color:var(--muted);padding:6px 8px 2px;border-top:1px solid var(--border);margin-top:2px;line-height:1.35;">Flashlight: illuminates visible items</div>
     </div>
     <button class="toolbag-fab" id="toolbag-fab" type="button">Tool Bag: <span id="active-tool-lbl">Flashlight</span></button>
@@ -2877,11 +2780,12 @@
       <input class="pc-input" id="pc-search" type="search" placeholder="Search keywords (e.g. 1998, 18.9, South Gate, Elena, Thomas)..." autocomplete="off">
     </div>
     <div class="pc-tabs" id="pc-tabs">
-      <button class="pc-tab active" data-cat="clippings" type="button">Newspaper Clippings</button>
-      <button class="pc-tab" data-cat="missing" type="button">Missing Persons</button>
-      <button class="pc-tab" data-cat="folklore" type="button">Folklore Compendium</button>
-      <button class="pc-tab" data-cat="dispatch" type="button">Weather / Dispatch</button>
-      <button class="pc-tab" data-cat="labs" type="button">Forensic Labs</button>
+      <button class="pc-tab active" data-cat="labs" type="button">1. Lab Analysis</button>
+      <button class="pc-tab" data-cat="clippings" type="button">2. Clippings</button>
+      <button class="pc-tab" data-cat="missing" type="button">3. Missing</button>
+      <button class="pc-tab" data-cat="folklore" type="button">4. Folklore</button>
+      <button class="pc-tab" data-cat="dispatch" type="button">5. Dispatch</button>
+      <button class="pc-tab" data-cat="connections" type="button">6. Connections</button>
     </div>
     <div class="pc-list" id="pc-list"></div>
   </div>
@@ -2951,33 +2855,119 @@
 <div id="laptop-anim-overlay" aria-hidden="true">
   <div class="la-stage">
     <div class="la-rig">
-      <div class="la-base">
-        <div class="la-screen-spill"></div>
-        <div class="la-kbd">
-          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="wide"></i>
-          <i class="wide"></i><i></i><i class="space"></i><i></i><i class="wide"></i>
-        </div>
-        <div class="la-trackpad"></div>
-        <div class="la-leds"><span class="la-led pwr"></span><span class="la-led hdd"></span></div>
-      </div>
-      <div class="la-lid">
-        <div class="la-lid-back">
-          <span class="la-latch l"></span><span class="la-latch r"></span>
-        </div>
-        <div class="la-lid-front">
-          <div class="la-screen">
-            <div class="la-screen-beam"></div>
-            <div class="la-boot-text">
-              <div>HOLLOW PINES // FIELD PC v4.2</div>
-              <div class="ok">&gt; LATCHES RELEASED... OK</div>
-              <div class="ok">&gt; FORENSIC LABS MOUNTED</div>
-              <div>&gt; READY FOR ANALYSIS_</div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <svg class="la-svg-laptop" viewBox="0 0 460 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rugged field laptop opening">
+        <defs>
+          <linearGradient id="laChassis" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#353c37"/>
+            <stop offset="55%" stop-color="#1e2420"/>
+            <stop offset="100%" stop-color="#111412"/>
+          </linearGradient>
+          <linearGradient id="laDeck" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#222823"/>
+            <stop offset="100%" stop-color="#141815"/>
+          </linearGradient>
+          <linearGradient id="laFrontLip" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3c443e"/>
+            <stop offset="35%" stop-color="#1d221e"/>
+            <stop offset="100%" stop-color="#0d100e"/>
+          </linearGradient>
+          <radialGradient id="laScreenBg" cx="50%" cy="48%" r="65%">
+            <stop offset="0%" stop-color="#162118"/>
+            <stop offset="68%" stop-color="#090f0a"/>
+            <stop offset="100%" stop-color="#040705"/>
+          </radialGradient>
+          <linearGradient id="laGlassSheen" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="rgba(220,245,220,0.14)"/>
+            <stop offset="38%" stop-color="rgba(220,245,220,0.03)"/>
+            <stop offset="42%" stop-color="rgba(255,255,255,0)"/>
+            <stop offset="100%" stop-color="rgba(0,0,0,0.18)"/>
+          </linearGradient>
+          <radialGradient id="laSpillGrad" cx="50%" cy="0%" r="72%">
+            <stop offset="0%" stop-color="rgba(224,188,104,0.34)"/>
+            <stop offset="48%" stop-color="rgba(128,188,128,0.10)"/>
+            <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+          </radialGradient>
+          <pattern id="laScan" width="4" height="3" patternUnits="userSpaceOnUse">
+            <rect width="4" height="1" fill="rgba(0,0,0,0.32)"/>
+          </pattern>
+        </defs>
+        <!-- Soft tabletop ambient shadow -->
+        <ellipse cx="230" cy="296" rx="205" ry="18" fill="rgba(0,0,0,0.72)"/>
+
+        <!-- Lid (3D hinged clamshell) -->
+        <g class="la-svg-lid">
+          <!-- Outer rugged bezel shell -->
+          <rect x="64" y="18" width="332" height="202" rx="11" fill="url(#laChassis)" stroke="#475049" stroke-width="2"/>
+          <!-- Rubberized corner bumpers -->
+          <rect x="60" y="15" width="22" height="18" rx="4" fill="#121513" stroke="#313933"/>
+          <rect x="378" y="15" width="22" height="18" rx="4" fill="#121513" stroke="#313933"/>
+          <!-- Recessed hex screws -->
+          <circle cx="78" cy="32" r="2.6" fill="#59635b" stroke="#181c19"/>
+          <circle cx="382" cy="32" r="2.6" fill="#59635b" stroke="#181c19"/>
+          <circle cx="78" cy="204" r="2.6" fill="#59635b" stroke="#181c19"/>
+          <circle cx="382" cy="204" r="2.6" fill="#59635b" stroke="#181c19"/>
+          <!-- Dual brushed steel top latches -->
+          <g class="la-svg-latch">
+            <rect x="148" y="14" width="30" height="8" rx="2" fill="#8b958d" stroke="#1c201d"/>
+            <rect x="282" y="14" width="30" height="8" rx="2" fill="#8b958d" stroke="#1c201d"/>
+          </g>
+          <!-- Recessed dark bezel frame -->
+          <rect x="82" y="34" width="296" height="168" rx="5" fill="#080b09" stroke="#2c352e" stroke-width="1.5"/>
+          <!-- Powered screen phosphor -->
+          <rect class="la-svg-screen-glow" x="86" y="38" width="288" height="160" rx="3" fill="url(#laScreenBg)"/>
+          <g class="la-svg-boot" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">
+            <text x="102" y="62" fill="#e9c173" letter-spacing="1.2">BARNEYCORP FIELD TERMINAL v4.2</text>
+            <line x1="102" y1="69" x2="354" y2="69" stroke="rgba(233,193,115,0.35)" stroke-width="0.8"/>
+            <text x="102" y="88" fill="#8fd694">[ OK ]</text><text x="144" y="88" fill="#d3d8ce">DUAL LATCHES RELEASED</text>
+            <text x="102" y="105" fill="#8fd694">[ OK ]</text><text x="144" y="105" fill="#d3d8ce">CASE DATABASE MOUNTED</text>
+            <text x="102" y="122" fill="#8fd694">[ OK ]</text><text x="144" y="122" fill="#d3d8ce">FORENSIC LABS &amp; CROSS-REF ONLINE</text>
+            <text x="102" y="146" fill="#e9c173" font-size="9">&gt; LOADING EVIDENCE WORKSPACE_</text>
+            <!-- Mini signal bars bottom right -->
+            <rect x="318" y="168" width="5" height="6" fill="rgba(143,214,148,0.65)"/>
+            <rect x="326" y="164" width="5" height="10" fill="rgba(143,214,148,0.75)"/>
+            <rect x="334" y="160" width="5" height="14" fill="rgba(143,214,148,0.85)"/>
+            <rect x="342" y="155" width="5" height="19" fill="rgba(233,193,115,0.9)"/>
+          </g>
+          <!-- Fine CRT scanlines + glass reflection -->
+          <rect x="86" y="38" width="288" height="160" rx="3" fill="url(#laScan)" opacity="0.65"/>
+          <rect x="86" y="38" width="288" height="160" rx="3" fill="url(#laGlassSheen)"/>
+          <!-- Tiny camera sensor + brand stamp -->
+          <circle cx="230" cy="26" r="2.2" fill="#202722" stroke="#475049" stroke-width="0.7"/>
+          <text x="230" y="213" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7" letter-spacing="2" fill="rgba(218,200,158,0.45)">TOUGHFIELD MK-IV</text>
+        </g>
+
+        <!-- Cylindrical brushed-steel hinge barrel -->
+        <rect x="92" y="215" width="276" height="10" rx="4" fill="#2b322d" stroke="#111412" stroke-width="1"/>
+        <rect x="112" y="216" width="38" height="8" rx="2" fill="#4f5951"/>
+        <rect x="310" y="216" width="38" height="8" rx="2" fill="#4f5951"/>
+
+        <!-- Base keyboard deck in 3/4 perspective -->
+        <polygon points="62,222 398,222 440,278 20,278" fill="url(#laDeck)" stroke="#3e4740" stroke-width="1.5"/>
+        <!-- Soft amber screen glow spilling onto keyboard -->
+        <polygon class="la-svg-spill" points="66,223 394,223 428,274 32,274" fill="url(#laSpillGrad)"/>
+        <!-- Sculpted backlit keyboard rows -->
+        <g fill="#121613" stroke="#313933" stroke-width="0.7">
+          <polygon points="82,228 378,228 386,236 74,236"/>
+          <polygon points="72,238 388,238 397,246 63,246"/>
+          <polygon points="62,248 398,248 407,256 53,256"/>
+          <polygon points="150,259 310,259 314,266 146,266"/>
+        </g>
+        <!-- Subtle warm keycap divider ticks -->
+        <g stroke="rgba(218,194,132,0.22)" stroke-width="1">
+          <line x1="115" y1="228" x2="110" y2="256"/><line x1="148" y1="228" x2="145" y2="256"/>
+          <line x1="181" y1="228" x2="179" y2="256"/><line x1="214" y1="228" x2="213" y2="256"/>
+          <line x1="246" y1="228" x2="247" y2="256"/><line x1="279" y1="228" x2="281" y2="256"/>
+          <line x1="312" y1="228" x2="315" y2="256"/><line x1="345" y1="228" x2="350" y2="256"/>
+        </g>
+        <!-- Recessed trackpad -->
+        <polygon points="196,267 264,267 268,276 192,276" fill="#0d100e" stroke="#2d362f" stroke-width="0.9"/>
+        <!-- Front metallic edge lip + status LEDs -->
+        <rect x="20" y="278" width="420" height="14" rx="4" fill="url(#laFrontLip)" stroke="#39423b" stroke-width="1"/>
+        <rect x="204" y="281" width="52" height="5" rx="2" fill="#5e6860" stroke="#181b18"/>
+        <circle cx="44" cy="285" r="2.6" fill="#f2bf66"/>
+        <circle cx="54" cy="285" r="2.6" fill="#74d987"/>
+        <circle cx="64" cy="285" r="2.2" fill="#3a453c"/>
+      </svg>
     </div>
   </div>
   <div class="la-black-bloom"></div>
@@ -3133,6 +3123,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
       else if (tool === "uv") { sfxNoiseBurst(0.055, 0.025, 3400, 3.0); this.click(580, 0.09, 0.022); }
       else if (tool === "emf") { this.click(860, 0.035, 0.03); setTimeout(() => this.click(640, 0.03, 0.024), 45); }
       else if (tool === "mic") { sfxNoiseBurst(0.045, 0.04, 480, 1.4); this.click(150, 0.04, 0.032); }
+      else if (tool === "multitool") { this.prop("metal", 0.55); }
       else { sfxNoiseBurst(0.024, 0.038, 1750, 2.8); this.click(280, 0.025, 0.026); }
     },
     clueFound() {
@@ -4322,9 +4313,20 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     const nat169 = Math.round(vh * (16 / 9));
     tileW = Math.max(nat169, Math.round(vw * 1.65));
     const tileA = document.getElementById("tile-a");
+    const tileB = document.getElementById("tile-b");
     const strip = document.getElementById("pano-strip");
     if (tileA) { tileA.style.width = `${tileW}px`; tileA.style.height = "100%"; }
-    if (strip) { strip.style.width = `${tileW}px`; strip.style.height = "100%"; }
+    if (tileB) {
+      tileB.style.width = `${tileW}px`; tileB.style.height = "100%";
+      const imgA = tileA ? tileA.querySelector("img") : null;
+      const imgB = tileB.querySelector("img");
+      if (imgA && imgB && imgA.src) {
+        imgB.src = imgA.src;
+        imgB.style.transform = "scaleX(-1)";
+        imgB.style.opacity = "0.96";
+      }
+    }
+    if (strip) { strip.style.width = `${tileW * 2}px`; strip.style.height = "100%"; strip.style.display = "flex"; }
     const fxA = document.getElementById("fx-a");
     if (fxA) { fxA.width = 800; fxA.height = 450; }
     applyPanoramaAngle();
@@ -4763,9 +4765,13 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     ensureV10State();
     const key = `${c.id}:${sceneId}:${spotId}`;
     const prop = INTERACTIVE_PROPS[key];
-    if (!prop || cs.openedProps.includes(key)) return false;
-    cs.openedProps.push(key);
-    sfx.propOpen(prop.foley);
+    if (!prop) return false;
+    const alreadyOpen = cs.openedProps.includes(key);
+    // Allow re-prying / re-inspecting physical housings interactively with Multi-Tool or Inspect!
+    if (alreadyOpen && state.tool !== "multitool" && state.tool !== "inspect") return false;
+    if (!alreadyOpen) cs.openedProps.push(key);
+    const _foleyMap = { canvas: "latch", wood: "wood", glass: "glass", metal: "metal" };
+    sfx.prop(_foleyMap[prop.foley] || "metal", 0.85);
     c.items[prop.clueId] = prop.clue;
     if (!cs.clues.includes(prop.clueId)) cs.clues.push(prop.clueId);
     save();
@@ -4773,9 +4779,11 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     if (_sb) {
       const rig = _sb.querySelector(".prop-rig");
       if (rig) {
+        rig.classList.remove("open", "settled");
         rig.classList.add("animating");
         void rig.offsetWidth;
         requestAnimationFrame(() => rig.classList.add("open"));
+        setTimeout(() => rig.classList.add("settled"), 950);
       }
       const fx = document.createElement("span"); fx.className = "prop-pulse-fx";
       _sb.appendChild(fx); setTimeout(() => fx.remove(), 760);
@@ -5362,7 +5370,10 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     const dg = document.getElementById("c360-deg");
     const pips = document.querySelectorAll("#c360-pips .c360-pip");
     if (nm) nm.textContent = _COMPASS_NAMES[_compassStep];
-    if (dg) dg.textContent = `${String(_compassStep * 90).padStart(3, "0")}°`;
+    if (dg) {
+      const _showDeg = (typeof arguments[0] === "number" && !isNaN(arguments[0])) ? arguments[0] : (_compassStep * 90);
+      dg.textContent = `${String(_showDeg).padStart(3, "0")}°`;
+    }
     pips.forEach((p, idx) => p.classList.toggle("active", idx === _compassStep));
   }
 
@@ -5527,7 +5538,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         const _isOpen = cs.openedProps && cs.openedProps.includes(_pk);
         btn.classList.add("has-prop", "anim-" + (_pr.anim || "swing"));
         const rig = document.createElement("span");
-        rig.className = `prop-rig ${_rigKind}` + (_isOpen ? " open animating" : "");
+        rig.className = `prop-rig ${_rigKind}` + (_isOpen ? " open animating settled" : "");
         rig.innerHTML = `<span class="prop-cavity"></span><span class="prop-glint"></span><span class="prop-flap-door"></span>`;
         btn.insertBefore(rig, btn.firstChild);
         if (_isOpen) btn.classList.add("prop-opened");
@@ -5592,6 +5603,12 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     if (entry) {
       const [cid, cl] = entry;
       const isNew = !cs.clues.includes(cid);
+      if (!cs.scannedTools) cs.scannedTools = {};
+      if (!cs.scannedTools[cid]) cs.scannedTools[cid] = {};
+      if (state.tool === "emf" || state.tool === "uv" || state.tool === "mic" || state.tool === "multitool") {
+        cs.scannedTools[cid][state.tool] = true;
+        save();
+      }
       const _pType = classifyPropSound(cid, cl, sp);
       if (isNew) {
         cs.clues.push(cid); save();
@@ -5638,8 +5655,8 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   }
 
   /* ---------------- TOOL BAG ---------------- */
-  const TOOL_LABELS = { flashlight:"Flashlight", uv:"UV Light", emf:"EMF Meter", mic:"Audio Mic", inspect:"Inspect" };
-  const TOOL_TIPS = { flashlight:"Flashlight: lights up visible surface clues & decoys", uv:"UV Light: reveals hidden chemical, sap & handprint traces", emf:"EMF Meter: spikes near paranormal cold spots & radios", mic:"Audio Mic: captures echoes, knocks & 18.9 Hz hums", inspect:"Inspect: pick up physical evidence cleanly" };
+  const TOOL_LABELS = { flashlight:"Flashlight", uv:"UV Light", emf:"EMF Meter", mic:"Audio Mic", inspect:"Inspect", multitool:"Multi-Tool" };
+  const TOOL_TIPS = { flashlight:"Flashlight: lights up visible surface clues & decoys", uv:"UV Light: reveals hidden chemical, sap & handprint traces", emf:"EMF Meter: spikes near paranormal cold spots & radios", mic:"Audio Mic: captures echoes, knocks & 18.9 Hz hums", inspect:"Inspect: pick up physical evidence cleanly", multitool:"Multi-Tool: pry open trail-cams, latches, boxes, straps & panels" };
   function setTool(t) {
     state.tool = t;
     document.getElementById("active-tool-lbl").textContent = TOOL_LABELS[t];
@@ -5734,17 +5751,14 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   }
 
   function renderPanPosition(val) {
-    const vpEl = document.getElementById("pano-viewport");
-    const vpW = (vpEl && vpEl.clientWidth) ? vpEl.clientWidth : window.innerWidth;
-    const maxScroll = Math.max(0, tileW - vpW);
-    const clampedVal = Math.max(0, Math.min(100, val));
-    const tx = -(clampedVal / 100) * maxScroll;
+    // True continuous 360° wrap modulo 100 across seamless tile-a + tile-b!
+    const wrapped = ((val % 100) + 100) % 100;
+    const tx = -(wrapped / 100) * tileW;
     const strip = document.getElementById("pano-strip");
     if (strip) strip.style.transform = `translate3d(${tx.toFixed(2)}px, 0, 0)`;
-    if (typeof _compassStep === "number" && !isNaN(clampedVal)) {
-      _compassStep = Math.max(0, Math.min(3, Math.round((clampedVal / 100) * 3)));
-    }
-    if (typeof updateCompassUI === "function") updateCompassUI();
+    const deg = Math.round((wrapped / 100) * 360) % 360;
+    _compassStep = Math.floor(((deg + 45) % 360) / 90);
+    if (typeof updateCompassUI === "function") updateCompassUI(deg);
     updateUVMask();
   }
 
@@ -5768,7 +5782,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
       const maxScroll = Math.max(1, tileW - vpW);
       // v12.8: Crisp 1.05x thumb-pull physics matching finger travel 1:1
       const deltaPct = -(totalDx * 1.05 / maxScroll) * 100;
-      panTarget = Math.max(0, Math.min(100, sStartTarget + deltaPct));
+      panTarget = sStartTarget + deltaPct;
       panVel = Math.max(-1.6, Math.min(1.6, -(dx * 1.05 / maxScroll) * 100 / (dt / 16.6)));
       sLastX = e.clientX; sLastTime = now;
     }
@@ -5793,7 +5807,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
       rotateCompass(1);
       return;
     }
-    curS().angle = Math.max(0, Math.min(100, panTarget));
+    curS().angle = ((panTarget % 100) + 100) % 100;
     _compassStep = Math.max(0, Math.min(3, Math.round((curS().angle / 100) * 3)));
     if (typeof updateCompassUI === "function") updateCompassUI();
     save();
@@ -5814,7 +5828,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
     if (Math.abs(d) > 0.5) {
       e.preventDefault();
-      panTarget = Math.max(0, Math.min(100, panTarget + d * 0.032));
+      panTarget = panTarget + d * 0.032;
       curS().angle = panTarget;
     }
   }, { passive: false });
@@ -5823,7 +5837,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   function bindNudge(id, dir) {
     const el = document.getElementById(id);
     if (!el) return;
-    el.addEventListener("click", () => { sfx.whoosh(); panTarget = Math.max(0, Math.min(100, panTarget + dir * 10)); curS().angle = panTarget; save(); });
+    el.addEventListener("click", () => { sfx.whoosh(); panTarget = panTarget + dir * 12; curS().angle = panTarget; save(); });
     el.addEventListener("pointerdown", () => { panHeldDir = dir; });
     el.addEventListener("pointerup", () => { panHeldDir = 0; curS().angle = panTarget; save(); });
     el.addEventListener("pointerleave", () => { panHeldDir = 0; });
@@ -5838,11 +5852,11 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   (function panLoop() {
     if (document.getElementById("screen-explore").classList.contains("active")) {
       if (panHeldDir !== 0) {
-        panTarget = Math.max(0, Math.min(100, panTarget + panHeldDir * 0.35));
+        panTarget = panTarget + panHeldDir * 0.35;
       } else if (!sceneDrag && Math.abs(panVel) > 0.01) {
-        panTarget = Math.max(0, Math.min(100, panTarget + panVel));
+        panTarget = panTarget + panVel;
         panVel *= 0.86;
-        if (panTarget <= 0 || panTarget >= 100) panVel = 0;
+        // Seamless 360° continuous coast — zero hard stops!
       }
       const diff = panTarget - panCurrent;
       if (Math.abs(diff) > 0.02) {
@@ -6164,7 +6178,30 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
       return true;
     });
     const el = document.getElementById("pc-list");
-    renderPCGateBar(); if (!q && state.pcCat === "labs") { renderForensicLabs(el); return; }
+    renderPCGateBar();
+    if (!q && state.pcCat === "labs") { renderForensicLabs(el); return; }
+    if (!q && state.pcCat === "connections") {
+      const c = curC();
+      const analyzed = getAnalyzedCount(cs);
+      const propsOpen = (cs.openedProps || []).length;
+      const rows = cs.clues.map(cid => {
+        const cl = c.items[cid];
+        if (!cl) return "";
+        const m = getClueForensicMeta(c, cid, cl);
+        const done = cs.analyzedClues && cs.analyzedClues[cid];
+        return `<div class="pc-card ${done ? "lead" : ""}">
+          <div class="pc-meta">${m.typeLabel} &bull; ${m.foundAt} ${done ? "&bull; LAB VERIFIED" : ""}</div>
+          <h4>${cl.name}</h4>
+          <p>${cl.desc}</p>
+        </div>`;
+      }).join("");
+      el.innerHTML = `<div class="pc-card lead">
+        <div class="pc-meta">CASE THEORY &amp; VERDICT READINESS</div>
+        <h4>${c.num}: ${c.title}</h4>
+        <p>Clues logged: <strong>${cs.clues.length}</strong> (need 9) &bull; Props opened: <strong>${propsOpen}</strong> (need 3) &bull; Lab analyzed: <strong>${analyzed}</strong> (need 3)</p>
+      </div>` + (rows || `<div class="pc-card"><p>Log clues from the scene first to map cross-references here.</p></div>`);
+      return;
+    }
     if (list.length === 0) {
       el.innerHTML = `<div class="pc-card"><p>No matching archive entries for "${q}".</p></div>`;
       return;
@@ -6699,7 +6736,12 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         note: "Cross-referenced official record. Compare dates and badge IDs against suspect statements, then present this record directly in Interviews to expose contradictions."
       };
     }
-    if (cl.uv) {
+    const _csSc = (typeof curS === "function" && curS()) ? curS() : {};
+    const _sc = (_csSc.scannedTools && _csSc.scannedTools[cid]) || {};
+    const _hasUv = !!(cl.uv && (state.tool === "uv" || _sc.uv));
+    const _hasMic = !!((cl.mic || 0) >= 0.7 && cl.kind !== "herring" && (state.tool === "mic" || _sc.mic));
+    const _hasEmf = !!((cl.emf || 0) >= 0.5 && cl.kind !== "herring" && (state.tool === "emf" || _sc.emf));
+    if (_hasUv) {
       return {
         typeLabel: "TRACE / UV", badgeCls: "uv",
         toolUsed: "UV Blacklight",
@@ -6707,7 +6749,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         note: "Invisible in normal light — logged via UV fluorescence. Present this trace clue to the right suspect or archivist to prove unnatural presence or physical contact."
       };
     }
-    if ((cl.mic || 0) >= 0.7 && cl.kind !== "herring") {
+    if (_hasMic) {
       return {
         typeLabel: "ACOUSTIC", badgeCls: "mic",
         toolUsed: "Audio Mic",
@@ -6715,7 +6757,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         note: "Captured acoustic anomaly (waveform spike / harmonic echo). Compare against Field PC timestamps and confront suspects whose stories claim silence or mechanical noise."
       };
     }
-    if ((cl.emf || 0) >= 0.5 && cl.kind !== "herring") {
+    if (_hasEmf) {
       return {
         typeLabel: "EMF ANOMALY", badgeCls: "emf",
         toolUsed: "EMF Meter",
@@ -6797,10 +6839,12 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     const bgPos = `${Math.max(0, Math.min(100, cx)).toFixed(1)}% ${Math.max(0, Math.min(100, cy)).toFixed(1)}%`;
     const bgSize = `${large ? Math.round(scalePct * 0.90) : scalePct}% auto`;
 
+    const _csCh = (typeof curS === "function" && curS()) ? curS() : {};
+    const _scCh = (_csCh.scannedTools && _csCh.scannedTools[cid]) || {};
     let chip = "";
-    if (cl.uv) chip = `<div class="ev-thumb-chip uv">${uvOn ? "UV ACTIVE" : "NORMAL LIGHT"}</div>`;
-    else if ((cl.emf || 0) >= 0.5 && cl.kind !== "herring") chip = `<div class="ev-thumb-chip emf">EMF ${(1.2 + (cl.emf || 0) * 3.8).toFixed(1)} mG</div>`;
-    else if ((cl.mic || 0) >= 0.7 && cl.kind !== "herring") chip = `<div class="ev-thumb-chip mic">MIC • 18.9 Hz</div>`;
+    if (cl.uv && (state.tool === "uv" || _scCh.uv)) chip = `<div class="ev-thumb-chip uv">${uvOn ? "UV ACTIVE" : "NORMAL LIGHT"}</div>`;
+    else if ((cl.emf || 0) >= 0.5 && cl.kind !== "herring" && (state.tool === "emf" || _scCh.emf)) chip = `<div class="ev-thumb-chip emf">EMF ${(1.2 + (cl.emf || 0) * 3.8).toFixed(1)} mG</div>`;
+    else if ((cl.mic || 0) >= 0.7 && cl.kind !== "herring" && (state.tool === "mic" || _scCh.mic)) chip = `<div class="ev-thumb-chip mic">MIC • 18.9 Hz</div>`;
 
     const uvSvg = (cl.uv && typeof UV_ART_TEX !== "undefined" && UV_ART_TEX[cl.spot])
       ? `<div class="ev-thumb-uv-svg"><img src="${UV_ART_TEX[cl.spot].img}" alt=""></div>` : "";
@@ -7406,17 +7450,17 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
 
   /* ---------------- v14.1: SCENE NIGHT AMBIENCE CONTROLLER (CUTS MUSIC IN ALL 11 SCENES!) ---------------- */
   const SCENE_AMB_MAP = {
-    clearing:  "./amb_forest.mp3?v=1520",
-    loft:      "./amb_forest.mp3?v=1520",
-    bog:       "./amb_marsh.mp3?v=1520",
-    levee:     "./amb_marsh.mp3?v=1520",
-    station:   "./amb_indoor_wood.mp3?v=1520",
-    boathouse: "./amb_indoor_wood.mp3?v=1520",
-    archive:   "./amb_indoor_wood.mp3?v=1520",
-    diner:     "./amb_diner.mp3?v=1520",
-    mill:      "./amb_mill.mp3?v=1520",
-    bridge:    "./amb_mill.mp3?v=1520",
-    cellar:    "./amb_mill.mp3?v=1520"
+    clearing:  "./amb_forest.mp3?v=1560",
+    loft:      "./amb_forest.mp3?v=1560",
+    bog:       "./amb_marsh.mp3?v=1560",
+    levee:     "./amb_marsh.mp3?v=1560",
+    station:   "./amb_indoor_wood.mp3?v=1560",
+    boathouse: "./amb_indoor_wood.mp3?v=1560",
+    archive:   "./amb_indoor_wood.mp3?v=1560",
+    diner:     "./amb_diner.mp3?v=1560",
+    mill:      "./amb_mill.mp3?v=1560",
+    bridge:    "./amb_mill.mp3?v=1560",
+    cellar:    "./amb_mill.mp3?v=1560"
   };
   const ambientNightEl = document.getElementById("ambient-night");
   let _inExploreScene = false;
@@ -7453,7 +7497,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
       _fadeAudioEl(bgMusic, 0, 600, true);
       if (ambientNightEl) {
         const sid = (typeof curC === "function" && curC() && curC().order) ? curC().order[curS().sceneIdx] : "clearing";
-        const wantUrl = SCENE_AMB_MAP[sid] || "./amb_forest.mp3?v=1520";
+        const wantUrl = SCENE_AMB_MAP[sid] || "./amb_forest.mp3?v=1560";
         if (_activeAmbUrl !== wantUrl) {
           _activeAmbUrl = wantUrl;
           // Smooth crossfade out old track, swap source, fade in new track!
