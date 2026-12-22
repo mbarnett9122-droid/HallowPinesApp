@@ -243,16 +243,67 @@
   .pano-viewport::before { left:0; background:linear-gradient(90deg, rgba(6,9,8,0.58), transparent); }
   .pano-viewport::after { right:0; background:linear-gradient(270deg, rgba(6,9,8,0.58), transparent); }
 
-  /* Smooth atmospheric edge feathering across the mirrored 360° seam */
+  /* v15.7: Non-mirrored 360° atmospheric dissolve across the tile-a -> tile-b seam */
+  #pano-strip {
+    --seam-rgb: 5, 10, 8;
+    --seam-fog: rgba(20, 32, 27, 0.55);
+  }
   .pano-tile::after {
-    content: ""; position: absolute; top: 0; right: -1px; bottom: 0; width: 34px;
+    content: ""; position: absolute; top: 0; right: -1px; bottom: 0;
+    width: clamp(96px, 14%, 240px);
     pointer-events: none; z-index: 4;
-    background: linear-gradient(to left, rgba(4,7,6,0.45), transparent);
+    background: linear-gradient(
+      to left,
+      rgba(var(--seam-rgb), 0.96) 0%,
+      rgba(var(--seam-rgb), 0.72) 22%,
+      rgba(var(--seam-rgb), 0.28) 58%,
+      transparent 100%
+    );
   }
   .pano-tile::before {
-    content: ""; position: absolute; top: 0; left: -1px; bottom: 0; width: 34px;
+    content: ""; position: absolute; top: 0; left: -1px; bottom: 0;
+    width: clamp(96px, 14%, 240px);
     pointer-events: none; z-index: 4;
-    background: linear-gradient(to right, rgba(4,7,6,0.45), transparent);
+    background: linear-gradient(
+      to right,
+      rgba(var(--seam-rgb), 0.96) 0%,
+      rgba(var(--seam-rgb), 0.72) 22%,
+      rgba(var(--seam-rgb), 0.28) 58%,
+      transparent 100%
+    );
+  }
+  /* Asymmetric atmospheric fog/shadow bridge centered over the x=tileW wrap boundary */
+  .pano-seam-bridge {
+    position: absolute; top: 0; bottom: 0; left: 50%;
+    width: clamp(190px, 24%, 440px);
+    transform: translateX(-50%);
+    pointer-events: none; z-index: 5;
+    background:
+      linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(var(--seam-rgb), 0.32) 18%,
+        rgba(var(--seam-rgb), 0.92) 45%,
+        rgba(var(--seam-rgb), 0.98) 50%,
+        rgba(var(--seam-rgb), 0.92) 55%,
+        rgba(var(--seam-rgb), 0.30) 82%,
+        transparent 100%
+      ),
+      radial-gradient(ellipse 65% 42% at 38% 68%, var(--seam-fog), transparent 72%),
+      radial-gradient(ellipse 70% 38% at 62% 28%, var(--seam-fog), transparent 74%),
+      radial-gradient(ellipse 55% 48% at 52% 84%, rgba(var(--seam-rgb), 0.65), transparent 76%);
+  }
+  .pano-seam-bridge::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 46% 30% at 44% 58%, rgba(210, 224, 218, 0.06), transparent 70%),
+      radial-gradient(ellipse 52% 24% at 58% 74%, rgba(190, 210, 202, 0.05), transparent 72%);
+    filter: blur(8px);
+    animation: seamMistDrift 14s ease-in-out infinite alternate;
+  }
+  @keyframes seamMistDrift {
+    0%   { transform: translate3d(-4%, 0, 0) scaleY(1); opacity: 0.78; }
+    100% { transform: translate3d(5%, -2%, 0) scaleY(1.04); opacity: 1; }
   }
   .tile-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
 
@@ -2482,7 +2533,7 @@
   <div class="splash-stage" id="splash-stage">
     <canvas id="splash-canvas" width="512" height="512"></canvas>
   </div>
-  <span class="build-badge">BUILD v15.6</span>
+  <span class="build-badge">BUILD v15.7</span>
   <button class="splash-skip" id="splash-skip-btn" type="button">Skip &rarr;</button>
 </div>
 
@@ -2499,7 +2550,7 @@
   <div class="board-wrap">
     <div class="board-header">
       <div>
-        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v15.6</div>
+        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v15.7</div>
         <h1 class="title">HOLLOW PINES</h1>
         <p class="subtitle">
           Investigate seamless 360° panoramic crime scenes, cross-reference archived records on the <strong>Field PC</strong>, scrub found-footage <strong>Video Evidence</strong>, and expose lies across three standalone cryptid cases.
@@ -2520,7 +2571,7 @@
     </div>
 
     <div class="case-grid" id="case-grid"></div>
-    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v15.6</div>
+    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v15.7</div>
   </div>
 </section>
 
@@ -2538,6 +2589,7 @@
         <img id="img-b" alt="Panorama B">
         <canvas class="tile-fx" id="fx-b"></canvas>
       </div>
+      <div class="pano-seam-bridge" id="pano-seam-bridge" aria-hidden="true"></div>
     </div>
     <div class="hp-mist-layer" aria-hidden="true"></div>
     <div class="inplace-zoom-hud" id="inplace-zoom-hud">
@@ -4322,11 +4374,16 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
       const imgB = tileB.querySelector("img");
       if (imgA && imgB && imgA.src) {
         imgB.src = imgA.src;
-        imgB.style.transform = "scaleX(-1)";
-        imgB.style.opacity = "0.96";
+        imgB.style.transform = "none";
+        imgB.style.opacity = "1";
       }
     }
     if (strip) { strip.style.width = `${tileW * 2}px`; strip.style.height = "100%"; strip.style.display = "flex"; }
+    const seamBridge = document.getElementById("pano-seam-bridge");
+    if (seamBridge) {
+      seamBridge.style.left = `${tileW}px`;
+      seamBridge.style.width = `${Math.round(Math.max(190, Math.min(440, tileW * 0.24)))}px`;
+    }
     const fxA = document.getElementById("fx-a");
     if (fxA) { fxA.width = 800; fxA.height = 450; }
     applyPanoramaAngle();
@@ -5470,8 +5527,29 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     const c = curC(), cs = curS();
     const sceneId = c.order[cs.sceneIdx];
     const scene = SCENES[sceneId];
-    document.getElementById("img-a").src = scene.img;
-    document.getElementById("img-b").src = scene.img;
+    const _imgA = document.getElementById("img-a");
+    const _imgB = document.getElementById("img-b");
+    if (_imgA) _imgA.src = scene.img;
+    if (_imgB) { _imgB.src = scene.img; _imgB.style.transform = "none"; _imgB.style.opacity = "1"; }
+    const _stripEl = document.getElementById("pano-strip");
+    if (_stripEl) {
+      const SEAM_TINTS = {
+        clearing:  ["5, 10, 8",  "rgba(20, 32, 27, 0.56)"],
+        loft:      ["5, 10, 8",  "rgba(20, 32, 27, 0.56)"],
+        bog:       ["4, 10, 11", "rgba(18, 34, 34, 0.58)"],
+        levee:     ["4, 10, 11", "rgba(18, 34, 34, 0.58)"],
+        station:   ["9, 7, 5",   "rgba(24, 18, 13, 0.52)"],
+        boathouse: ["9, 7, 5",   "rgba(24, 18, 13, 0.52)"],
+        archive:   ["9, 7, 5",   "rgba(24, 18, 13, 0.52)"],
+        diner:     ["10, 8, 6",  "rgba(28, 22, 16, 0.48)"],
+        mill:      ["7, 8, 9",   "rgba(22, 25, 28, 0.54)"],
+        bridge:    ["7, 8, 9",   "rgba(22, 25, 28, 0.54)"],
+        cellar:    ["7, 8, 9",   "rgba(22, 25, 28, 0.54)"]
+      };
+      const tint = SEAM_TINTS[sceneId] || ["5, 10, 8", "rgba(20, 32, 27, 0.55)"];
+      _stripEl.style.setProperty("--seam-rgb", tint[0]);
+      _stripEl.style.setProperty("--seam-fog", tint[1]);
+    }
     setupScenePeekerLayers(sceneId, scene.img);
     document.getElementById("loc-banner").textContent = `${c.num} // ${shortSceneLabel(sceneId, scene.name).toUpperCase()}`;
 
@@ -5751,7 +5829,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   }
 
   function renderPanPosition(val) {
-    // True continuous 360° wrap modulo 100 across seamless tile-a + tile-b!
+    // v15.7: True continuous non-mirrored 360° wrap modulo 100 across tile-a + atmospheric bridge + tile-b
     const wrapped = ((val % 100) + 100) % 100;
     const tx = -(wrapped / 100) * tileW;
     const strip = document.getElementById("pano-strip");
