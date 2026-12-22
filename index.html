@@ -2176,6 +2176,144 @@
   animation: hpHowlPulse 2.5s ease-in-out forwards !important;
 }
 
+
+/* === HOLLOW PINES v14.1: IN-SCENE MANIFESTATION & FIELD PC DEDUCTION MINI-GAME === */
+#hp-manifest-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 18;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 60%, rgba(0,0,0,0.08) 0%, rgba(2,4,5,0.72) 85%);
+}
+#hp-manifest-layer.active {
+  display: flex;
+  animation: hpManifestBg 1.9s ease-out forwards;
+}
+#hp-manifest-layer img {
+  height: 78%;
+  width: auto;
+  max-width: 86%;
+  object-fit: contain;
+  margin-bottom: -2%;
+  filter: drop-shadow(0 0 26px rgba(0,0,0,0.96)) drop-shadow(0 0 12px rgba(205,220,235,0.22)) contrast(1.26) brightness(0.90);
+  animation: hpManifestCutout 1.9s cubic-bezier(0.14, 0.88, 0.24, 1) forwards;
+}
+@keyframes hpManifestBg {
+  0%   { opacity: 0; }
+  10%  { opacity: 1; }
+  80%  { opacity: 0.92; }
+  100% { opacity: 0; }
+}
+@keyframes hpManifestCutout {
+  0%   { opacity: 0; transform: scale(0.72) translateY(28px); }
+  10%  { opacity: 1; transform: scale(1.04) translateY(0); }
+  26%  { opacity: 1; transform: scale(1.06) translateX(-4px); }
+  44%  { opacity: 0.98; transform: scale(1.07) translateX(4px); }
+  68%  { opacity: 0.94; transform: scale(1.09) translateX(-2px); }
+  85%  { opacity: 0.65; transform: scale(1.12) translateY(6px); }
+  100% { opacity: 0; transform: scale(1.16) translateY(14px); }
+}
+
+/* Field PC Deduction Mini-Game */
+.pc-deduct-box {
+  margin-top: 10px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: rgba(8, 13, 12, 0.92);
+  border: 1px solid rgba(212, 164, 86, 0.36);
+}
+.pc-deduct-title {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #f0cf90;
+  margin-bottom: 6px;
+}
+.pc-deduct-prompt {
+  font-size: 0.80rem;
+  line-height: 1.4;
+  color: #dbe4dd;
+  margin: 0 0 8px;
+}
+.pc-deduct-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pc-hyp-btn {
+  text-align: left;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 164, 86, 0.24);
+  background: rgba(15, 22, 20, 0.92);
+  color: #d6dfd8;
+  font-size: 0.77rem;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: border-color .14s ease, background .14s ease, transform .1s ease;
+}
+.pc-hyp-btn:hover { border-color: rgba(212, 164, 86, 0.58); }
+.pc-hyp-btn.selected {
+  border-color: #f0cf90;
+  background: rgba(46, 38, 22, 0.92);
+  color: #fff2d6;
+}
+.pc-deduct-note {
+  margin-top: 7px;
+  font-family: var(--mono);
+  font-size: 0.60rem;
+  color: rgba(190, 204, 194, 0.75);
+}
+.pc-analyst-stamp {
+  margin-top: 6px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border-left: 3px solid #f0cf90;
+  background: rgba(212, 164, 86, 0.09);
+  font-size: 0.74rem;
+  color: #f5e2ba;
+}
+
+
+/* === v14.1 AUDIO+ANIM: MOVING CREATURE SCARES (LUNGE, BREATH, HEAD-TILT, SHADOW-STEP, WHIP-RETREAT) === */
+@keyframes hpManifestCutout {
+  0%   { opacity: 0; transform: scale(0.68) translate(-10px, 34px) rotate(-3deg); filter: drop-shadow(0 0 26px rgba(0,0,0,0.96)) brightness(0.65) contrast(1.25); }
+  9%   { opacity: 1; transform: scale(1.03) translate(4px, -2px) rotate(1.5deg); filter: drop-shadow(0 0 26px rgba(0,0,0,0.96)) brightness(0.95) contrast(1.28); }
+  22%  { opacity: 0.96; transform: scale(1.06, 1.09) translate(-6px, -4px) rotate(-2.5deg); }
+  36%  { opacity: 1; transform: scale(1.04, 1.03) translate(12px, -1px) rotate(3.2deg); }
+  48%  { opacity: 0.82; transform: scale(1.08, 1.11) translate(-14px, -6px) rotate(-1.8deg); filter: drop-shadow(0 0 30px rgba(0,0,0,0.98)) brightness(1.08) contrast(1.36); }
+  62%  { opacity: 1; transform: scale(1.09, 1.05) translate(6px, -2px) rotate(2.6deg); }
+  76%  { opacity: 0.95; transform: scale(1.13, 1.10) translate(-4px, -5px) rotate(-3.4deg); }
+  88%  { opacity: 0.52; transform: scale(1.16) translate(24px, 12px) rotate(6deg); filter: drop-shadow(0 0 20px rgba(0,0,0,0.92)) brightness(0.6) contrast(1.3); }
+  100% { opacity: 0; transform: scale(0.92) translate(68px, 30px) rotate(11deg); }
+}
+@keyframes hpPeekLeft {
+  0%   { opacity: 0; transform: translate(-75%, 10px) rotate(-9deg) scale(0.92); }
+  12%  { opacity: 0.96; transform: translate(-4%, 0px) rotate(2deg) scale(1.0, 1.02); }
+  28%  { opacity: 0.98; transform: translate(6%, -5px) rotate(4.5deg) scale(1.03, 1.06); }
+  44%  { opacity: 0.94; transform: translate(2%, -1px) rotate(-1.5deg) scale(1.01, 1.00); }
+  60%  { opacity: 0.98; transform: translate(11%, -6px) rotate(5.2deg) scale(1.04, 1.07); }
+  76%  { opacity: 0.92; transform: translate(4%, 0px) rotate(2.0deg) scale(1.02, 1.02); }
+  89%  { opacity: 0.72; transform: translate(-22%, 4px) rotate(-6deg) scale(0.98); }
+  100% { opacity: 0; transform: translate(-88%, 14px) rotate(-13deg) scale(0.88); }
+}
+@keyframes hpPeekRight {
+  0%   { opacity: 0; transform: scaleX(-1) translate(-75%, 10px) rotate(-9deg) scale(0.92); }
+  12%  { opacity: 0.96; transform: scaleX(-1) translate(-4%, 0px) rotate(2deg) scale(1.0, 1.02); }
+  28%  { opacity: 0.98; transform: scaleX(-1) translate(6%, -5px) rotate(4.5deg) scale(1.03, 1.06); }
+  44%  { opacity: 0.94; transform: scaleX(-1) translate(2%, -1px) rotate(-1.5deg) scale(1.01, 1.00); }
+  60%  { opacity: 0.98; transform: scaleX(-1) translate(11%, -6px) rotate(5.2deg) scale(1.04, 1.07); }
+  76%  { opacity: 0.92; transform: scaleX(-1) translate(4%, 0px) rotate(2.0deg) scale(1.02, 1.02); }
+  89%  { opacity: 0.72; transform: scaleX(-1) translate(-22%, 4px) rotate(-6deg) scale(0.98); }
+  100% { opacity: 0; transform: scaleX(-1) translate(-88%, 14px) rotate(-13deg) scale(0.88); }
+}
+
 </style>
 </head>
 <body>
@@ -2191,23 +2329,24 @@
   <div class="splash-stage" id="splash-stage">
     <canvas id="splash-canvas" width="512" height="512"></canvas>
   </div>
-  <span class="build-badge">BUILD v14.0</span>
+  <span class="build-badge">BUILD v14.3</span>
   <button class="splash-skip" id="splash-skip-btn" type="button">Skip &rarr;</button>
 </div>
 
 <!-- REAL HTML5 BACKGROUND MUSIC PLAYER (./bayou-theme.mp3) + EMBEDDED HORROR FOLEY -->
-<audio id="bg-music" src="./bayou-theme.mp3?v=1400" loop preload="auto"></audio>
+<audio id="bg-music" src="./bayou-theme.mp3?v=1430" loop preload="auto"></audio>
 <audio id="sfx-breath" preload="auto"></audio>
 <audio id="sfx-violin" preload="auto"></audio>
 <audio id="briefing-audio" preload="auto"></audio>
 <audio id="intro-audio" preload="auto"></audio>
+<audio id="ambient-night" loop preload="auto"></audio>
 
 <!-- 1. CASE BOARD -->
 <section class="screen active" id="screen-board">
   <div class="board-wrap">
     <div class="board-header">
       <div>
-        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v14.0</div>
+        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v14.3</div>
         <h1 class="title">HOLLOW PINES</h1>
         <p class="subtitle">
           Investigate seamless 360° panoramic crime scenes, cross-reference archived records on the <strong>Field PC</strong>, scrub found-footage <strong>Video Evidence</strong>, and expose lies across three standalone cryptid cases.
@@ -2228,7 +2367,7 @@
     </div>
 
     <div class="case-grid" id="case-grid"></div>
-    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v14.0</div>
+    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v14.3</div>
   </div>
 </section>
 
@@ -2255,6 +2394,7 @@
     <div class="tool-overlay flashlight" id="tool-overlay"></div>
     <div id="hp-edge-peek" aria-hidden="true"><img id="hp-edge-peek-img" alt=""></div>
     <div id="hp-eyes-layer" aria-hidden="true"></div>
+    <div id="hp-manifest-layer" aria-hidden="true"><img id="hp-manifest-img" alt=""></div>
   </div>
 
     <button class="edge-nudge left" id="edge-left-btn" type="button" aria-label="Pan Left">&lsaquo;</button>
@@ -2643,6 +2783,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     if (userMuted) return;
     state.audioOn = true;
     setAudioButtons();
+      if (typeof syncSceneAmbience === 'function') syncSceneAmbience();
     if (bgMusic) {
       bgMusic.volume = 0;
       const p = bgMusic.play();
@@ -2791,7 +2932,11 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         { id:"clearing_wire_snip",   x:62, y:78, w:8,  h:10, label:"Snipped Copper Wire End" },
         { id:"clearing_resin_drip",  x:84, y:28, w:6,  h:12, label:"UV Amber Resin Drip", uvOnly:true },
         { id:"trailcam",             x:82, y:50, w:9,  h:16, label:"Rusted Trail-Camera Box" },
-        { id:"clearing_battery_tab", x:85, y:76, w:7,  h:11, label:"Bent Brass Battery Tab" }
+        { id:"clearing_battery_tab", x:85, y:76, w:7,  h:11, label:"Bent Brass Battery Tab" },
+        { id:"clearing_ash_ring", x:2, y:4, w:6, h:8, label:"Cold Cedar Ash Ring" },
+        { id:"clearing_feather", x:38, y:44, w:6, h:8, label:"Torn Raven Wing Feather" },
+        { id:"clearing_strap_clip", x:73, y:66, w:7, h:9, label:"Bent Brass Pack Buckle" },
+        { id:"clearing_sap_smear", x:12, y:4, w:6, h:8, label:"High Bark Antler Scrape" },
       ]
     },
     station: {
@@ -2810,7 +2955,9 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         { id:"station_ink_smudge", x:56, y:10, w:6, h:8, label:"Wet Red Ink Smudge", uvOnly:true },
         { id:"station_cord_fray", x:68, y:10, w:6, h:8, label:"Humming Power Cord Fray" },
         { id:"station_shelf_dust", x:80, y:10, w:6, h:8, label:"Wiped Shelf Dust Outline" },
-        { id:"station_ash_note", x:88, y:18, w:6, h:8, label:"Charred Paper Corner" }
+        { id:"station_ash_note", x:88, y:18, w:6, h:8, label:"Charred Paper Corner" },
+        { id:"station_key_tag", x:12, y:82, w:7, h:9, label:"Stamped Tower Key Tag #4" },
+        { id:"station_coffee_ring", x:91, y:4, w:6, h:8, label:"Fresh Thermos Coffee Ring" },
       ]
     },
     bog: {
@@ -2827,7 +2974,11 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         { id:"bog_crate_splinter", x:28, y:10, w:6, h:8, label:"Fresh Crate Lid Splinter" },
         { id:"bog_boat_oar", x:52, y:10, w:6, h:8, label:"Muddy Oar Shaft Smudge" },
         { id:"bog_conduit_tag", x:64, y:10, w:6, h:8, label:"Stamped Conduit Tag" },
-        { id:"bog_reed_fiber", x:76, y:10, w:6, h:8, label:"UV Oil Residue on Reeds", uvOnly:true }
+        { id:"bog_reed_fiber", x:76, y:10, w:6, h:8, label:"UV Oil Residue on Reeds", uvOnly:true },
+        { id:"bog_glass_shard", x:91, y:4, w:6, h:8, label:"Curved Green Lantern Shard" },
+        { id:"bog_reed_knot", x:91, y:14, w:6, h:8, label:"Braided Cattail Marker" },
+        { id:"bog_salt_crust", x:2, y:24, w:6, h:8, label:"Cold Brine Mineral Crust" },
+        { id:"bog_boot_tag", x:88, y:78, w:8, h:10, label:"Torn Rubber Boot Sole" },
       ]
     },
     boathouse: {
@@ -2843,7 +2994,11 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         { id:"bh_oarlock_oil", x:16, y:10, w:6, h:8, label:"UV Grease on Oarlock Pin", uvOnly:true },
         { id:"bh_tackle_tag", x:28, y:10, w:6, h:8, label:"Waterproof Battery Tag" },
         { id:"bh_sill_slime", x:40, y:10, w:6, h:8, label:"Drip Echo Under Floor" },
-        { id:"bh_bulb_dust", x:52, y:10, w:6, h:8, label:"Warm Bulb Filament Buzz" }
+        { id:"bh_bulb_dust", x:52, y:10, w:6, h:8, label:"Warm Bulb Filament Buzz" },
+        { id:"bh_battery_acid", x:62, y:4, w:6, h:8, label:"Corroded 12V Terminal" },
+        { id:"bh_wet_handprint", x:72, y:4, w:6, h:8, label:"Ceiling Beam Hand Smear" },
+        { id:"bh_twine_spool", x:82, y:4, w:6, h:8, label:"Waxed Fishing Twine Spool" },
+        { id:"bh_brass_bell", x:91, y:4, w:6, h:8, label:"Muted Fog Bell Clapper" },
       ]
     },
     diner: {
@@ -2857,7 +3012,12 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         { id:"diner_grease_smear", x:32, y:10, w:6, h:8, label:"UV Grease on Booth Edge", uvOnly:true },
         { id:"diner_coffee_receipt", x:44, y:10, w:6, h:8, label:"Late-Night Fuel Receipt" },
         { id:"diner_sill_condense", x:56, y:10, w:6, h:8, label:"Fresh Window Sill Handprint" },
-        { id:"diner_back_latch", x:68, y:10, w:6, h:8, label:"Rattling Back-Door Latch" }
+        { id:"diner_back_latch", x:68, y:10, w:6, h:8, label:"Rattling Back-Door Latch" },
+        { id:"diner_receipt_stub", x:82, y:4, w:6, h:8, label:"Late-Night Fuel Receipt" },
+        { id:"diner_napkin_map", x:91, y:4, w:6, h:8, label:"Penciled Marsh Sketch" },
+        { id:"diner_salt_shake", x:82, y:14, w:6, h:8, label:"Cracked Skylight Condensation" },
+        { id:"diner_cassette", x:78, y:82, w:8, h:9, label:"Unlabeled Mini-Cassette" },
+        { id:"diner_coat_button", x:90, y:58, w:7, h:9, label:"Mud-Caked Raincoat Button" },
       ]
     },
     mill: {
@@ -2872,7 +3032,12 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         { id:"mill_mic_foam", x:16, y:10, w:6, h:8, label:"Faint Static in Brass Mic" },
         { id:"mill_hook_paint", x:28, y:10, w:6, h:8, label:"Flaked Blue Paint on Hoist" },
         { id:"mill_wire_clip", x:40, y:10, w:6, h:8, label:"Live Breaker Bypass Lead" },
-        { id:"mill_wall_scorch", x:52, y:10, w:6, h:8, label:"UV Soot Halo Near Socket", uvOnly:true }
+        { id:"mill_wall_scorch", x:52, y:10, w:6, h:8, label:"UV Soot Halo Near Socket", uvOnly:true },
+        { id:"mill_oil_can", x:4, y:78, w:8, h:10, label:"Dented Spout Oil Can" },
+        { id:"mill_speaker_cone", x:82, y:4, w:6, h:8, label:"Hidden Horn Speaker Cone" },
+        { id:"mill_chalk_tally", x:91, y:4, w:6, h:8, label:"Chalk Echo Tally Marks" },
+        { id:"mill_cough_tape", x:82, y:14, w:6, h:8, label:"Pinned Ribbon Mic Lead" },
+        { id:"mill_nail_gouge", x:90, y:72, w:7, h:11, label:"Splintered Upright Post" },
       ]
     },
     bridge: {
@@ -2886,7 +3051,12 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         { id:"br_nail_bend", x:4, y:10, w:6, h:8, label:"Bent Speaker-Mount Nail" },
         { id:"br_plank_splinter", x:16, y:10, w:6, h:8, label:"Dragged Cable Splinter" },
         { id:"br_arch_echo", x:28, y:10, w:6, h:8, label:"Delayed Second Voice Echo" },
-        { id:"br_rail_wax", x:40, y:10, w:6, h:8, label:"UV Paraffin Drip on Rail", uvOnly:true }
+        { id:"br_rail_wax", x:40, y:10, w:6, h:8, label:"UV Paraffin Drip on Rail", uvOnly:true },
+        { id:"br_resin_bead", x:4, y:80, w:7, h:10, label:"Pale Frozen Vapor Crust" },
+        { id:"br_zip_tie", x:52, y:4, w:6, h:8, label:"Snipped Black Zip-Tie" },
+        { id:"br_brass_button", x:62, y:4, w:6, h:8, label:"Tarnished Coat Stud" },
+        { id:"br_rope_knot", x:78, y:76, w:8, h:10, label:"Weighted Drop Cord" },
+        { id:"br_cough_echo", x:90, y:22, w:7, h:11, label:"Hollow Arch Resonance" },
       ]
     },
     loft: {
@@ -2899,7 +3069,11 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         { id:"loft_sill_scrape", x:4, y:10, w:6, h:8, label:"Window Sill Boot Scrape" },
         { id:"loft_map_pin", x:16, y:10, w:6, h:8, label:"Bent Brass Map Pin" },
         { id:"loft_thermos_rim", x:28, y:10, w:6, h:8, label:"UV Residue on Thermos Rim", uvOnly:true },
-        { id:"loft_hinge_oil", x:40, y:10, w:6, h:8, label:"Fresh Oil on Trapdoor Hinge" }
+        { id:"loft_hinge_oil", x:40, y:10, w:6, h:8, label:"Fresh Oil on Trapdoor Hinge" },
+        { id:"loft_glass_crack", x:18, y:22, w:9, h:12, label:"Exterior Window Claw Etch" },
+        { id:"loft_fuse_wire", x:76, y:78, w:8, h:10, label:"Jumper Wire in Radio Box" },
+        { id:"loft_wax_drip", x:42, y:84, w:8, h:9, label:"Black Candle Wax Drip" },
+        { id:"loft_hair_tuft", x:60, y:18, w:8, h:10, label:"Matted Pale Hide Tuft" },
       ]
     },
     levee: {
@@ -2912,7 +3086,11 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         { id:"levee_winch_grease", x:4, y:10, w:6, h:8, label:"UV Grease on Winch Gear", uvOnly:true },
         { id:"levee_cable_splice", x:16, y:10, w:6, h:8, label:"Live Water-Cable Splice" },
         { id:"levee_pipe_echo", x:28, y:10, w:6, h:8, label:"Low Culvert Echo Pulse" },
-        { id:"levee_gate_bolt", x:40, y:10, w:6, h:8, label:"Stripped Sluice Gate Bolt" }
+        { id:"levee_gate_bolt", x:40, y:10, w:6, h:8, label:"Stripped Sluice Gate Bolt" },
+        { id:"levee_padlock_file", x:4, y:80, w:8, h:10, label:"Fresh Metal Filings" },
+        { id:"levee_scale_flake", x:52, y:4, w:6, h:8, label:"Iridescent Slick Flake" },
+        { id:"levee_rope_burn", x:74, y:82, w:8, h:10, label:"Frayed Nylon Tow Line" },
+        { id:"levee_chalk_arrow", x:90, y:32, w:7, h:11, label:"Wet Chalk Gate Mark" },
       ]
     },
     cellar: {
@@ -2925,7 +3103,11 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         { id:"ce_ash_clinker", x:4, y:10, w:6, h:8, label:"Fresh Ash Clinker Chunk" },
         { id:"ce_chain_paint", x:16, y:10, w:6, h:8, label:"Scraped Crate Chain Link" },
         { id:"ce_drain_sludge", x:28, y:10, w:6, h:8, label:"UV Chemical Drain Sludge", uvOnly:true },
-        { id:"ce_wire_burr", x:40, y:10, w:6, h:8, label:"Snipped Copper Wire Burr" }
+        { id:"ce_wire_burr", x:40, y:10, w:6, h:8, label:"Snipped Copper Wire Burr" },
+        { id:"cellar_ash_print", x:4, y:80, w:8, h:10, label:"Long Bare Ash Print" },
+        { id:"cellar_copper_reel", x:52, y:4, w:6, h:8, label:"Coiled Copper Patch Lead" },
+        { id:"cellar_vial_cap", x:62, y:4, w:6, h:8, label:"Rubber Serum Vial Cap" },
+        { id:"cellar_chalk_date", x:88, y:22, w:8, h:10, label:"Scratched Brick Date" },
       ]
     },
     archive: {
@@ -2937,7 +3119,12 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         { id:"jars",      x:6,  y:48, w:12, h:28, label:"Specimen Jars", mundane:"Cloudy formalin holding river newts and fern fronds." },
         { id:"ar_tape_splice_tab", x:4, y:10, w:6, h:8, label:"Clear Splicing Tape Tab" },
         { id:"ar_thumbtack_hole", x:16, y:10, w:6, h:8, label:"Fresh Corkboard Pin Holes" },
-        { id:"ar_drawer_shaving", x:28, y:10, w:6, h:8, label:"Fine Cedar Drawer Shaving" }
+        { id:"ar_drawer_shaving", x:28, y:10, w:6, h:8, label:"Fine Cedar Drawer Shaving" },
+        { id:"arch_razor_cut", x:4, y:78, w:8, h:10, label:"Razor-Sliced Folder Tab" },
+        { id:"arch_ink_stamp", x:42, y:4, w:6, h:8, label:"Faded Case Seal Stamp" },
+        { id:"arch_microfilm", x:52, y:4, w:6, h:8, label:"Scratched Microfilm Reel" },
+        { id:"arch_tape_splice", x:62, y:4, w:6, h:8, label:"Spliced Dictaphone Reel" },
+        { id:"arch_cold_draft", x:90, y:56, w:7, h:11, label:"Unsealed Vent Whisper" },
       ]
     }
   };
@@ -3037,7 +3224,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         clueId:"vid_stag", clueName:"CAM-04 Trail-Cam Frame (02:14:07 AM)",
         clueDesc:"Flagged trail-cam frame showing a towering nine-foot antlered figure standing dead still between the pines — far taller than Arthur's 6-foot decoy rig."
       },
-      intro:[{ img:ASSETS.scene_clearing, kicker:"CASE 01 // OCTOBER 27", sub:"CASE 01", main:"THE STAG-WALKER", text:"Hollow Pines smells of wet cedar and secrets. At 02:14 AM, Elena Vance's campsite went quiet below the wooden fire tower.", audio:"./intro_c1.mp3?v=1400" }],
+      intro:[{ img:ASSETS.scene_clearing, kicker:"CASE 01 // OCTOBER 27", sub:"CASE 01", main:"THE STAG-WALKER", text:"Hollow Pines smells of wet cedar and secrets. At 02:14 AM, Elena Vance's campsite went quiet below the wooden fire tower.", audio:"./intro_c1.mp3?v=1430" }],
       briefing:{
         npc:"hal", audio:"./briefing-case1.mp3",
         opening:"Glad county finally sent somebody, Cole. Hell, I'm beat. Look, Elena Vance's tent is torn to shit up near the Fire Tower clearing, lantern still warm, weird prints in the clay. Folks are spinning Stag-Walker stories again, and there's a damn trail-cam frame I can't explain. Just check the clearing, check my desk, and don't go past that ridge alone after dark.",
@@ -3049,6 +3236,16 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         goLabel:"Enter 360° Scene →"
       },
       items:{
+        loft_glass_crack: { name:"Exterior Window Claw Etch", scene:"loft", uv:false, emf:0.7, desc:"Three parallel hairline scratches on the outside pane, way above the catwalk railing.", lean:"true", mod:"photo" },
+        loft_fuse_wire: { name:"Jumper Wire in Radio Box", scene:"loft", uv:false, emf:0.2, desc:"Deliberate copper bypass clipped across the repeater terminal—silencing Sector 4 on demand.", lean:"false", mod:"photo" },
+        loft_wax_drip: { name:"Black Candle Wax Drip", scene:"loft", uv:false, emf:0.2, desc:"Hardened tallow pooling near the floor hatch, cooled within the last two nights.", lean:"amb", mod:"swab" },
+        loft_hair_tuft: { name:"Matted Pale Hide Tuft", scene:"loft", uv:false, emf:0.7, desc:"Coarse hollow hair caught on a high shutter hinge—neither elk nor coyote.", lean:"true", mod:"swab" },
+        station_key_tag: { name:"Stamped Tower Key Tag #4", scene:"station", uv:false, emf:0.2, desc:"Spare brass key fob dropped behind the filing cabinet with wet cedar clay inside the ring groove.", lean:"false", mod:"photo" },
+        station_coffee_ring: { name:"Fresh Thermos Coffee Ring", scene:"station", uv:false, emf:0.2, desc:"Warm amber ring on a dusty map corner—someone stood here after midnight watching the clearing.", lean:"amb", mod:"swab" },
+        clearing_ash_ring: { name:"Cold Cedar Ash Ring", scene:"clearing", uv:false, emf:0.2, desc:"Crushed charcoal ring pressed flat inside the perimeter—extinguished quickly with damp dirt, not rain.", lean:"false", mod:"trace" },
+        clearing_feather: { name:"Torn Raven Wing Feather", scene:"clearing", uv:false, emf:0.2, desc:"Snagged halfway up a pine bough with zero blood. Its quill is bent from an abrupt downward snap.", lean:"amb", mod:"photo" },
+        clearing_strap_clip: { name:"Bent Brass Pack Buckle", scene:"clearing", uv:false, emf:0.2, desc:"Cheap stamped brass snapped clean off a canvas strap and half-buried beside the mud rut.", lean:"false", mod:"cast" },
+        clearing_sap_smear: { name:"High Bark Antler Scrape", scene:"clearing", uv:false, emf:0.7, desc:"Fresh vertical gouge nearly seven feet off the mud—too tall for a black bear, smelling faintly of iron.", lean:"true", mod:"swab" },
         logbook: { scene:"station", spot:"logbook", kind:"key",     emf:0.2, mic:0.1, name:"Altered Patrol Logbook", desc:"White-out covers 02:00–02:30. Under light: 'R4 gate locked. Truck at clearing 02:07 AM.'" },
         boots:   { scene:"station", spot:"boots",   kind:"key",     emf:0.2, mic:0.1, name:"Mud-Spattered Leather Boots", desc:"Worn brown lace-up work boots resting on wet, mud-spattered floorboards beside the green locker. Dark brown mud dried along the soles and puddle matches the wet clearing trail." },
         locker:  { scene:"station", spot:"locker",  kind:"key",     emf:0.3, mic:0.1, name:"Ajar Green Metal Locker", desc:"Weathered green steel locker standing slightly ajar with a yellow note stuck to the edge and rolled maps tucked beside it. Inside: payment stubs and a warning note from Arthur about 18.9 Hz." },
@@ -3138,7 +3335,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         clueId:"vid_mire", clueName:"Dock Cam Clip (01:17:12 AM)",
         clueDesc:"Flagged night-vision clip proving three heatless cyan orbs drifted dead against the coastal wind right past the sunken rowboat."
       },
-      intro:[{ img:ASSETS.scene_bog, kicker:"CASE 02 // NOVEMBER 03", sub:"CASE 02", main:"THE MIRE-LANTERN", text:"Cold cyan spheres hover silently over the rotting boardwalk of Blackmarsh Bog—moving dead against the coastal wind.", audio:"./intro_c2.mp3?v=1400" }],
+      intro:[{ img:ASSETS.scene_bog, kicker:"CASE 02 // NOVEMBER 03", sub:"CASE 02", main:"THE MIRE-LANTERN", text:"Cold cyan spheres hover silently over the rotting boardwalk of Blackmarsh Bog—moving dead against the coastal wind.", audio:"./intro_c2.mp3?v=1430" }],
       briefing:{
         npc:"marge", audio:"./briefing-case2.mp3",
         opening:"Pour yourself some coffee, Cole, you're gonna need it. Two of my regulars vanished out on Blackmarsh Bog last night. Their pickup's still sitting outside my window. County cops won't touch that place, say it's swamp gas. Bullshit. People saw pale blue lights moving dead against the wind. I've lost enough neighbors in this town. Go look at that boardwalk and find those boys.",
@@ -3149,6 +3346,23 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         goLabel:"Enter 360° Scene →"
       },
       items:{
+        levee_padlock_file: { name:"Fresh Metal Filings", scene:"levee", uv:false, emf:0.2, desc:"Bright steel dust clustered right beneath the sluice gate latch—filed within days.", lean:"false", mod:"swab" },
+        levee_scale_flake: { name:"Iridescent Slick Flake", scene:"levee", uv:false, emf:0.7, desc:"Paper-thin translucent scale stuck high on the concrete floodwall above waterline.", lean:"true", mod:"swab" },
+        levee_rope_burn: { name:"Frayed Nylon Tow Line", scene:"levee", uv:false, emf:0.2, desc:"Heavy braid snapped cleanly under sudden upward tension—not boat wake.", lean:"amb", mod:"photo" },
+        levee_chalk_arrow: { name:"Wet Chalk Gate Mark", scene:"levee", uv:false, emf:0.2, desc:"Two short diagonal dashes scribbled beside the culvert control box.", lean:"false", mod:"photo" },
+        diner_receipt_stub: { name:"Late-Night Fuel Receipt", scene:"diner", uv:false, emf:0.2, desc:"Cash purchase for two gallons of kerosene and duct tape logged at 11:42 PM.", lean:"false", mod:"photo" },
+        diner_napkin_map: { name:"Penciled Marsh Sketch", scene:"diner", uv:false, emf:0.2, desc:"Quick napkin diagram marking three 'drop points' along the boardwalk curve.", lean:"false", mod:"photo" },
+        diner_salt_shake: { name:"Cracked Skylight Condensation", scene:"diner", uv:false, emf:0.7, desc:"Chalky cyan film beaded on the inside glass directly above booth four.", lean:"true", mod:"swab" },
+        diner_cassette: { name:"Unlabeled Mini-Cassette", scene:"diner", uv:false, emf:0.2, desc:"Scuffed tape wedge tucked under the jukebox lip—low hum right at 60 Hz.", lean:"amb", mod:"audio" },
+        diner_coat_button: { name:"Mud-Caked Raincoat Button", scene:"diner", uv:false, emf:0.2, desc:"Olive plastic toggle cracked down the center with dark peat pressed inside the seam.", lean:"amb", mod:"cast" },
+        bh_battery_acid: { name:"Corroded 12V Terminal", scene:"boathouse", uv:false, emf:0.2, desc:"Fresh white sulfate crust around heavy copper clamps rigged for portable spotlights.", lean:"false", mod:"swab" },
+        bh_wet_handprint: { name:"Ceiling Beam Hand Smear", scene:"boathouse", uv:false, emf:0.7, desc:"Elongated damp palm print nine feet above the floorboards, smelling sharply of ozone.", lean:"true", mod:"swab" },
+        bh_twine_spool: { name:"Waxed Fishing Twine Spool", scene:"boathouse", uv:false, emf:0.2, desc:"Clear monofilament weighted with lead split-shot—ideal for rigging floating lures.", lean:"false", mod:"photo" },
+        bh_brass_bell: { name:"Muted Fog Bell Clapper", scene:"boathouse", uv:false, emf:0.2, desc:"Rag-stuffed bronze bell tied tight with zip-strip so it can't ring out at night.", lean:"amb", mod:"photo" },
+        bog_glass_shard: { name:"Curved Green Lantern Shard", scene:"bog", uv:false, emf:0.2, desc:"Thick ribbed glass fractured cleanly by heat shock rather than a blunt drop.", lean:"false", mod:"photo" },
+        bog_reed_knot: { name:"Braided Cattail Marker", scene:"bog", uv:false, emf:0.2, desc:"Three fresh reeds tied tight into a guide knot facing deep into the marsh.", lean:"amb", mod:"photo" },
+        bog_salt_crust: { name:"Cold Brine Mineral Crust", scene:"bog", uv:false, emf:0.7, desc:"Pale crystalline ring drying along a dry plank—leaves a faint static tingle on contact.", lean:"true", mod:"swab" },
+        bog_boot_tag: { name:"Torn Rubber Boot Sole", scene:"bog", uv:false, emf:0.2, desc:"Vulcanized tread peeled clean off by thick suction mud heading toward the boathouse.", lean:"false", mod:"cast" },
         register:{ scene:"diner",    spot:"register", kind:"key",     emf:0.15, mic:0.1, name:"Counter Slip & Diner Registers", desc:"Two vintage cash registers behind the diner counter with a folded white slip resting near the coffee mugs. Dated 01:15 AM and initialed 'H.M.', authorizing an off-hours haul past South Gate." },
         tackle:  { scene:"boathouse",spot:"tackle",   kind:"key",     emf:0.2,  mic:0.1, name:"Rusted Metal Tackle Box", desc:"A dented, rust-streaked metal tackle box resting on the wet workbench beside scattered iron hooks and coiled line. Tucked inside are disposal check stubs payable to Hal Miller." },
         lights:  { scene:"bog",      spot:"lights",   kind:"key",     emf:0.12,  mic:0.20,name:"Pale Mist Glow Above Cypress Bog", desc:"Diffuse pale mist and faint cold shimmer hanging high between the distant mossy cypress trunks over the boardwalk—cold reading with no visible smoke plume." },
@@ -3230,7 +3444,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         clueId:"vid_caller", clueName:"Mill CCTV Loop (01:40:12 AM)",
         clueDesc:"Flagged security-cam clip showing a digital speaker spike at 01:40:12 followed by a second unrecorded acoustic tremor answering from the fog."
       },
-      intro:[{ img:ASSETS.scene_mill, kicker:"CASE 03 // NOVEMBER 11", sub:"CASE 03", main:"THE PALE CALLER", text:"Inside the abandoned mill, sawdust catches the lone work-lamp. At 01:40 AM, a dead man's cough echoed across Cedar Creek.", audio:"./intro_c3.mp3?v=1400" }],
+      intro:[{ img:ASSETS.scene_mill, kicker:"CASE 03 // NOVEMBER 11", sub:"CASE 03", main:"THE PALE CALLER", text:"Inside the abandoned mill, sawdust catches the lone work-lamp. At 01:40 AM, a dead man's cough echoed across Cedar Creek.", audio:"./intro_c3.mp3?v=1430" }],
       briefing:{
         npc:"arthur", audio:"./briefing-case3.mp3",
         opening:"Shut the door, Cole. You hear how quiet it is outside? That ain't normal. My reel-to-reel caught it at one-forty in the morning near Cedar Creek Mill. Something calling out in a dead man's voice, pulling folks onto the covered bridge. Everyone in town thinks I lost my damn mind, calls it a prank. Check my tapes. Something's been nesting in that timber line since ninety-eight, and it's waking up.",
@@ -3241,6 +3455,25 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         goLabel:"Enter 360° Scene →"
       },
       items:{
+        cellar_ash_print: { name:"Long Bare Ash Print", scene:"cellar", uv:false, emf:0.7, desc:"Narrow pale footprint pressed into dry coal dust leading straight behind the boiler.", lean:"true", mod:"cast" },
+        cellar_copper_reel: { name:"Coiled Copper Patch Lead", scene:"cellar", uv:false, emf:0.2, desc:"Shielded cable running neatly through brick mortar straight up toward the creek wall.", lean:"false", mod:"photo" },
+        cellar_vial_cap: { name:"Rubber Serum Vial Cap", scene:"cellar", uv:false, emf:0.2, desc:"Pierced gray stopper smelling sharply of eucalyptus and damp iron.", lean:"amb", mod:"swab" },
+        cellar_chalk_date: { name:"Scratched Brick Date", scene:"cellar", uv:false, emf:0.2, desc:"Chalk digits '1978 / 01:40' hastily smeared across the damp mortar corner.", lean:"amb", mod:"photo" },
+        arch_razor_cut: { name:"Razor-Sliced Folder Tab", scene:"archive", uv:false, emf:0.2, desc:"1978 incident report neatly trimmed along the margin—someone edited the original timeline.", lean:"false", mod:"photo" },
+        arch_ink_stamp: { name:"Faded Case Seal Stamp", scene:"archive", uv:false, emf:0.2, desc:"Old county ink stamp still slightly tacky along one corner—re-inked recently.", lean:"false", mod:"swab" },
+        arch_microfilm: { name:"Scratched Microfilm Reel", scene:"archive", uv:false, emf:0.2, desc:"Single frame scrubbed blank with fine steel wool right over the witness sketch.", lean:"amb", mod:"photo" },
+        arch_tape_splice: { name:"Spliced Dictaphone Reel", scene:"archive", uv:false, emf:0.2, desc:"Half-inch leader tape joined badly at 01:40 AM—creates a convincing cough loop.", lean:"false", mod:"audio" },
+        arch_cold_draft: { name:"Unsealed Vent Whisper", scene:"archive", uv:false, emf:0.7, desc:"Steady chilled air whistling upward from the brick flue even with zero wind outside.", lean:"true", mod:"audio" },
+        br_resin_bead: { name:"Pale Frozen Vapor Crust", scene:"bridge", uv:false, emf:0.7, desc:"Brittle frost-like crust on a warm October rail—vaporizes cleanly with faint whistle.", lean:"true", mod:"swab" },
+        br_zip_tie: { name:"Snipped Black Zip-Tie", scene:"bridge", uv:false, emf:0.2, desc:"Fresh nylon loop clinging under the top rail—right size for strapping a pocket recorder.", lean:"false", mod:"photo" },
+        br_brass_button: { name:"Tarnished Coat Stud", scene:"bridge", uv:false, emf:0.2, desc:"Old logging-era brass button wedged between wet deck planks, completely un-rusted.", lean:"amb", mod:"cast" },
+        br_rope_knot: { name:"Weighted Drop Cord", scene:"bridge", uv:false, emf:0.2, desc:"Thin paracord tied with a quick-release slip hitch hanging toward the dark creek.", lean:"false", mod:"photo" },
+        br_cough_echo: { name:"Hollow Arch Resonance", scene:"bridge", uv:false, emf:0.7, desc:"Low rhythmic rasping echoes straight back from the creek bend three seconds late.", lean:"true", mod:"audio" },
+        mill_oil_can: { name:"Dented Spout Oil Can", scene:"mill", uv:false, emf:0.2, desc:"Fresh pale machine oil leaking onto dry sawdust near the lower drive belt.", lean:"false", mod:"swab" },
+        mill_speaker_cone: { name:"Hidden Horn Speaker Cone", scene:"mill", uv:false, emf:0.2, desc:"Dust-coated tweeter bolted high between rafters, wired back toward the creek bank.", lean:"false", mod:"photo" },
+        mill_chalk_tally: { name:"Chalk Echo Tally Marks", scene:"mill", uv:false, emf:0.2, desc:"Seven crisp hatch marks timed in exact 40-second intervals on a fallen beam.", lean:"amb", mod:"photo" },
+        mill_cough_tape: { name:"Pinned Ribbon Mic Lead", scene:"mill", uv:false, emf:0.2, desc:"Thin black wire strung across the upper beam toward the loft hatch.", lean:"false", mod:"audio" },
+        mill_nail_gouge: { name:"Splintered Upright Post", scene:"mill", uv:false, emf:0.7, desc:"Deep curved indentations pushed inward against the grain with zero tool marks.", lean:"true", mod:"cast" },
         saw:      { scene:"mill",   spot:"saw",      kind:"key",     emf:0.3, mic:0.9, name:"Reel-to-Reel Recorder & Brass Mic", desc:"A vintage reel-to-reel tape recorder and tarnished brass microphone set up squarely on the wooden mill worktable, loose cords unspooled across the floor—capable of looping eerie vocal playback." },
         sawdust:  { scene:"mill",   spot:"sawdust",  kind:"key",     emf:0.2, mic:0.2, name:"Damp Sawdust Trail", desc:"Thick trail of damp sawdust stretching diagonally across the rough mill floorboards directly beneath the overhead iron pulley hoist hook." },
         boards:   { scene:"bridge", spot:"boards",   kind:"key",     emf:0.05, mic:0.35,name:"Broken Bridge Planks", desc:"Weathered cedar floorboards cracked above the creek water below. Wedged tightly beneath the splintered plank edge lies a warped micro-cassette shell." },
@@ -3412,7 +3645,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   // v12.0: Hyper-realistic masculine breathing -> massive creature growl/roar -> terrified man's scream
   const sfxBreath = document.getElementById("sfx-breath");
   const sfxViolin = document.getElementById("sfx-violin");
-  sfxBreath.src = "./splash_horror.mp3?v=1400";
+  sfxBreath.src = "./splash_horror.mp3?v=1430";
   sfxBreath.volume = 0.94;
   sfxViolin.src = "";
   sfxViolin.volume = 0;
@@ -4434,6 +4667,38 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, h); ctx.stroke();
   }
 
+
+  function getDeductionOptions(c, mId, mCl, mMod) {
+    const nm = (mCl && mCl.name) ? mCl.name : "this evidence";
+    const loc = (mCl && mCl.scene) ? mCl.scene.toUpperCase() : "SCENE";
+    if (mMod === "chem") {
+      return [
+        { id:"h_true",  lean:"true",  label:`Unexplained anomaly — residue from ${nm} has no industrial match and supports the entity theory.` },
+        { id:"h_false", lean:"false", label:`Staged material — common petroleum, dye, or commercial compound used to fake sightings at ${loc}.` },
+        { id:"h_amb",   lean:"amb",   label:`Environmental contamination — inconclusive trace that could originate naturally in Hollow Pines.` },
+      ];
+    }
+    if (mMod === "audio") {
+      return [
+        { id:"h_true",  lean:"true",  label:`Organic non-human vocalization — cadence & echo from ${nm} defy animal or tape mimicry.` },
+        { id:"h_false", lean:"false", label:`Loop / playback rig — edited signal or hidden speaker positioned to frighten witnesses at ${loc}.` },
+        { id:"h_amb",   lean:"amb",   label:`Ambient distortion — wind, pipe resonance, or mic clipping muddies any firm conclusion.` },
+      ];
+    }
+    if (mMod === "cast") {
+      return [
+        { id:"h_true",  lean:"true",  label:`Genuine physical strike — weight & strike depth on ${nm} exceed human rigging or wildlife.` },
+        { id:"h_false", lean:"false", label:`Tool-made impression — pry mark, boot edge, or artificial mould staged near ${loc}.` },
+        { id:"h_amb",   lean:"amb",   label:`Weathered impression — rain/mud erosion prevents ruling out an elk, bear, or person.` },
+      ];
+    }
+    return [
+      { id:"h_true",  lean:"true",  label:`Corroborates eyewitness dread — ${nm} aligns with something unnatural moving through ${loc}.` },
+      { id:"h_false", lean:"false", label:`Human cover-up / prank — timing and placement of ${nm} point directly to suspect staging.` },
+      { id:"h_amb",   lean:"amb",   label:`Incomplete lead — keep ${nm} open until another witness or lab test corroborates it.` },
+    ];
+  }
+
   function renderForensicLabs(container) {
     ensureV10State();
     renderPCGateBar();
@@ -4552,8 +4817,18 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         <p class="pc-bay-desc">${mCl.desc}</p>
         ${modHTML}
         ${existingBox}
-        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
-          <button type="button" class="btn-crt" id="pc-log-finding-btn">${existing ? "Re-Run & Update Lab Finding" : "Confirm & Log Lab Finding"}</button>
+        <div class="pc-deduct-box" id="pc-deduct-box">
+          <div class="pc-deduct-title">Step 2 &bull; Interpret Finding (Shapes Verdict &amp; Evidence Tree)</div>
+          <p class="pc-deduct-prompt">Choose what this evidence indicates — your hypothesis re-weights this clue on the Evidence Tree and affects your final outcome:</p>
+          <div class="pc-deduct-opts" id="pc-deduct-opts">
+            ${getDeductionOptions(c, mId, mCl, mMod).map((opt, oi) => `
+              <button type="button" class="pc-hyp-btn${(existing && existing.hypId === opt.id) || (!existing && oi === 0) ? " selected" : ""}" data-hid="${opt.id}" data-lean="${opt.lean}">${opt.label}</button>
+            `).join("")}
+          </div>
+          <div class="pc-deduct-note">${existing && existing.revisions ? `Revisions logged: ${existing.revisions} &bull; ` : ""}You can revise your theory later if you uncover contradicting evidence.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:8px;">
+          <button type="button" class="btn-crt" id="pc-log-finding-btn">${existing ? "Revise Deduction & Update Tree" : "Lock In Deduction & Log Finding"}</button>
         </div>
       </div>
     </div>`;
@@ -4642,9 +4917,28 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     }
 
     // Confirm & log lab finding
+    let _pickedHyp = container.querySelector(".pc-hyp-btn.selected");
+    container.querySelectorAll(".pc-hyp-btn").forEach(hb => {
+      hb.addEventListener("click", () => {
+        sfx.pcKey();
+        container.querySelectorAll(".pc-hyp-btn").forEach(x => x.classList.toggle("selected", x === hb));
+        _pickedHyp = hb;
+      });
+    });
     document.getElementById("pc-log-finding-btn").addEventListener("click", () => {
       sfx.stamp();
+      const prev = cs.analyzedClues[mId];
       const res = deriveLabFinding(c, mId, mCl, mMod, userChoice);
+      if (_pickedHyp) {
+        const chosenLean = _pickedHyp.dataset.lean || "amb";
+        const chosenTxt = _pickedHyp.textContent.trim();
+        res.lean = chosenLean;
+        res.hypId = _pickedHyp.dataset.hid || "h_amb";
+        res.hypothesis = chosenTxt;
+        res.stamp = chosenLean === "true" ? "ANALYST: TRUE" : chosenLean === "false" ? "ANALYST: STAGED" : "ANALYST: OPEN";
+        res.revisions = (prev && prev.revisions ? prev.revisions : 0) + (prev ? 1 : 0);
+        res.finding = `ANALYST THEORY — ${chosenTxt} ${res.finding}`;
+      }
       cs.analyzedClues[mId] = res;
       if (!cs.labNotes.some(n => n.id === `lab_${mId}`)) {
         cs.labNotes.push({ id: `lab_${mId}`, title: `${mCl.name} (${res.stamp})`, text: `${res.finding}${res.xref ? " " + res.xref : ""}` });
@@ -4907,6 +5201,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     _compassStep = Math.max(0, Math.min(3, Math.round(((curS().angle ?? 0) / 100) * 3)));
     if (typeof updateCompassUI === "function") updateCompassUI();
     setTool(state.tool);
+    if (typeof syncSceneAmbience === 'function') syncSceneAmbience();
   }
 
   function updateSceneClueCounter() {
@@ -6707,7 +7002,167 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   }
 
   /* ---------------- LIVE 4-MODE JUMPSCARE ENGINE WITH MUSIC DIMMING (v10.1) ---------------- */
-  const SCARE_MODES = ["manifest_growl", "distant_eyes", "edge_peek", "distant_howl"];
+
+  /* ---------------- v14.1: SCENE NIGHT AMBIENCE CONTROLLER (CUTS MUSIC IN ALL 11 SCENES!) ---------------- */
+  const SCENE_AMB_MAP = {
+    clearing:  "./amb_forest.mp3?v=1430",
+    loft:      "./amb_forest.mp3?v=1430",
+    bog:       "./amb_marsh.mp3?v=1430",
+    levee:     "./amb_marsh.mp3?v=1430",
+    station:   "./amb_indoor_wood.mp3?v=1430",
+    boathouse: "./amb_indoor_wood.mp3?v=1430",
+    archive:   "./amb_indoor_wood.mp3?v=1430",
+    diner:     "./amb_diner.mp3?v=1430",
+    mill:      "./amb_mill.mp3?v=1430",
+    bridge:    "./amb_mill.mp3?v=1430",
+    cellar:    "./amb_mill.mp3?v=1430"
+  };
+  const ambientNightEl = document.getElementById("ambient-night");
+  let _inExploreScene = false;
+  let _ambRestoreTimer = null;
+  let _activeAmbUrl = "";
+
+  function _fadeAudioEl(el, targetVol, ms = 650, pauseAtZero = false) {
+    if (!el) return;
+    const goal = Math.max(0, Math.min(1, targetVol));
+    if (goal > 0 && el.paused && state.audioOn && !userMuted) {
+      try { el.play().catch(() => {}); } catch (_) {}
+    }
+    const start = Number.isFinite(el.volume) ? el.volume : 0;
+    const t0 = performance.now();
+    (function step(now) {
+      const k = Math.min(1, (now - t0) / ms);
+      try { el.volume = Math.max(0, Math.min(1, start + (goal - start) * k)); } catch (_) {}
+      if (k < 1) requestAnimationFrame(step);
+      else if (pauseAtZero && goal === 0) { try { el.pause(); } catch (_) {} }
+    })(t0);
+  }
+
+  function syncSceneAmbience() {
+    const exploreEl = document.getElementById("screen-explore");
+    const isExp = !!(exploreEl && exploreEl.classList.contains("active"));
+    _inExploreScene = isExp;
+    if (!state.audioOn || userMuted) {
+      _fadeAudioEl(bgMusic, 0, 350, true);
+      _fadeAudioEl(ambientNightEl, 0, 350, true);
+      return;
+    }
+    if (isExp) {
+      // CUT music inside ALL 11 playable scenes -> crossfade to scene-specific clean ambience MP3!
+      _fadeAudioEl(bgMusic, 0, 600, true);
+      if (ambientNightEl) {
+        const sid = (typeof curC === "function" && curC() && curC().order) ? curC().order[curS().sceneIdx] : "clearing";
+        const wantUrl = SCENE_AMB_MAP[sid] || "./amb_forest.mp3?v=1430";
+        if (_activeAmbUrl !== wantUrl) {
+          _activeAmbUrl = wantUrl;
+          // Smooth crossfade out old track, swap source, fade in new track!
+          const swap = () => {
+            try {
+              ambientNightEl.src = wantUrl;
+              ambientNightEl.volume = 0;
+              ambientNightEl.currentTime = 0;
+              ambientNightEl.play().catch(() => {});
+            } catch (_) {}
+            _fadeAudioEl(ambientNightEl, 0.74, 650, false);
+          };
+          if (!ambientNightEl.paused && ambientNightEl.volume > 0.04) {
+            _fadeAudioEl(ambientNightEl, 0, 320, false);
+            setTimeout(() => { if (_activeAmbUrl === wantUrl) swap(); }, 340);
+          } else {
+            swap();
+          }
+        } else {
+          if (ambientNightEl.paused) { try { ambientNightEl.volume = 0; ambientNightEl.play().catch(() => {}); } catch (_) {} }
+          _fadeAudioEl(ambientNightEl, 0.74, 650, false);
+        }
+      }
+    } else {
+      // Keep bayou-theme.mp3 ONLY on Title / Case Board / Menu screens!
+      _fadeAudioEl(ambientNightEl, 0, 550, true);
+      if (bgMusic) {
+        if (bgMusic.paused) { try { bgMusic.volume = 0; bgMusic.play().catch(() => {}); } catch (_) {} }
+        _fadeAudioEl(bgMusic, 0.56, 750, false);
+      }
+    }
+  }
+
+  function duckSceneAmbienceForScare(duckTo = 0.22, restoreMs = 2200) {
+    if (!ambientNightEl || !state.audioOn || userMuted || !_inExploreScene) return;
+    try { ambientNightEl.volume = duckTo; } catch (_) {}
+    clearTimeout(_ambRestoreTimer);
+    _ambRestoreTimer = setTimeout(() => {
+      if (_inExploreScene && state.audioOn && !userMuted) _fadeAudioEl(ambientNightEl, 0.72, 950, false);
+    }, restoreMs);
+  }
+
+  // Observe active class changes on #screen-explore so music ALWAYS cuts in scenes and resumes in menus!
+  const _expObsTarget = document.getElementById("screen-explore");
+  if (_expObsTarget && typeof MutationObserver !== "undefined") {
+    new MutationObserver(() => syncSceneAmbience()).observe(_expObsTarget, { attributes: true, attributeFilter: ["class"] });
+  }
+
+  // High-def stereo-panned distant TWIG SNAP
+  function playTwigSnap() {
+    if (!state.audioOn) return;
+    const ctx = ensureSfxCtx(); if (!ctx) return;
+    if (ctx.state === "suspended") ctx.resume().catch(() => {});
+    const now = ctx.currentTime;
+    const panVal = Math.random() < 0.5 ? -(0.55 + Math.random() * 0.35) : (0.55 + Math.random() * 0.35);
+    const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+    if (pan) { pan.pan.setValueAtTime(panVal, now); pan.connect(ctx.destination); }
+    const dest = pan || ctx.destination;
+
+    // Two staggered dry woody cracks for realism
+    [0, 0.045].forEach((dt, idx) => {
+      const len = Math.floor(ctx.sampleRate * 0.055);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        d[i] = (Math.random() * 2 - 1) * Math.exp(-(i / ctx.sampleRate) / (idx === 0 ? 0.008 : 0.006));
+      }
+      const ns = ctx.createBufferSource(); ns.buffer = buf;
+      const bp = ctx.createBiquadFilter(); bp.type = "bandpass";
+      bp.frequency.setValueAtTime(idx === 0 ? 1850 : 2650, now + dt);
+      bp.Q.setValueAtTime(2.8, now + dt);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(idx === 0 ? 0.38 : 0.22, now + dt);
+      g.gain.exponentialRampToValueAtTime(0.001, now + dt + 0.052);
+      ns.connect(bp); bp.connect(g); g.connect(dest);
+      ns.start(now + dt);
+    });
+  }
+
+  // High-def distant faint SCREAM drifting through the trees (zero harsh piercing spike!)
+  function playDistantScream() {
+    if (!state.audioOn) return;
+    const ctx = ensureSfxCtx(); if (!ctx) return;
+    if (ctx.state === "suspended") ctx.resume().catch(() => {});
+    const now = ctx.currentTime;
+    const dur = 1.65;
+    const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+    if (pan) { pan.pan.setValueAtTime((Math.random() < 0.5 ? -0.68 : 0.68), now); pan.connect(ctx.destination); }
+    const dest = pan || ctx.destination;
+
+    const o1 = ctx.createOscillator(), o2 = ctx.createOscillator();
+    o1.type = "sawtooth"; o2.type = "triangle";
+    o1.frequency.setValueAtTime(640, now);
+    o1.frequency.linearRampToValueAtTime(810, now + 0.28);
+    o1.frequency.exponentialRampToValueAtTime(490, now + dur);
+    o2.frequency.setValueAtTime(648, now);
+    o2.frequency.exponentialRampToValueAtTime(482, now + dur);
+
+    // Distance low-pass & vocal formant so it sounds far off in the dark woods, never piercing
+    const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(1450, now);
+    const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.setValueAtTime(820, now); bp.Q.setValueAtTime(2.8, now);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.linearRampToValueAtTime(0.095, now + 0.22);
+    g.gain.setValueAtTime(0.075, now + 0.72);
+    g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    o1.connect(bp); o2.connect(bp); bp.connect(lp); lp.connect(g); g.connect(dest);
+    o1.start(now); o2.start(now); o1.stop(now + dur + 0.04); o2.stop(now + dur + 0.04);
+  }
+
+  const SCARE_MODES = ["manifest_growl", "edge_peek", "distant_eyes", "distant_howl", "twig_snap", "distant_scream"];
   const SCARE_CONFIG = { enabled: true, cooldownMs: 12000, lastTriggered: 0, startTs: Date.now(), modeIdx: 0 };
 
   function playFeralRoar() {
@@ -6831,9 +7286,12 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     if (!layer) return;
     const col = caseId === "stag" ? "#ffcb6b" : caseId === "mire" ? "#7ef9ff" : "#f0f4ff";
     const glow = caseId === "stag" ? "rgba(255,190,90,0.62)" : caseId === "mire" ? "rgba(110,245,255,0.62)" : "rgba(235,245,255,0.58)";
-    const xs = [22, 34, 66, 78];
-    const ex = xs[Math.floor(Math.random() * xs.length)] + (Math.random() * 6 - 3);
-    const ey = 26 + Math.random() * 18;
+    const INDOOR_SCENES = new Set(["station","loft","boathouse","diner","archive","cellar"]);
+    const _curSid = (curC() && curC().order) ? curC().order[curS().sceneIdx] : "clearing";
+    const isIndoor = INDOOR_SCENES.has(_curSid);
+    const xs = isIndoor ? [11, 16, 84, 89] : [22, 34, 66, 78];
+    const ex = xs[Math.floor(Math.random() * xs.length)] + (Math.random() * 4 - 2);
+    const ey = isIndoor ? (18 + Math.random() * 20) : (26 + Math.random() * 18);
     layer.innerHTML = `<div class="hp-eye-pair" style="left:${ex.toFixed(1)}%;top:${ey.toFixed(1)}%;--eye-col:${col};--eye-glow:${glow};"><span class="hp-eye-dot"></span><span class="hp-eye-dot"></span></div>`;
     layer.classList.remove("active"); void layer.offsetWidth; layer.classList.add("active");
     playBreathScare();
@@ -6857,6 +7315,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   let scareRestoreFailSafe = null;
   function restoreMusicSmooth(targetVol = 0.42, ms = 1200) {
     clearTimeout(scareRestoreFailSafe);
+    if (_inExploreScene) { if (ambientNightEl && state.audioOn && !userMuted) _fadeAudioEl(ambientNightEl, 0.72, 950, false); return; }
     if (!bgMusic || !state.audioOn || userMuted) return;
     const goal = Math.max(0.32, Math.min(0.65, targetVol || 0.42));
     if (bgMusic.paused) { try { bgMusic.play().catch(() => {}); } catch(_) {} }
@@ -6896,19 +7355,26 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     const vpEl = document.getElementById("pano-viewport");
     const prevVol = bgMusic ? Math.max(0.24, bgMusic.volume || 0.34) : 0.34;
 
-    if (bgMusic && state.audioOn && !userMuted) {
+    // v14.1: Duck amb_*.mp3 cleanly inside scenes (hard 2.2s restore failsafe!)
+    if (_inExploreScene) {
+      duckSceneAmbienceForScare(mode === "manifest_growl" ? 0.16 : 0.28, 2200);
+    } else if (bgMusic && state.audioOn && !userMuted) {
       try { bgMusic.volume = mode === "manifest_growl" ? 0.06 : 0.12; } catch(_) {}
       clearTimeout(scareRestoreFailSafe);
-      scareRestoreFailSafe = setTimeout(() => restoreMusicSmooth(prevVol, 1200), 3000);
+      scareRestoreFailSafe = setTimeout(() => restoreMusicSmooth(prevVol, 1200), 2200);
     }
 
     const hitDelay = Math.floor(Math.random() * 28);
     setTimeout(() => {
-      if (mode === "manifest_growl" && ov && im && fl) {
-        im.src = plate;
-        fl.classList.remove("flash"); void fl.offsetWidth; fl.classList.add("flash");
-        ov.classList.add("mode-manifest");
-        ov.classList.add("active");
+      if (mode === "manifest_growl") {
+        // v14.1: Render transparent feathered creature cutout RIGHT OVER the current scene (NO separate forest cutaway!)
+        const mWrap = document.getElementById("hp-manifest-layer");
+        const mImg = document.getElementById("hp-manifest-img");
+        const cutout = c.id === "stag" ? ASSETS.peek_stag : c.id === "mire" ? ASSETS.peek_mire : ASSETS.peek_caller;
+        if (mWrap && mImg && cutout) {
+          mImg.src = cutout;
+          mWrap.classList.remove("active"); void mWrap.offsetWidth; mWrap.classList.add("active");
+        }
         if (vpEl) {
           vpEl.classList.remove("hp-shake-hit"); void vpEl.offsetWidth; vpEl.classList.add("hp-shake-hit");
           setTimeout(() => vpEl.classList.remove("hp-shake-hit"), 420);
@@ -6916,16 +7382,27 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         playFeralRoar();
         if (navigator.vibrate) try { navigator.vibrate([120, 40, 180, 35, 90]); } catch(_) {}
         setTimeout(() => {
-          ov.classList.remove("active");
-          ov.classList.remove("mode-manifest");
+          if (mWrap) mWrap.classList.remove("active");
           restoreMusicSmooth(prevVol, 1200);
-        }, 2050);
+        }, 1900);
       } else if (mode === "distant_eyes") {
         triggerDistantEyes(c.id);
         setTimeout(() => restoreMusicSmooth(prevVol, 1200), 2600);
       } else if (mode === "edge_peek") {
         triggerEdgePeek(c.id);
         setTimeout(() => restoreMusicSmooth(prevVol, 1200), 2200);
+      } else if (mode === "twig_snap") {
+        playTwigSnap();
+        if (vpEl) {
+          vpEl.classList.remove("hp-shake-hit"); void vpEl.offsetWidth; vpEl.classList.add("hp-shake-hit");
+          setTimeout(() => vpEl.classList.remove("hp-shake-hit"), 180);
+        }
+      } else if (mode === "distant_scream") {
+        playDistantScream();
+        if (vpEl) {
+          vpEl.classList.remove("howl-pulse"); void vpEl.offsetWidth; vpEl.classList.add("howl-pulse");
+          setTimeout(() => vpEl.classList.remove("howl-pulse"), 2200);
+        }
       } else {
         // distant_howl
         playDistantHowl(c.id);

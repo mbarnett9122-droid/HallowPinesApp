@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hollow-pines-v14-0';
+const CACHE_NAME = 'hollow-pines-v14-3';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,11 @@ const CORE_ASSETS = [
 ];
 const OPTIONAL_ASSETS = [
   './bayou-theme.mp3',
+  './amb_forest.mp3',
+  './amb_marsh.mp3',
+  './amb_indoor_wood.mp3',
+  './amb_diner.mp3',
+  './amb_mill.mp3',
   './splash_horror.mp3',
   './intro_c1.mp3',
   './intro_c2.mp3',
