@@ -1040,6 +1040,216 @@
     margin-top: 6px; font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.12em;
     color: rgba(220,210,195,0.52); text-transform: uppercase; z-index: 9952;
   }
+  /* ---------------- v15.5: 3D FIELD LAPTOP OPENING SEQUENCE (ANALYZE CLUES) ---------------- */
+  #laptop-anim-overlay {
+    position: fixed; inset: 0; z-index: 9960; display: none;
+    align-items: center; justify-content: center; flex-direction: column;
+    background: radial-gradient(ellipse at 50% 54%, #101511 0%, #050706 54%, #020203 100%);
+    overflow: hidden; touch-action: manipulation;
+  }
+  #laptop-anim-overlay.playing { display: flex; }
+  .la-stage {
+    position: relative; width: min(90vw, 430px); height: 310px;
+    perspective: 1100px; transform-style: preserve-3d;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .la-rig {
+    position: relative; width: 320px; height: 220px;
+    transform-style: preserve-3d;
+    transform: rotateX(18deg) rotateY(-8deg) scale(0.96);
+    will-change: transform;
+  }
+  #laptop-anim-overlay.playing .la-rig {
+    animation: laRigDive 1.85s cubic-bezier(0.24, 0.72, 0.22, 1) forwards;
+  }
+  .la-base {
+    position: absolute; left: 0; right: 0; bottom: 18px; height: 152px;
+    transform-origin: 50% 100%;
+    transform: rotateX(68deg);
+    transform-style: preserve-3d;
+    background: linear-gradient(180deg, #1b1f1c 0%, #121513 78%, #0a0c0a 100%);
+    border: 2px solid #303831;
+    border-radius: 10px 10px 14px 14px;
+    box-shadow: 0 24px 48px rgba(0,0,0,0.88), inset 0 1px 0 rgba(205,220,198,0.12), inset 0 -10px 18px rgba(0,0,0,0.55);
+    padding: 14px 16px 12px;
+  }
+  .la-base::after {
+    content: ""; position: absolute; left: -2px; right: -2px; bottom: -16px; height: 16px;
+    background: linear-gradient(180deg, #252b26 0%, #111411 100%);
+    border: 1px solid #323a33; border-top: none; border-radius: 0 0 10px 10px;
+    transform-origin: 50% 0%; transform: rotateX(-90deg);
+  }
+  .la-kbd {
+    display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px;
+    margin-bottom: 10px;
+  }
+  .la-kbd i {
+    display: block; height: 11px; border-radius: 2px;
+    background: #101210; border: 1px solid #2a312b;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.7);
+  }
+  .la-kbd i.wide { grid-column: span 2; }
+  .la-kbd i.space { grid-column: span 6; }
+  .la-trackpad {
+    width: 72px; height: 34px; margin: 0 auto; border-radius: 4px;
+    background: #0d0f0d; border: 1px solid #2a312b;
+    box-shadow: inset 0 1px 4px rgba(0,0,0,0.8);
+  }
+  .la-leds {
+    position: absolute; left: 16px; bottom: 12px; display: flex; gap: 6px;
+  }
+  .la-led {
+    width: 5px; height: 5px; border-radius: 50%; background: #262e27;
+  }
+  #laptop-anim-overlay.playing .la-led.pwr {
+    animation: laLedAmber 1.85s ease forwards;
+  }
+  #laptop-anim-overlay.playing .la-led.hdd {
+    animation: laLedGreen 1.85s steps(3) forwards;
+  }
+  .la-screen-spill {
+    position: absolute; inset: 0; border-radius: 8px; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 8%, rgba(235,190,96,0.28) 0%, rgba(120,175,115,0.08) 48%, transparent 78%);
+    opacity: 0;
+  }
+  #laptop-anim-overlay.playing .la-screen-spill {
+    animation: laSpillOn 1.85s ease forwards;
+  }
+  .la-lid {
+    position: absolute; left: 0; right: 0; top: 8px; height: 186px;
+    transform-origin: 50% 100%;
+    transform-style: preserve-3d;
+    transform: rotateX(-92deg);
+    will-change: transform;
+  }
+  #laptop-anim-overlay.playing .la-lid {
+    animation: laLidOpen 1.85s cubic-bezier(0.20, 0.82, 0.24, 1) forwards;
+  }
+  .la-lid-back, .la-lid-front {
+    position: absolute; inset: 0; border-radius: 10px 10px 4px 4px;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  }
+  .la-lid-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(145deg, #252c26 0%, #171b18 56%, #0f1210 100%);
+    border: 2px solid #384139;
+    box-shadow: inset 0 1px 0 rgba(220,232,214,0.16), 0 12px 30px rgba(0,0,0,0.85);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .la-lid-back::before {
+    content: "BARNEYCORP FIELD UNIT";
+    font-family: var(--mono); font-size: 0.52rem; letter-spacing: 0.2em;
+    color: rgba(212,186,128,0.42); border: 1px solid rgba(212,186,128,0.22);
+    padding: 5px 10px; border-radius: 3px;
+  }
+  .la-latch {
+    position: absolute; top: -4px; width: 28px; height: 8px; border-radius: 2px;
+    background: linear-gradient(180deg, #9aa49a 0%, #4b524c 100%);
+    border: 1px solid #222623;
+  }
+  .la-latch.l { left: 52px; }
+  .la-latch.r { right: 52px; }
+  #laptop-anim-overlay.playing .la-latch {
+    animation: laLatchPop 1.85s ease forwards;
+  }
+  .la-lid-front {
+    background: linear-gradient(180deg, #212622 0%, #141715 100%);
+    border: 2px solid #3a433b;
+    padding: 12px 12px 16px;
+    box-shadow: inset 0 1px 0 rgba(220,232,214,0.14);
+  }
+  .la-screen {
+    position: relative; width: 100%; height: 100%; border-radius: 4px;
+    background: #050806; border: 1px solid #2c372e; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: center; padding: 12px 14px;
+    box-shadow: inset 0 0 24px rgba(0,0,0,0.92);
+  }
+  .la-screen::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.28) 0px, rgba(0,0,0,0.28) 1px, transparent 1px, transparent 3px);
+    opacity: 0.72;
+  }
+  .la-screen-beam {
+    position: absolute; left: 0; right: 0; top: 50%; height: 3px;
+    background: rgba(246,210,132,0.95);
+    box-shadow: 0 0 22px 6px rgba(240,192,98,0.65);
+    opacity: 0; transform: translateY(-50%) scaleX(0.05);
+  }
+  #laptop-anim-overlay.playing .la-screen-beam {
+    animation: laBeamFlash 1.85s ease forwards;
+  }
+  .la-boot-text {
+    position: relative; z-index: 2;
+    font-family: var(--mono); font-size: 0.60rem; line-height: 1.55;
+    letter-spacing: 0.08em; color: rgba(235,198,118,0.94);
+    text-shadow: 0 0 8px rgba(235,198,118,0.45);
+    opacity: 0;
+  }
+  #laptop-anim-overlay.playing .la-boot-text {
+    animation: laBootShow 1.85s ease forwards;
+  }
+  .la-boot-text .ok { color: rgba(154,224,158,0.92); }
+  .la-black-bloom {
+    position: fixed; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at 50% 48%, rgba(24,30,22,0.35) 0%, #020203 68%);
+    opacity: 0; z-index: 9961;
+  }
+  #laptop-anim-overlay.playing .la-black-bloom { animation: laBlackFade 1.85s ease forwards; }
+  .la-caption {
+    margin-top: 16px; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.16em;
+    color: rgba(240,207,144,0.9); text-transform: uppercase; z-index: 9962;
+  }
+  .la-skip {
+    margin-top: 6px; font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.12em;
+    color: rgba(220,210,195,0.52); text-transform: uppercase; z-index: 9962;
+  }
+  #pc-modal.emerge-from-laptop .modal-panel {
+    animation: laModalEmerge 0.42s cubic-bezier(0.18, 0.88, 0.24, 1) forwards;
+  }
+  @keyframes laRigDive {
+    0%        { transform: rotateX(18deg) rotateY(-8deg) scale(0.95); }
+    22%       { transform: rotateX(14deg) rotateY(-4deg) scale(1.00); }
+    64%       { transform: rotateX(4deg) rotateY(0deg) scale(1.08); }
+    100%      { transform: rotateX(0deg) rotateY(0deg) scale(2.45); }
+  }
+  @keyframes laLidOpen {
+    0%, 10%   { transform: rotateX(-92deg); }
+    48%, 100% { transform: rotateX(-4deg); }
+  }
+  @keyframes laLatchPop {
+    0%, 6%    { transform: translateY(0px); }
+    12%, 100% { transform: translateY(-4px); opacity: 0.65; }
+  }
+  @keyframes laBeamFlash {
+    0%, 44%   { opacity: 0; transform: translateY(-50%) scaleX(0.06); }
+    50%       { opacity: 1; transform: translateY(-50%) scaleX(1.0); }
+    58%, 100% { opacity: 0; transform: translateY(-50%) scaleX(1.0) scaleY(18); }
+  }
+  @keyframes laBootShow {
+    0%, 50%   { opacity: 0; transform: translateY(3px); }
+    62%, 100% { opacity: 1; transform: translateY(0px); }
+  }
+  @keyframes laSpillOn {
+    0%, 46%   { opacity: 0; }
+    64%, 100% { opacity: 1; }
+  }
+  @keyframes laLedAmber {
+    0%, 10%   { background: #262e27; box-shadow: none; }
+    16%, 100% { background: #f2bf66; box-shadow: 0 0 8px rgba(242,191,102,0.85); }
+  }
+  @keyframes laLedGreen {
+    0%, 46%   { background: #262e27; box-shadow: none; }
+    52%, 100% { background: #74d987; box-shadow: 0 0 7px rgba(116,217,135,0.85); }
+  }
+  @keyframes laBlackFade {
+    0%, 74%   { opacity: 0; }
+    100%      { opacity: 0.96; }
+  }
+  @keyframes laModalEmerge {
+    0%   { opacity: 0; transform: scale(0.90) translateY(10px); filter: brightness(1.18); }
+    100% { opacity: 1; transform: scale(1) translateY(0); filter: brightness(1); }
+  }
+
   #satchel-modal.emerge-from-bag .modal-panel {
     animation: saModalEmerge 0.42s cubic-bezier(0.18, 0.88, 0.24, 1) forwards;
   }
@@ -2370,7 +2580,7 @@
   <div class="splash-stage" id="splash-stage">
     <canvas id="splash-canvas" width="512" height="512"></canvas>
   </div>
-  <span class="build-badge">BUILD v15.4</span>
+  <span class="build-badge">BUILD v15.5</span>
   <button class="splash-skip" id="splash-skip-btn" type="button">Skip &rarr;</button>
 </div>
 
@@ -2387,7 +2597,7 @@
   <div class="board-wrap">
     <div class="board-header">
       <div>
-        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v15.4</div>
+        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v15.5</div>
         <h1 class="title">HOLLOW PINES</h1>
         <p class="subtitle">
           Investigate seamless 360° panoramic crime scenes, cross-reference archived records on the <strong>Field PC</strong>, scrub found-footage <strong>Video Evidence</strong>, and expose lies across three standalone cryptid cases.
@@ -2408,7 +2618,7 @@
     </div>
 
     <div class="case-grid" id="case-grid"></div>
-    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v15.4</div>
+    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v15.5</div>
   </div>
 </section>
 
@@ -2738,6 +2948,42 @@
   <div class="sa-caption">Opening Evidence Satchel...</div>
   <div class="sa-skip">Tap anywhere to skip</div>
 </div>
+<div id="laptop-anim-overlay" aria-hidden="true">
+  <div class="la-stage">
+    <div class="la-rig">
+      <div class="la-base">
+        <div class="la-screen-spill"></div>
+        <div class="la-kbd">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="wide"></i>
+          <i class="wide"></i><i></i><i class="space"></i><i></i><i class="wide"></i>
+        </div>
+        <div class="la-trackpad"></div>
+        <div class="la-leds"><span class="la-led pwr"></span><span class="la-led hdd"></span></div>
+      </div>
+      <div class="la-lid">
+        <div class="la-lid-back">
+          <span class="la-latch l"></span><span class="la-latch r"></span>
+        </div>
+        <div class="la-lid-front">
+          <div class="la-screen">
+            <div class="la-screen-beam"></div>
+            <div class="la-boot-text">
+              <div>HOLLOW PINES // FIELD PC v4.2</div>
+              <div class="ok">&gt; LATCHES RELEASED... OK</div>
+              <div class="ok">&gt; FORENSIC LABS MOUNTED</div>
+              <div>&gt; READY FOR ANALYSIS_</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="la-black-bloom"></div>
+  <div class="la-caption">Opening Field Laptop...</div>
+  <div class="la-skip">Tap anywhere to skip</div>
+</div>
 <div id="zone-inspect-overlay">
   <div class="zi-head">
     <button class="btn-ghost" id="zi-back-btn" type="button" style="padding:5px 11px;min-height:34px;">&larr; Back</button>
@@ -2904,6 +3150,34 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
       sfxNoiseBurst(0.032, 0.03, 2400, 2.5); // CRT relay click
       this.click(520, 0.045, 0.026);
       setTimeout(() => this.click(780, 0.05, 0.02), 55);
+    },
+    prop(type = "paper", vol = 0.72) {
+      if (!state.audioOn) return;
+      const map = {
+        paper: "./prop_paper.mp3?v=1550",
+        glass: "./prop_glass.mp3?v=1550",
+        wood: "./prop_wood.mp3?v=1550",
+        metal: "./prop_metal.mp3?v=1550",
+        latch: "./prop_latch.mp3?v=1550",
+        camera: "./prop_camera.mp3?v=1550",
+        laptop: "./prop_laptop_open.mp3?v=1550"
+      };
+      const src = map[type] || map.paper;
+      try {
+        if (!this._propPool) this._propPool = {};
+        let a = this._propPool[type];
+        if (!a) {
+          a = new Audio(src);
+          a.preload = "auto";
+          this._propPool[type] = a;
+        }
+        a.currentTime = 0;
+        a.volume = Math.max(0.05, Math.min(1.0, vol));
+        const p = a.play();
+        if (p && typeof p.catch === "function") p.catch(() => this.click(type === "glass" ? 680 : 280, 0.05, 0.03));
+      } catch (_) {
+        this.click(280, 0.05, 0.03);
+      }
     },
     pcKey() {
       if (!state.audioOn) return;
@@ -4212,8 +4486,10 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     document.getElementById("examine-overlay")?.classList.remove("open");
     state.pcQuery = (_activeExamineClue.name || "").split(" ")[0] || "";
     state.pcCat = "labs";
-    openFieldPC();
-    showV10Toast("CRT ANALYSIS READY — CHECK FORENSIC LABS");
+    playLaptopOpenAnimation(() => {
+      openFieldPC();
+      showV10Toast("CRT ANALYSIS READY — CHECK FORENSIC LABS");
+    });
   });
   function openPropRevealModal(sceneImg, sp, clue, clueId) {
     const m = document.getElementById("prop-reveal-modal");
@@ -4263,8 +4539,10 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     document.getElementById("prop-reveal-modal")?.classList.remove("show");
     state.pcQuery = (_activeRevealClue.name || "").split(" ")[0] || "";
     state.pcCat = "labs";
-    openFieldPC();
-    showV10Toast("CRT ANALYSIS READY — CHECK FORENSIC LABS");
+    playLaptopOpenAnimation(() => {
+      openFieldPC();
+      showV10Toast("CRT ANALYSIS READY — CHECK FORENSIC LABS");
+    });
   });
   document.getElementById("pr-close-btn")?.addEventListener("click", () => {
     sfx.click(220, 0.04, 0.035);
@@ -5314,11 +5592,13 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     if (entry) {
       const [cid, cl] = entry;
       const isNew = !cs.clues.includes(cid);
+      const _pType = classifyPropSound(cid, cl, sp);
       if (isNew) {
         cs.clues.push(cid); save();
-        if (cl.uv) sfx.sting(); else sfx.rustle();
+        sfx.prop(_pType, 0.78);
+        if (cl.uv) setTimeout(() => sfx.sting(), 120);
         showToast(cl.uv ? `UV Clue Logged: ${cl.name}` : (state.tool === "mic" && cl.mic >= 0.65 ? `Audio Logged: ${cl.name}` : `Logged: ${cl.name}`));
-      } else { sfx.rustle(); }
+      } else { sfx.prop(_pType, 0.66); }
       const exTw = document.getElementById("ex-thumb-wrap");
       const meta = getClueForensicMeta(curC(), cid, cl);
       if (exTw) { exTw.style.display = "block"; exTw.innerHTML = `<span class="ev-badge ${meta.badgeCls}">${meta.typeLabel}</span>` + renderClueThumbHTML(curC(), cid, cl, { large: false, uvOn: !!cl.uv }); }
@@ -5347,7 +5627,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
       const sb = document.querySelector(`.pano-spot[data-spot-id="${sp.id}"]`); if (sb) sb.classList.add("is-logged");
       updateSceneClueCounter();
     } else {
-      sfx.rustle();
+      sfx.prop(classifyPropSound(sp.id, null, sp), 0.58);
       _activeExamineClueId = null; _activeExamineClue = null;
       const exKw = document.getElementById("ex-kit-wrap"); if (exKw) exKw.style.display = "none";
       const exTw = document.getElementById("ex-thumb-wrap"); if (exTw) { exTw.style.display = "none"; exTw.innerHTML = ""; }
@@ -6676,6 +6956,56 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   document.getElementById("sat-tab-inv")?.addEventListener("click", () => { sfx.click(300,0.03,0.03); setSatchelTab("inv"); });
   document.getElementById("sat-tab-tree")?.addEventListener("click", () => { sfx.click(340,0.03,0.03); setSatchelTab("tree"); });
 
+  function classifyPropSound(clueId, clue, spot) {
+    const s = [
+      clueId || "",
+      clue && clue.name ? clue.name : "",
+      clue && clue.desc ? clue.desc.slice(0, 80) : "",
+      spot && spot.label ? spot.label : "",
+      spot && spot.id ? spot.id : ""
+    ].join(" ").toLowerCase();
+    if (/\b(cam|cctv|photo|polaroid|frame|film|trail-cam|video|clip|snapshot|lens)\b/.test(s)) return "camera";
+    if (/\b(lantern|jar|vial|bottle|glass|bulb|mirror|lamp|beaker|tube|shard)\b/.test(s)) return "glass";
+    if (/\b(ledger|log|note|clipping|paper|map|blueprint|receipt|letter|manifest|slip|file|folder|report|dossier|ticket|chart|book|page|tag|journal|document|permit|form|card|corkboard|sign)\b/.test(s)) return "paper";
+    if (/\b(satchel|bag|case|box|kit|drawer|cabinet|locker|chest|trunk|pack|pocket|briefcase|toolbox|cooler|crate)\b/.test(s)) return "latch";
+    if (/\b(lock|latch|badge|key|radio|speaker|tape|reel|recorder|chain|hatch|gate|hook|nail|can|tin|iron|steel|wire|bell|saw|tool|wrench|bolt|hinge|pipe|grate|antenna|collar|buckle|drum|metal)\b/.test(s)) return "metal";
+    if (/\b(plank|beam|post|rafter|stump|bark|cedar|pine|timber|wood|bench|table|desk|door|boardwalk|bridge|chute|tree|branch|claw|gouge|floor|wall|cabin|fence|dock)\b/.test(s)) return "wood";
+    return "paper";
+  }
+
+  let _lapAnimTimer = null, _lapFoleyTimers = [];
+  function playLaptopOpenAnimation(onReady) {
+    const ov = document.getElementById("laptop-anim-overlay");
+    if (!ov) { if (onReady) onReady(); else openFieldPC(); return; }
+    let done = false;
+    const clearTimers = () => {
+      clearTimeout(_lapAnimTimer);
+      _lapFoleyTimers.forEach(t => clearTimeout(t));
+      _lapFoleyTimers = [];
+    };
+    const finish = () => {
+      if (done) return; done = true;
+      clearTimers();
+      ov.classList.remove("playing");
+      if (onReady) onReady();
+      else openFieldPC();
+      const pm = document.getElementById("pc-modal");
+      if (pm) {
+        pm.classList.remove("emerge-from-laptop");
+        void pm.offsetWidth;
+        pm.classList.add("emerge-from-laptop");
+        setTimeout(() => pm.classList.remove("emerge-from-laptop"), 480);
+      }
+    };
+    ov.onclick = finish;
+    clearTimers();
+    ov.classList.remove("playing");
+    void ov.offsetWidth;
+    ov.classList.add("playing");
+    sfx.prop("laptop", 0.85);
+    _lapAnimTimer = setTimeout(finish, 1850);
+  }
+
   let _satAnimTimer = null, _satFoleyTimers = [];
   function playSatchelOpenAnimation() {
     const ov = document.getElementById("satchel-anim-overlay");
@@ -6707,8 +7037,8 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     if (ic && !ic.src) ic.src = ASSETS.satchel_closed;
     if (io && !io.src) io.src = ASSETS.satchel_open;
     ov.classList.add("playing");
-    _satFoleyTimers.push(setTimeout(() => sfx.click(740, 0.06, 0.08), 490));  // brass buckle snap
-    _satFoleyTimers.push(setTimeout(() => sfx.rustle(), 660));                // brown leather flap lift
+    _satFoleyTimers.push(setTimeout(() => sfx.prop("latch", 0.85), 420));     // brass buckle & satchel pull
+    _satFoleyTimers.push(setTimeout(() => sfx.prop("paper", 0.60), 680));     // case files rustling inside
     _satFoleyTimers.push(setTimeout(() => sfx.whoosh(), 1180));               // overhead camera dive
     _satAnimTimer = setTimeout(finish, 1850);
     // Let Satchel emerge from the black interior smoothly at 1.85s–2.27s
@@ -6717,7 +7047,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   function openDossier(cid) {
     const c = curC(), cl = c.items[cid];
     if (!cl) return;
-    sfx.rustle();
+    sfx.prop(classifyPropSound(cid, cl, null), 0.68);
     const meta = getClueForensicMeta(c, cid, cl);
     let uvMode = !!cl.uv;
     document.getElementById("dos-title").innerHTML = `<span class="dos-title-row"><span class="dos-title-ico">${getEvidenceIconSVG(getClueMethodBadge(cid, cl))}</span><span>${cl.name}</span></span>`;
@@ -6776,7 +7106,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
           openSatchel();
         });
       });
-      const spc = document.getElementById("dos-study-pc-btn"); if (spc) spc.addEventListener("click", () => { document.getElementById("dossier-modal").classList.remove("open"); _pcMountedId = cid; state.pcCat = "labs"; document.querySelectorAll(".pc-tab").forEach(x => x.classList.toggle("active", x.dataset.cat === "labs")); openFieldPC(); });
+      const spc = document.getElementById("dos-study-pc-btn"); if (spc) spc.addEventListener("click", () => { document.getElementById("dossier-modal").classList.remove("open"); _pcMountedId = cid; state.pcCat = "labs"; document.querySelectorAll(".pc-tab").forEach(x => x.classList.toggle("active", x.dataset.cat === "labs")); playLaptopOpenAnimation(openFieldPC); });
       const bn = document.getElementById("dos-btn-norm");
       const bu = document.getElementById("dos-btn-uv");
       if (bn) bn.addEventListener("click", () => { sfx.key(); uvMode = false; paintDossier(); });
@@ -6790,7 +7120,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         document.getElementById("dossier-modal").classList.remove("open");
         document.getElementById("satchel-modal").classList.remove("open");
         state.pcQuery = (cl.name || "").split(" ").slice(0, 2).join(" ");
-        sfx.key(); openFieldPC();
+        playLaptopOpenAnimation(openFieldPC);
       });
     }
     paintDossier();
@@ -7031,7 +7361,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   const vfb = document.getElementById("open-verdicts-board-btn"); if (vfb) vfb.addEventListener("click", openVerdictFiles);
   const vft = document.getElementById("open-verdicts-top-btn"); if (vft) vft.addEventListener("click", openVerdictFiles);
   document.getElementById("verdicts-close-btn").addEventListener("click", () => { sfx.rustle(); document.getElementById("verdicts-modal").classList.remove("open"); });
-  document.getElementById("open-pc-btn").addEventListener("click", openFieldPC);
+  document.getElementById("open-pc-btn").addEventListener("click", () => playLaptopOpenAnimation(openFieldPC));
   document.getElementById("pc-close-btn").addEventListener("click", () => { sfx.key(); document.getElementById("pc-modal").classList.remove("open"); });
   document.getElementById("pc-open-vid-btn").addEventListener("click", () => { document.getElementById("pc-modal").classList.remove("open"); openVideoPlayer(); });
   document.getElementById("open-video-btn").addEventListener("click", openVideoPlayer);

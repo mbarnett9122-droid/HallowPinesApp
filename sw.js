@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hollow-pines-v15-4';
+const CACHE_NAME = 'hollow-pines-v15-5';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -17,6 +17,13 @@ const OPTIONAL_ASSETS = [
   './scare_creak.mp3?v=1520',
   './scare_rustle.mp3?v=1520',
   './scare_distant_call.mp3?v=1520',
+  './prop_paper.mp3?v=1550',
+  './prop_glass.mp3?v=1550',
+  './prop_wood.mp3?v=1550',
+  './prop_metal.mp3?v=1550',
+  './prop_latch.mp3?v=1550',
+  './prop_camera.mp3?v=1550',
+  './prop_laptop_open.mp3?v=1550',
   './splash_horror.mp3?v=1540',
   './intro_c1.mp3?v=1500',
   './intro_c2.mp3?v=1500',
