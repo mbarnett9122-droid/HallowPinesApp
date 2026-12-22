@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hollow-pines-v15-7';
+const CACHE_NAME = 'hollow-pines-v15-17';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -40,9 +40,9 @@ const OPTIONAL_ASSETS = [
   './end_c2_other.mp3',
   './end_c2_hoax.mp3',
   './end_c2_true.mp3',
-  './end_c1_other.mp3',
-  './end_c1_hoax.mp3',
-  './end_c1_true.mp3'
+  './end_c1_other.mp3?v=15170',
+  './end_c1_hoax.mp3?v=15170',
+  './end_c1_true.mp3?v=15170'
 ];
 
 self.addEventListener('install', (event) => {

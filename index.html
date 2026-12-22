@@ -1091,112 +1091,419 @@
     margin-top: 6px; font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.12em;
     color: rgba(220,210,195,0.52); text-transform: uppercase; z-index: 9952;
   }
-  /* ---------------- v15.6: TACTILE 3/4 RUGGEDIZED FIELD LAPTOP OPENING SEQUENCE ---------------- */
+  /* ---------------- v15.8: TACTILE 3D RUGGEDIZED FIELD LAPTOP OPENING SEQUENCE ---------------- */
   #laptop-anim-overlay {
     position: fixed; inset: 0; z-index: 9960; display: none;
     align-items: center; justify-content: center; flex-direction: column;
-    background: radial-gradient(ellipse at 50% 48%, #151c17 0%, #070a08 52%, #020303 100%);
+    background: radial-gradient(ellipse at 50% 52%, #181f1a 0%, #090c0a 48%, #020203 100%);
     overflow: hidden; touch-action: manipulation;
   }
   #laptop-anim-overlay.playing { display: flex; }
   .la-stage {
-    position: relative; width: min(94vw, 460px); aspect-ratio: 4 / 3;
-    perspective: 1200px; transform-style: preserve-3d;
+    position: relative; width: min(94vw, 460px); height: min(62vw, 320px);
+    perspective: 1350px; perspective-origin: 50% 42%;
     display: flex; align-items: center; justify-content: center;
   }
-  .la-rig {
-    position: relative; width: 92%; max-width: 410px;
-    transform-origin: 50% 42%;
+  .la-table-shadow {
+    position: absolute; bottom: 8%; left: 50%; width: 92%; height: 26%;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.52) 52%, transparent 76%);
+    filter: blur(8px); pointer-events: none;
+  }
+  .la-rig3d {
+    position: relative; width: 320px; height: 210px;
+    transform-style: preserve-3d;
     will-change: transform, opacity;
   }
-  #laptop-anim-overlay.playing .la-rig {
-    animation: laRigZoom 1.90s cubic-bezier(0.22, 0.72, 0.20, 1) forwards;
+  #laptop-anim-overlay.playing .la-rig3d {
+    animation: laRig3DZoom 2.2s cubic-bezier(0.24, 0.72, 0.22, 1) forwards;
   }
-  .la-svg-laptop {
-    width: 100%; height: auto; display: block;
-    filter: drop-shadow(0 28px 42px rgba(0,0,0,0.92));
+  /* Bottom aluminum chassis deck */
+  .la-base3d {
+    position: absolute; inset: 0;
+    transform-origin: 50% 0%;
+    transform: translateY(104px) rotateX(64deg);
+    transform-style: preserve-3d;
+    border-radius: 10px 10px 14px 14px;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0 1px, transparent 1px 3px),
+      linear-gradient(180deg, #272d28 0%, #191e1a 56%, #0f1310 100%);
+    border: 1.5px solid #404942;
+    box-shadow:
+      inset 0 2px 5px rgba(255,255,255,0.12),
+      inset 0 -10px 24px rgba(0,0,0,0.72),
+      0 18px 0 #101411,
+      0 20px 2px rgba(255,255,255,0.05),
+      0 26px 40px rgba(0,0,0,0.92);
+    padding: 14px 18px 12px;
+    display: flex; flex-direction: column; gap: 8px;
   }
-  .la-svg-lid {
-    transform-box: fill-box;
+  .la-screen-spill {
+    position: absolute; inset: 0; border-radius: 10px; pointer-events: none;
+    background: radial-gradient(ellipse 85% 95% at 50% 0%, rgba(235,198,118,0.34) 0%, rgba(120,192,130,0.14) 44%, transparent 74%);
+    opacity: 0;
+  }
+  #laptop-anim-overlay.playing .la-screen-spill {
+    animation: laSpillOn 2.2s ease forwards;
+  }
+  .la-kbd {
+    display: flex; flex-direction: column; gap: 4px; padding: 7px 8px;
+    border-radius: 5px;
+    background: #0a0d0b;
+    border: 1px solid #2c352e;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.95);
+  }
+  .la-kbd-row { display: flex; gap: 3px; justify-content: space-between; }
+  .la-key {
+    flex: 1; height: 11px; border-radius: 2px;
+    background: linear-gradient(180deg, #2b322c 0%, #171b18 100%);
+    border: 0.6px solid rgba(255,255,255,0.08);
+    box-shadow:
+      0 1.5px 0 #090c0a,
+      0 0 0 rgba(235,198,118,0);
+  }
+  .la-key.wide { flex: 1.7; }
+  .la-key.space { flex: 4.8; }
+  #laptop-anim-overlay.playing .la-key {
+    animation: laKeyBacklight 2.2s ease forwards;
+  }
+  .la-palm {
+    position: relative; flex: 1; display: flex; align-items: center; justify-content: center;
+  }
+  .la-trackpad {
+    width: 82px; height: 42px; border-radius: 4px;
+    background: linear-gradient(160deg, #1b211c, #0e120f);
+    border: 1px solid #353f37;
+    box-shadow: inset 0 1px 6px rgba(0,0,0,0.85);
+    position: relative;
+  }
+  .la-trackpad::after {
+    content: ""; position: absolute; left: 2px; right: 2px; bottom: -8px; height: 6px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #343d36 0%, #343d36 48%, #0a0c0b 48%, #0a0c0b 52%, #343d36 52%, #343d36 100%);
+    border: 0.5px solid #4e5950;
+  }
+  .la-stencil {
+    position: absolute; left: 4px; bottom: 2px;
+    font-family: var(--mono); font-size: 5.5px; letter-spacing: 0.14em;
+    color: rgba(226,204,152,0.42); text-transform: uppercase;
+  }
+  .la-front-leds {
+    position: absolute; right: 6px; bottom: 3px; display: flex; gap: 4px;
+  }
+  .la-led { width: 4px; height: 4px; border-radius: 50%; background: #262e28; }
+  #laptop-anim-overlay.playing .la-led.amber { animation: laLedAmber 2.2s ease forwards; }
+  #laptop-anim-overlay.playing .la-led.green { animation: laLedGreen 2.2s ease forwards; }
+  /* Cylindrical brushed-steel hinge */
+  .la-hinge {
+    position: absolute; left: 22px; right: 22px; top: 98px; height: 11px;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #626d64 0%, #2b332d 48%, #101411 100%);
+    border: 1px solid #181c19;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.85);
+    z-index: 4;
+  }
+  /* Hinged clamshell lid */
+  .la-lid3d {
+    position: absolute; left: 0; top: 0; width: 320px; height: 204px;
     transform-origin: 50% 100%;
-    transform: perspective(900px) rotateX(-76deg);
-    opacity: 0.92;
+    transform: translateY(-100px) rotateX(-86deg);
+    transform-style: preserve-3d;
+    border-radius: 11px 11px 6px 6px;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.014) 0 1px, transparent 1px 3px),
+      linear-gradient(180deg, #323a34 0%, #1d231f 55%, #121613 100%);
+    border: 2px solid #48524a;
+    box-shadow:
+      inset 0 2px 3px rgba(255,255,255,0.16),
+      inset 0 -3px 10px rgba(0,0,0,0.7),
+      0 -6px 26px rgba(0,0,0,0.82);
+    padding: 16px 18px 18px;
+    z-index: 5;
   }
-  #laptop-anim-overlay.playing .la-svg-lid {
-    animation: laSvgLidOpen 1.90s cubic-bezier(0.18, 0.84, 0.24, 1) forwards;
+  #laptop-anim-overlay.playing .la-lid3d {
+    animation: laLid3DOpen 2.2s cubic-bezier(0.20, 0.82, 0.24, 1) forwards;
   }
-  .la-svg-screen-glow {
-    opacity: 0;
+  .la-latch-pair {
+    position: absolute; top: -4px; left: 50%; transform: translateX(-50%);
+    width: 170px; display: flex; justify-content: space-between; pointer-events: none;
   }
-  #laptop-anim-overlay.playing .la-svg-screen-glow {
-    animation: laGlowOn 1.90s ease forwards;
+  .la-latch {
+    width: 30px; height: 7px; border-radius: 2px;
+    background: linear-gradient(180deg, #a7b2a9 0%, #5c665e 65%, #272d28 100%);
+    border: 1px solid #161917;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.7);
   }
-  .la-svg-boot {
-    opacity: 0;
+  #laptop-anim-overlay.playing .la-latch {
+    animation: laLatchSnap 2.2s ease forwards;
   }
-  #laptop-anim-overlay.playing .la-svg-boot {
-    animation: laBootFade 1.90s ease forwards;
+  .la-screw {
+    position: absolute; width: 5px; height: 5px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #7c877e, #242a25);
+    border: 0.6px solid #111412;
   }
-  .la-svg-latch {
-    transform-box: fill-box;
-    transform-origin: center;
+  .la-screw.tl { top: 8px; left: 9px; } .la-screw.tr { top: 8px; right: 9px; }
+  .la-screw.bl { bottom: 8px; left: 9px; } .la-screw.br { bottom: 8px; right: 9px; }
+  .la-bezel-cam {
+    position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+    width: 6px; height: 6px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #3d5247, #090c0a);
+    border: 1px solid #4c564e;
   }
-  #laptop-anim-overlay.playing .la-svg-latch {
-    animation: laLatchRelease 1.90s ease forwards;
+  .la-bezel-brand {
+    position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%);
+    font-family: var(--mono); font-size: 6.5px; letter-spacing: 0.22em;
+    color: rgba(235,212,160,0.55); white-space: nowrap;
   }
-  .la-svg-spill {
-    opacity: 0;
+  .la-screen {
+    position: relative; width: 100%; height: 100%;
+    border-radius: 4px; overflow: hidden;
+    background: #060907;
+    border: 2px solid #0e1310;
+    box-shadow: inset 0 0 18px rgba(0,0,0,0.95);
   }
-  #laptop-anim-overlay.playing .la-svg-spill {
-    animation: laGlowOn 1.90s ease forwards;
+  .la-screen-phosphor {
+    position: absolute; inset: 0; opacity: 0; padding: 12px 13px;
+    background: radial-gradient(ellipse at 50% 44%, #18271b 0%, #0a110c 66%, #040705 100%);
+    font-family: var(--mono); font-size: 8.5px; line-height: 1.55; color: #d5dcd1;
+  }
+  #laptop-anim-overlay.playing .la-screen-phosphor {
+    animation: laScreenOn 2.2s ease forwards;
+  }
+  .la-boot-hdr { color: #e9c173; letter-spacing: 0.1em; border-bottom: 1px solid rgba(233,193,115,0.28); padding-bottom: 3px; margin-bottom: 6px; font-weight: 700; }
+  .la-boot-line { opacity: 0; }
+  .la-boot-ok { color: #8fd694; font-weight: 700; margin-right: 4px; }
+  #laptop-anim-overlay.playing .la-boot-line.l1 { animation: laLineIn 2.2s ease forwards; }
+  #laptop-anim-overlay.playing .la-boot-line.l2 { animation: laLineIn2 2.2s ease forwards; }
+  #laptop-anim-overlay.playing .la-boot-line.l3 { animation: laLineIn3 2.2s ease forwards; }
+  .la-boot-prompt { color: #e9c173; margin-top: 8px; opacity: 0; }
+  #laptop-anim-overlay.playing .la-boot-prompt { animation: laLineIn4 2.2s ease forwards; }
+  .la-scanlines {
+    position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(180deg, rgba(0,0,0,0.22) 0 1px, transparent 1px 3px);
+  }
+  .la-glass-sheen {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(122deg, rgba(230,248,232,0.16) 0%, rgba(230,248,232,0.03) 34%, transparent 36%, transparent 100%);
   }
   .la-black-bloom {
     position: fixed; inset: 0; pointer-events: none;
-    background: radial-gradient(circle at 50% 44%, rgba(16,24,18,0.28) 0%, #020203 70%);
+    background: radial-gradient(circle at 50% 42%, rgba(16,24,18,0.22) 0%, #020203 70%);
     opacity: 0; z-index: 9961;
   }
-  #laptop-anim-overlay.playing .la-black-bloom { animation: laBlackFade 1.90s ease forwards; }
+  #laptop-anim-overlay.playing .la-black-bloom { animation: laBlackFade 2.2s ease forwards; }
   .la-caption {
-    margin-top: 10px; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.16em;
+    margin-top: 28px; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.16em;
     color: rgba(240,207,144,0.9); text-transform: uppercase; z-index: 9962;
   }
   .la-skip {
-    margin-top: 5px; font-family: var(--mono); font-size: 0.54rem; letter-spacing: 0.12em;
+    margin-top: 6px; font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.12em;
     color: rgba(220,210,195,0.52); text-transform: uppercase; z-index: 9962;
   }
-  #pc-modal.emerge-from-laptop .modal-panel {
-    animation: laModalEmerge 0.42s cubic-bezier(0.18, 0.88, 0.24, 1) forwards;
+  #pc-modal.emerge-from-laptop .pc-panel {
+    animation: laModalEmerge 0.44s cubic-bezier(0.18, 0.88, 0.24, 1) forwards;
   }
-  @keyframes laRigZoom {
-    0%        { transform: translateY(10px) scale(0.92); opacity: 0.96; }
-    24%       { transform: translateY(4px) scale(0.98); opacity: 1; }
-    68%       { transform: translateY(0px) scale(1.06); opacity: 1; }
-    100%      { transform: translateY(12px) scale(2.15); opacity: 0.92; }
+  @keyframes laRig3DZoom {
+    0%        { transform: translateY(18px) rotateX(10deg) scale(0.90); opacity: 0.96; }
+    22%       { transform: translateY(10px) rotateX(6deg) scale(0.96); opacity: 1; }
+    64%       { transform: translateY(2px) rotateX(0deg) scale(1.06); opacity: 1; }
+    88%,100%  { transform: translateY(14px) rotateX(0deg) scale(2.45); opacity: 0.95; }
   }
-  @keyframes laSvgLidOpen {
-    0%, 10%   { transform: perspective(900px) rotateX(-76deg); }
-    48%, 100% { transform: perspective(900px) rotateX(0deg); }
+  @keyframes laLid3DOpen {
+    0%, 10%   { transform: translateY(-100px) rotateX(-86deg); }
+    46%, 100% { transform: translateY(-100px) rotateX(0deg); }
   }
-  @keyframes laLatchRelease {
+  @keyframes laLatchSnap {
     0%, 8%    { transform: translateY(0px); opacity: 1; }
-    16%, 100% { transform: translateY(-3px); opacity: 0.5; }
+    16%, 100% { transform: translateY(-4px); opacity: 0.35; }
   }
-  @keyframes laGlowOn {
-    0%, 40%   { opacity: 0; }
-    56%, 100% { opacity: 1; }
+  @keyframes laScreenOn {
+    0%, 34%   { opacity: 0; }
+    48%, 100% { opacity: 1; }
   }
-  @keyframes laBootFade {
-    0%, 46%   { opacity: 0; }
-    58%, 100% { opacity: 1; }
+  @keyframes laSpillOn {
+    0%, 36%   { opacity: 0; }
+    54%, 100% { opacity: 1; }
   }
+  @keyframes laKeyBacklight {
+    0%, 36%   { box-shadow: 0 1.5px 0 #090c0a, 0 0 0 rgba(235,198,118,0); }
+    54%, 100% { box-shadow: 0 1.5px 0 #090c0a, 0 0 5px rgba(235,198,118,0.28); }
+  }
+  @keyframes laLedAmber {
+    0%, 16%   { background: #262e28; box-shadow: none; }
+    24%, 100% { background: #f2bf66; box-shadow: 0 0 6px rgba(242,191,102,0.85); }
+  }
+  @keyframes laLedGreen {
+    0%, 32%   { background: #262e28; box-shadow: none; }
+    44%, 100% { background: #74d987; box-shadow: 0 0 6px rgba(116,217,135,0.85); }
+  }
+  @keyframes laLineIn  { 0%, 40% { opacity: 0; } 48%, 100% { opacity: 1; } }
+  @keyframes laLineIn2 { 0%, 47% { opacity: 0; } 55%, 100% { opacity: 1; } }
+  @keyframes laLineIn3 { 0%, 54% { opacity: 0; } 62%, 100% { opacity: 1; } }
+  @keyframes laLineIn4 { 0%, 61% { opacity: 0; } 69%, 100% { opacity: 1; } }
   @keyframes laBlackFade {
-    0%, 76%   { opacity: 0; }
-    100%      { opacity: 0.96; }
+    0%, 74%   { opacity: 0; }
+    92%, 100% { opacity: 1; }
   }
   @keyframes laModalEmerge {
-    0%   { opacity: 0; transform: scale(0.92) translateY(8px); }
+    0%   { opacity: 0; transform: scale(0.88) translateY(14px); }
     100% { opacity: 1; transform: scale(1) translateY(0); }
   }
+
+  /* ---------------- v15.10: SUBTLE OPTICAL TOOL-ACTIVATION EFFECTS ---------------- */
+  #tool-fx-overlay {
+    position: fixed; inset: 0; pointer-events: none; z-index: 9935;
+    overflow: hidden; opacity: 0;
+  }
+  #tool-fx-overlay::before, #tool-fx-overlay::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  }
+  /* Flashlight: quick tungsten click-on flare + aperture expand */
+  #tool-fx-overlay.fx-flashlight { opacity: 1; }
+  #tool-fx-overlay.fx-flashlight::before {
+    background: radial-gradient(circle at 50% 52%, rgba(255,241,204,0.28) 0%, rgba(242,208,138,0.10) 26%, transparent 62%);
+    animation: tfxFlashFlare 0.44s cubic-bezier(0.18, 0.86, 0.28, 1) forwards;
+  }
+  @keyframes tfxFlashFlare {
+    0%   { opacity: 0; transform: scale(0.72); }
+    24%  { opacity: 1; transform: scale(1.0); }
+    100% { opacity: 0; transform: scale(1.18); }
+  }
+  /* UV Light: soft violet phosphor wash / sweep */
+  #tool-fx-overlay.fx-uv { opacity: 1; }
+  #tool-fx-overlay.fx-uv::before {
+    background: linear-gradient(125deg, transparent 15%, rgba(154,92,255,0.22) 48%, rgba(196,138,255,0.14) 56%, transparent 82%);
+    animation: tfxUvSweep 0.56s ease-out forwards;
+  }
+  #tool-fx-overlay.fx-uv::after {
+    background: radial-gradient(circle at 50% 50%, rgba(132,68,235,0.16) 0%, transparent 65%);
+    animation: tfxFadePulse 0.56s ease-out forwards;
+  }
+  @keyframes tfxUvSweep {
+    0%   { opacity: 0; transform: translateX(-32%); }
+    30%  { opacity: 0.95; }
+    100% { opacity: 0; transform: translateX(32%); }
+  }
+  /* EMF Meter: quiet amber/emerald pulse glow + minimal bottom edge flicker */
+  #tool-fx-overlay.fx-emf { opacity: 1; }
+  #tool-fx-overlay.fx-emf::before {
+    background: radial-gradient(ellipse 68% 24% at 50% 100%, rgba(96,224,132,0.24) 0%, rgba(242,191,102,0.10) 48%, transparent 78%);
+    animation: tfxEmfFlicker 0.54s ease-out forwards;
+  }
+  @keyframes tfxEmfFlicker {
+    0%   { opacity: 0; }
+    18%  { opacity: 0.95; }
+    34%  { opacity: 0.35; }
+    52%  { opacity: 0.85; }
+    100% { opacity: 0; }
+  }
+  /* Audio Mic: faint dark waveform/sonar pulse ripple */
+  #tool-fx-overlay.fx-mic { opacity: 1; }
+  #tool-fx-overlay.fx-mic::before {
+    inset: auto; left: 50%; top: 50%; width: 220px; height: 220px;
+    margin-left: -110px; margin-top: -110px; border-radius: 50%;
+    border: 1.5px solid rgba(164,218,196,0.42);
+    box-shadow: inset 0 0 24px rgba(120,196,168,0.10);
+    animation: tfxSonarRipple 0.62s cubic-bezier(0.16, 0.84, 0.3, 1) forwards;
+  }
+  @keyframes tfxSonarRipple {
+    0%   { opacity: 0; transform: scale(0.32); }
+    22%  { opacity: 0.85; }
+    100% { opacity: 0; transform: scale(2.65); }
+  }
+  /* Multi-Tool: crisp brief brushed-steel diagonal glint sweep */
+  #tool-fx-overlay.fx-multitool { opacity: 1; }
+  #tool-fx-overlay.fx-multitool::before {
+    background: linear-gradient(118deg, transparent 42%, rgba(215,226,222,0.34) 49.5%, rgba(255,255,255,0.48) 50.5%, transparent 58%);
+    animation: tfxSteelGlint 0.42s cubic-bezier(0.22, 0.88, 0.32, 1) forwards;
+  }
+  @keyframes tfxSteelGlint {
+    0%   { opacity: 0; transform: translateX(-48%) skewX(-8deg); }
+    32%  { opacity: 0.95; }
+    100% { opacity: 0; transform: translateX(48%) skewX(-8deg); }
+  }
+  /* Inspect: subtle vignette tighten + micro focus-snap pulse */
+  #tool-fx-overlay.fx-inspect { opacity: 1; }
+  #tool-fx-overlay.fx-inspect::before {
+    background: radial-gradient(circle at 50% 50%, transparent 46%, rgba(4,7,6,0.52) 100%);
+    animation: tfxInspectSnap 0.40s ease-out forwards;
+  }
+  @keyframes tfxInspectSnap {
+    0%   { opacity: 0; transform: scale(1.06); }
+    35%  { opacity: 1; transform: scale(1.0); }
+    100% { opacity: 0; transform: scale(0.98); }
+  }
+  @keyframes tfxFadePulse {
+    0%   { opacity: 0; }
+    28%  { opacity: 0.85; }
+    100% { opacity: 0; }
+  }
+
+  /* ---------------- v15.8: INTERACTIVE CLUE TREE BOARD ---------------- */
+  .ct-wrap { display: flex; flex-direction: column; gap: 10px; }
+  .ct-palette {
+    display: flex; flex-wrap: wrap; gap: 6px; padding: 8px;
+    border-radius: 8px; background: rgba(6,12,9,0.72); border: 1px solid var(--border);
+  }
+  .ct-chip {
+    font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.04em;
+    padding: 5px 8px; border-radius: 6px;
+    background: rgba(25,38,30,0.85); border: 1px solid #35503f; color: #dbeee1;
+    cursor: pointer; transition: border-color 0.18s, background 0.18s;
+  }
+  .ct-chip:hover { border-color: var(--crt); background: rgba(40,68,50,0.9); }
+  .ct-chip.placed { opacity: 0.48; border-style: dashed; }
+  .ct-toolbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    font-family: var(--mono); font-size: 0.62rem; color: var(--muted);
+  }
+  .ct-board {
+    position: relative; width: 100%; height: 320px; border-radius: 10px; overflow: hidden;
+    background:
+      radial-gradient(circle at 20% 25%, rgba(44,32,22,0.45), transparent 55%),
+      radial-gradient(circle at 80% 75%, rgba(20,34,26,0.45), transparent 55%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0 1px, transparent 1px 28px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0 1px, transparent 1px 28px),
+      #0c100e;
+    border: 1px solid #2b3830;
+    box-shadow: inset 0 0 28px rgba(0,0,0,0.75);
+  }
+  .ct-lines {
+    position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;
+  }
+  .ct-node {
+    position: absolute; z-index: 2; width: 122px; padding: 6px 7px 5px;
+    transform: translate(-50%, -50%);
+    border-radius: 5px;
+    background: linear-gradient(180deg, #1b221e, #121714);
+    border: 1.5px solid #495a4f;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.68);
+    cursor: pointer; user-select: none;
+  }
+  .ct-node::before {
+    content: ""; position: absolute; top: -5px; left: 50%; transform: translateX(-50%);
+    width: 9px; height: 9px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ff8278, #8c1f19);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.75);
+  }
+  .ct-node.selected { border-color: var(--amber); box-shadow: 0 0 0 2px rgba(240,192,102,0.35), 0 8px 18px rgba(0,0,0,0.8); }
+  .ct-node-role {
+    font-family: var(--mono); font-size: 0.50rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--amber); display: flex; justify-content: space-between; align-items: center;
+  }
+  .ct-node-title {
+    font-size: 0.66rem; font-weight: 600; color: #eef5f0; line-height: 1.25; margin-top: 2px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .ct-node-del {
+    background: none; border: none; color: #a7b8ad; font-size: 0.72rem; line-height: 1; padding: 0 2px; cursor: pointer;
+  }
+  .ct-node-del:hover { color: #ff8c82; }
+
+  /* ---------------- v15.8: SUBTLE DISCOVERABILITY TUNING ---------------- */
+  .pano-spot.is-subtle:not(.is-logged):not(.has-prop) .spot-fx-flash { opacity: 0.14 !important; }
+  .pano-viewport.tool-flashlight .pano-spot.is-subtle.near-tool .spot-fx-flash { opacity: 0.68 !important; }
+  .pano-spot.is-subtle:not(.near-tool) .spot-fx-reticle { opacity: 0 !important; }
 
   #satchel-modal.emerge-from-bag .modal-panel {
     animation: saModalEmerge 0.42s cubic-bezier(0.18, 0.88, 0.24, 1) forwards;
@@ -2518,6 +2825,135 @@
   100% { opacity: 0; }
 }
 
+
+  /* v15.9: Skill-Tree slots + low-key noir grain/rim lighting pass */
+  .ct-chip.active-pick { border-color: var(--amber); background: rgba(74,56,28,0.88); color: #fff1cf; }
+  .ct-slot {
+    position: absolute; z-index: 2; width: 29%; min-width: 96px; max-width: 150px;
+    min-height: 54px; padding: 5px 6px 6px;
+    transform: translate(-50%, -50%);
+    border-radius: 6px; cursor: pointer;
+    background: rgba(12,17,14,0.86);
+    border: 1px dashed rgba(120,145,128,0.38);
+    display: flex; flex-direction: column; justify-content: space-between;
+    transition: border-color 0.16s, box-shadow 0.16s, background 0.16s;
+  }
+  .ct-slot.drop-ready {
+    border: 1.5px dashed var(--amber); background: rgba(54,42,22,0.55);
+    box-shadow: 0 0 12px rgba(240,192,102,0.22);
+  }
+  .ct-slot.filled {
+    border: 1.5px solid #596c60; border-style: solid;
+    background: linear-gradient(180deg, #1b221e 0%, #101512 100%);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.72);
+  }
+  .ct-slot.filled::before {
+    content: ""; position: absolute; top: -5px; left: 50%; transform: translateX(-50%);
+    width: 8px; height: 8px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ff8278, #8c1f19);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.8);
+  }
+  .ct-slot.selected {
+    border-color: var(--amber);
+    box-shadow: 0 0 0 2px rgba(240,192,102,0.38), 0 8px 18px rgba(0,0,0,0.85);
+  }
+  .ct-slot-tier {
+    font-family: var(--mono); font-size: 0.46rem; letter-spacing: 0.08em;
+    color: var(--amber); display: flex; justify-content: space-between; align-items: center;
+  }
+  .ct-slot-body {
+    font-size: 0.60rem; line-height: 1.22; color: rgba(205,220,210,0.52);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .ct-slot.filled .ct-slot-body { color: #eef5f0; font-weight: 600; }
+  /* Grounded low-key noir texture overlay for laptop hardware */
+  .la-lid3d::after, .la-base3d::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background-image:
+      radial-gradient(circle at 22% 18%, rgba(255,232,188,0.08), transparent 46%),
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.012) 0 2px, rgba(0,0,0,0.03) 2px 4px);
+    mix-blend-mode: overlay;
+  }
+
+
+
+  /* ---------------- v15.11: GIANT-BUTTON FIELD PC HOME HUB ---------------- */
+  .pc-home-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    padding: 12px 2px 16px; flex: 1; align-content: stretch;
+  }
+  .pc-home-card {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px; padding: 24px 14px; min-height: 156px;
+    border-radius: 12px; cursor: pointer; text-align: center;
+    background:
+      radial-gradient(circle at 50% 24%, rgba(105,217,153,0.10), transparent 64%),
+      linear-gradient(180deg, #132018 0%, #0b120e 100%);
+    border: 1.5px solid #2e4b39;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 8px 20px rgba(0,0,0,0.55);
+    color: #e9f5ed; transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
+  }
+  .pc-home-card:active { transform: scale(0.97); }
+  .pc-home-card:hover {
+    border-color: var(--crt);
+    background:
+      radial-gradient(circle at 50% 24%, rgba(105,217,153,0.18), transparent 68%),
+      linear-gradient(180deg, #182b20 0%, #0d1611 100%);
+  }
+  .phc-icon { font-size: 2.1rem; line-height: 1; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.65)); }
+  .phc-title {
+    font-family: var(--mono); font-size: 0.92rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; color: #f1fbf4;
+  }
+  .phc-sub {
+    font-size: 0.68rem; line-height: 1.3; color: rgba(200,224,208,0.74); max-width: 170px;
+  }
+  @media (max-width: 390px) {
+    .pc-home-grid { grid-template-columns: 1fr; }
+    .pc-home-card { min-height: 108px; padding: 16px 14px; }
+  }
+
+
+  /* ---------------- v15.12: CASTING & TWEEZERS FX + IN-SCENE OBSERVE CARD ---------------- */
+  #tool-fx-overlay.fx-casting { opacity: 1; }
+  #tool-fx-overlay.fx-casting::before {
+    background: radial-gradient(ellipse 64% 34% at 50% 72%, rgba(224,228,220,0.22) 0%, rgba(190,198,186,0.08) 52%, transparent 80%);
+    animation: tfxCastSettle 0.56s ease-out forwards;
+  }
+  @keyframes tfxCastSettle {
+    0%   { opacity: 0; transform: translateY(-10%) scale(0.92); }
+    35%  { opacity: 0.95; transform: translateY(0%) scale(1.0); }
+    100% { opacity: 0; transform: translateY(4%) scale(1.05); }
+  }
+  #tool-fx-overlay.fx-tweezers { opacity: 1; }
+  #tool-fx-overlay.fx-tweezers::before {
+    background:
+      linear-gradient(112deg, transparent 43%, rgba(222,232,236,0.34) 47%, transparent 49%),
+      linear-gradient(124deg, transparent 50%, rgba(222,232,236,0.30) 53.5%, transparent 56%);
+    animation: tfxSteelGlint 0.40s cubic-bezier(0.22, 0.88, 0.32, 1) forwards;
+  }
+  #inscene-obs-card {
+    position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%) translateY(18px);
+    width: min(92vw, 400px); z-index: 9930; pointer-events: auto;
+    padding: 11px 14px; border-radius: 10px;
+    background: rgba(8,12,10,0.92); backdrop-filter: blur(8px);
+    border: 1px solid rgba(240,192,102,0.38);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.78);
+    color: #e4ede7; opacity: 0; visibility: hidden;
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  #inscene-obs-card.show {
+    opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0);
+  }
+  .iobs-text { font-size: 0.78rem; line-height: 1.42; color: #dbe6df; }
+  .iobs-btn {
+    flex-shrink: 0; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.06em;
+    padding: 6px 9px; border-radius: 6px; cursor: pointer;
+    background: rgba(25,36,30,0.9); border: 1px solid #3f5849; color: #e2f2e7;
+    text-transform: uppercase;
+  }
+
 </style>
 </head>
 <body>
@@ -2533,7 +2969,7 @@
   <div class="splash-stage" id="splash-stage">
     <canvas id="splash-canvas" width="512" height="512"></canvas>
   </div>
-  <span class="build-badge">BUILD v15.7</span>
+  <span class="build-badge">BUILD v15.17</span>
   <button class="splash-skip" id="splash-skip-btn" type="button">Skip &rarr;</button>
 </div>
 
@@ -2550,7 +2986,7 @@
   <div class="board-wrap">
     <div class="board-header">
       <div>
-        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v15.7</div>
+        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v15.17</div>
         <h1 class="title">HOLLOW PINES</h1>
         <p class="subtitle">
           Investigate seamless 360° panoramic crime scenes, cross-reference archived records on the <strong>Field PC</strong>, scrub found-footage <strong>Video Evidence</strong>, and expose lies across three standalone cryptid cases.
@@ -2571,7 +3007,7 @@
     </div>
 
     <div class="case-grid" id="case-grid"></div>
-    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v15.7</div>
+    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v15.17</div>
   </div>
 </section>
 
@@ -2674,6 +3110,8 @@
       <button class="tool-btn" data-tool="mic" type="button">🎙 Audio Mic</button>
       <button class="tool-btn" data-tool="inspect" type="button">✋ Inspect / Collect</button>
     <button class="tool-btn" data-tool="multitool" type="button">🔧 Multi-Tool</button>
+      <button class="tool-btn" data-tool="casting" type="button">🧪 Casting Kit</button>
+      <button class="tool-btn" data-tool="tweezers" type="button">🥢 Tweezers &amp; Bag</button>
       <div id="tool-tip-line" style="font-family:var(--mono);font-size:0.60rem;color:var(--muted);padding:6px 8px 2px;border-top:1px solid var(--border);margin-top:2px;line-height:1.35;">Flashlight: illuminates visible items</div>
     </div>
     <button class="toolbag-fab" id="toolbag-fab" type="button">Tool Bag: <span id="active-tool-lbl">Flashlight</span></button>
@@ -2821,25 +3259,42 @@
 <div class="modal-bg" id="pc-modal">
   <div class="pc-panel">
     <div class="pc-head">
-      <div class="pc-title">HOLLOW_PINES_DB // FIELD TERMINAL v2.4</div>
+      <div class="pc-title" id="pc-title">HOLLOW_PINES_DB // FIELD TERMINAL</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn-ghost" id="pc-home-btn" type="button" style="display:none;border-color:var(--amber);color:var(--amber);">&larr; PC Home</button>
         <button class="btn-ghost" id="pc-open-vid-btn" type="button" style="border-color:var(--crt-dim);color:var(--crt);">Play Case Tape</button>
         <button class="btn-ghost" id="pc-close-btn" type="button">Exit PC</button>
       </div>
     </div>
     <div class="pc-gate-bar" id="pc-gate-bar"></div>
-    <div class="pc-search-row">
-      <input class="pc-input" id="pc-search" type="search" placeholder="Search keywords (e.g. 1998, 18.9, South Gate, Elena, Thomas)..." autocomplete="off">
+    <div class="pc-home-grid" id="pc-home-grid">
+      <button class="pc-home-card" data-cat="labs" type="button">
+        <span class="phc-icon" aria-hidden="true">&#128269;</span>
+        <span class="phc-title">Analyze Files</span>
+        <span class="phc-sub">Run deep forensic breakdowns on clues</span>
+      </button>
+      <button class="pc-home-card" data-cat="research" type="button">
+        <span class="phc-icon" aria-hidden="true">&#128193;</span>
+        <span class="phc-title">Research</span>
+        <span class="phc-sub">Dispatch logs, archives, missing &amp; lore</span>
+      </button>
+      <button class="pc-home-card" data-cat="clippings" type="button">
+        <span class="phc-icon" aria-hidden="true">&#128240;</span>
+        <span class="phc-title">News</span>
+        <span class="phc-sub">Town newspaper clippings &amp; press</span>
+      </button>
+      <button class="pc-home-card" data-cat="tree" type="button">
+        <span class="phc-icon" aria-hidden="true">&#128376;</span>
+        <span class="phc-title">Clue Tree</span>
+        <span class="phc-sub">Pin evidence &amp; map your case theory</span>
+      </button>
     </div>
-    <div class="pc-tabs" id="pc-tabs">
-      <button class="pc-tab active" data-cat="labs" type="button">1. Lab Analysis</button>
-      <button class="pc-tab" data-cat="clippings" type="button">2. Clippings</button>
-      <button class="pc-tab" data-cat="missing" type="button">3. Missing</button>
-      <button class="pc-tab" data-cat="folklore" type="button">4. Folklore</button>
-      <button class="pc-tab" data-cat="dispatch" type="button">5. Dispatch</button>
-      <button class="pc-tab" data-cat="connections" type="button">6. Connections</button>
+    <div class="pc-subpage" id="pc-subpage" style="display:none;">
+      <div class="pc-search-row" id="pc-search-row">
+        <input class="pc-input" id="pc-search" type="search" placeholder="Search keywords (e.g. 1998, 18.9, South Gate, Elena, Thomas)..." autocomplete="off">
+      </div>
+      <div class="pc-list" id="pc-list"></div>
     </div>
-    <div class="pc-list" id="pc-list"></div>
   </div>
 </div>
 
@@ -2888,7 +3343,7 @@
     <p id="pr-desc"></p>
     <div class="kit-prog-wrap" id="pr-prog-wrap"><div class="kit-prog-bar" id="pr-prog-bar"></div></div>
     <div class="kit-row">
-      <button class="kit-btn" id="pr-kit-btn" type="button">Photograph Evidence</button>
+      <!-- v15.12: shortcut kit button removed; equip tools from Tool Bag -->
       <button class="btn-crt" id="pr-pc-btn" type="button" style="font-size:0.68rem;padding:9px 10px;">Analyze on PC &rarr;</button>
     </div>
     <button class="btn-amber" id="pr-close-btn" type="button" style="width:100%;margin-top:8px;">Continue Exploring</button>
@@ -2906,125 +3361,46 @@
 </div>
 <div id="laptop-anim-overlay" aria-hidden="true">
   <div class="la-stage">
-    <div class="la-rig">
-      <svg class="la-svg-laptop" viewBox="0 0 460 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rugged field laptop opening">
-        <defs>
-          <linearGradient id="laChassis" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#353c37"/>
-            <stop offset="55%" stop-color="#1e2420"/>
-            <stop offset="100%" stop-color="#111412"/>
-          </linearGradient>
-          <linearGradient id="laDeck" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#222823"/>
-            <stop offset="100%" stop-color="#141815"/>
-          </linearGradient>
-          <linearGradient id="laFrontLip" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#3c443e"/>
-            <stop offset="35%" stop-color="#1d221e"/>
-            <stop offset="100%" stop-color="#0d100e"/>
-          </linearGradient>
-          <radialGradient id="laScreenBg" cx="50%" cy="48%" r="65%">
-            <stop offset="0%" stop-color="#162118"/>
-            <stop offset="68%" stop-color="#090f0a"/>
-            <stop offset="100%" stop-color="#040705"/>
-          </radialGradient>
-          <linearGradient id="laGlassSheen" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="rgba(220,245,220,0.14)"/>
-            <stop offset="38%" stop-color="rgba(220,245,220,0.03)"/>
-            <stop offset="42%" stop-color="rgba(255,255,255,0)"/>
-            <stop offset="100%" stop-color="rgba(0,0,0,0.18)"/>
-          </linearGradient>
-          <radialGradient id="laSpillGrad" cx="50%" cy="0%" r="72%">
-            <stop offset="0%" stop-color="rgba(224,188,104,0.34)"/>
-            <stop offset="48%" stop-color="rgba(128,188,128,0.10)"/>
-            <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
-          </radialGradient>
-          <pattern id="laScan" width="4" height="3" patternUnits="userSpaceOnUse">
-            <rect width="4" height="1" fill="rgba(0,0,0,0.32)"/>
-          </pattern>
-        </defs>
-        <!-- Soft tabletop ambient shadow -->
-        <ellipse cx="230" cy="296" rx="205" ry="18" fill="rgba(0,0,0,0.72)"/>
-
-        <!-- Lid (3D hinged clamshell) -->
-        <g class="la-svg-lid">
-          <!-- Outer rugged bezel shell -->
-          <rect x="64" y="18" width="332" height="202" rx="11" fill="url(#laChassis)" stroke="#475049" stroke-width="2"/>
-          <!-- Rubberized corner bumpers -->
-          <rect x="60" y="15" width="22" height="18" rx="4" fill="#121513" stroke="#313933"/>
-          <rect x="378" y="15" width="22" height="18" rx="4" fill="#121513" stroke="#313933"/>
-          <!-- Recessed hex screws -->
-          <circle cx="78" cy="32" r="2.6" fill="#59635b" stroke="#181c19"/>
-          <circle cx="382" cy="32" r="2.6" fill="#59635b" stroke="#181c19"/>
-          <circle cx="78" cy="204" r="2.6" fill="#59635b" stroke="#181c19"/>
-          <circle cx="382" cy="204" r="2.6" fill="#59635b" stroke="#181c19"/>
-          <!-- Dual brushed steel top latches -->
-          <g class="la-svg-latch">
-            <rect x="148" y="14" width="30" height="8" rx="2" fill="#8b958d" stroke="#1c201d"/>
-            <rect x="282" y="14" width="30" height="8" rx="2" fill="#8b958d" stroke="#1c201d"/>
-          </g>
-          <!-- Recessed dark bezel frame -->
-          <rect x="82" y="34" width="296" height="168" rx="5" fill="#080b09" stroke="#2c352e" stroke-width="1.5"/>
-          <!-- Powered screen phosphor -->
-          <rect class="la-svg-screen-glow" x="86" y="38" width="288" height="160" rx="3" fill="url(#laScreenBg)"/>
-          <g class="la-svg-boot" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">
-            <text x="102" y="62" fill="#e9c173" letter-spacing="1.2">BARNEYCORP FIELD TERMINAL v4.2</text>
-            <line x1="102" y1="69" x2="354" y2="69" stroke="rgba(233,193,115,0.35)" stroke-width="0.8"/>
-            <text x="102" y="88" fill="#8fd694">[ OK ]</text><text x="144" y="88" fill="#d3d8ce">DUAL LATCHES RELEASED</text>
-            <text x="102" y="105" fill="#8fd694">[ OK ]</text><text x="144" y="105" fill="#d3d8ce">CASE DATABASE MOUNTED</text>
-            <text x="102" y="122" fill="#8fd694">[ OK ]</text><text x="144" y="122" fill="#d3d8ce">FORENSIC LABS &amp; CROSS-REF ONLINE</text>
-            <text x="102" y="146" fill="#e9c173" font-size="9">&gt; LOADING EVIDENCE WORKSPACE_</text>
-            <!-- Mini signal bars bottom right -->
-            <rect x="318" y="168" width="5" height="6" fill="rgba(143,214,148,0.65)"/>
-            <rect x="326" y="164" width="5" height="10" fill="rgba(143,214,148,0.75)"/>
-            <rect x="334" y="160" width="5" height="14" fill="rgba(143,214,148,0.85)"/>
-            <rect x="342" y="155" width="5" height="19" fill="rgba(233,193,115,0.9)"/>
-          </g>
-          <!-- Fine CRT scanlines + glass reflection -->
-          <rect x="86" y="38" width="288" height="160" rx="3" fill="url(#laScan)" opacity="0.65"/>
-          <rect x="86" y="38" width="288" height="160" rx="3" fill="url(#laGlassSheen)"/>
-          <!-- Tiny camera sensor + brand stamp -->
-          <circle cx="230" cy="26" r="2.2" fill="#202722" stroke="#475049" stroke-width="0.7"/>
-          <text x="230" y="213" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7" letter-spacing="2" fill="rgba(218,200,158,0.45)">TOUGHFIELD MK-IV</text>
-        </g>
-
-        <!-- Cylindrical brushed-steel hinge barrel -->
-        <rect x="92" y="215" width="276" height="10" rx="4" fill="#2b322d" stroke="#111412" stroke-width="1"/>
-        <rect x="112" y="216" width="38" height="8" rx="2" fill="#4f5951"/>
-        <rect x="310" y="216" width="38" height="8" rx="2" fill="#4f5951"/>
-
-        <!-- Base keyboard deck in 3/4 perspective -->
-        <polygon points="62,222 398,222 440,278 20,278" fill="url(#laDeck)" stroke="#3e4740" stroke-width="1.5"/>
-        <!-- Soft amber screen glow spilling onto keyboard -->
-        <polygon class="la-svg-spill" points="66,223 394,223 428,274 32,274" fill="url(#laSpillGrad)"/>
-        <!-- Sculpted backlit keyboard rows -->
-        <g fill="#121613" stroke="#313933" stroke-width="0.7">
-          <polygon points="82,228 378,228 386,236 74,236"/>
-          <polygon points="72,238 388,238 397,246 63,246"/>
-          <polygon points="62,248 398,248 407,256 53,256"/>
-          <polygon points="150,259 310,259 314,266 146,266"/>
-        </g>
-        <!-- Subtle warm keycap divider ticks -->
-        <g stroke="rgba(218,194,132,0.22)" stroke-width="1">
-          <line x1="115" y1="228" x2="110" y2="256"/><line x1="148" y1="228" x2="145" y2="256"/>
-          <line x1="181" y1="228" x2="179" y2="256"/><line x1="214" y1="228" x2="213" y2="256"/>
-          <line x1="246" y1="228" x2="247" y2="256"/><line x1="279" y1="228" x2="281" y2="256"/>
-          <line x1="312" y1="228" x2="315" y2="256"/><line x1="345" y1="228" x2="350" y2="256"/>
-        </g>
-        <!-- Recessed trackpad -->
-        <polygon points="196,267 264,267 268,276 192,276" fill="#0d100e" stroke="#2d362f" stroke-width="0.9"/>
-        <!-- Front metallic edge lip + status LEDs -->
-        <rect x="20" y="278" width="420" height="14" rx="4" fill="url(#laFrontLip)" stroke="#39423b" stroke-width="1"/>
-        <rect x="204" y="281" width="52" height="5" rx="2" fill="#5e6860" stroke="#181b18"/>
-        <circle cx="44" cy="285" r="2.6" fill="#f2bf66"/>
-        <circle cx="54" cy="285" r="2.6" fill="#74d987"/>
-        <circle cx="64" cy="285" r="2.2" fill="#3a453c"/>
-      </svg>
+    <div class="la-table-shadow"></div>
+    <div class="la-rig3d">
+      <div class="la-lid3d">
+        <div class="la-latch-pair"><div class="la-latch"></div><div class="la-latch"></div></div>
+        <div class="la-screw tl"></div><div class="la-screw tr"></div>
+        <div class="la-screw bl"></div><div class="la-screw br"></div>
+        <div class="la-bezel-cam"></div>
+        <div class="la-screen">
+          <div class="la-screen-phosphor">
+            <div class="la-boot-hdr">BARNEYCORP FIELD OS v4.2</div>
+            <div class="la-boot-line l1"><span class="la-boot-ok">[ OK ]</span>LATCHES &amp; HINGE LOCK RELEASED</div>
+            <div class="la-boot-line l2"><span class="la-boot-ok">[ OK ]</span>CASE ARCHIVE &amp; CLUE TREE MOUNTED</div>
+            <div class="la-boot-line l3"><span class="la-boot-ok">[ OK ]</span>FORENSIC LAB MODULES ONLINE</div>
+            <div class="la-boot-prompt">&gt; OPENING EVIDENCE TERMINAL_</div>
+          </div>
+          <div class="la-scanlines"></div>
+          <div class="la-glass-sheen"></div>
+        </div>
+        <div class="la-bezel-brand">TOUGHFIELD MK-IV</div>
+      </div>
+      <div class="la-hinge"></div>
+      <div class="la-base3d">
+        <div class="la-screen-spill"></div>
+        <div class="la-kbd" id="la-kbd"></div>
+        <div class="la-palm">
+          <div class="la-trackpad"></div>
+          <div class="la-stencil">FIELD TERMINAL</div>
+          <div class="la-front-leds"><span class="la-led amber"></span><span class="la-led green"></span><span class="la-led"></span></div>
+        </div>
+      </div>
     </div>
   </div>
   <div class="la-black-bloom"></div>
   <div class="la-caption">Opening Field Laptop...</div>
   <div class="la-skip">Tap anywhere to skip</div>
+</div>
+<div id="tool-fx-overlay" aria-hidden="true"></div>
+<div id="inscene-obs-card" role="status" aria-live="polite">
+  <div class="iobs-text" id="iobs-text"></div>
+  <button type="button" class="iobs-btn" id="iobs-out-btn">Zoom Out</button>
 </div>
 <div id="zone-inspect-overlay">
   <div class="zi-head">
@@ -3055,7 +3431,7 @@
     <div id="ex-kit-wrap" style="display:none;">
       <div class="kit-prog-wrap" id="ex-prog-wrap"><div class="kit-prog-bar" id="ex-prog-bar"></div></div>
       <div class="kit-row" id="ex-kit-row">
-        <button class="kit-btn" id="ex-kit-btn" type="button">Photograph Evidence</button>
+        <!-- v15.12: shortcut kit button removed; equip tools from Tool Bag -->
         <button class="btn-crt" id="ex-pc-btn" type="button" style="font-size:0.68rem;padding:9px 10px;">Analyze on PC &rarr;</button>
       </div>
     </div>
@@ -3176,6 +3552,8 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
       else if (tool === "emf") { this.click(860, 0.035, 0.03); setTimeout(() => this.click(640, 0.03, 0.024), 45); }
       else if (tool === "mic") { sfxNoiseBurst(0.045, 0.04, 480, 1.4); this.click(150, 0.04, 0.032); }
       else if (tool === "multitool") { this.prop("metal", 0.55); }
+      else if (tool === "casting") { sfxNoiseBurst(0.14, 0.042, 620, 0.9); this.click(180, 0.08, 0.028); }
+      else if (tool === "tweezers") { this.click(1420, 0.026, 0.025); setTimeout(() => this.click(1680, 0.022, 0.02), 50); }
       else { sfxNoiseBurst(0.024, 0.038, 1750, 2.8); this.click(280, 0.025, 0.026); }
     },
     clueFound() {
@@ -3667,14 +4045,14 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
       },
       verdict:{
         fateTitle:"2. What happened to Elena Vance?",
-        fates:[["hatch","Sheltered alive in Sub-Hatch #4"],["elk","Chased off by a startled elk"],["road","Hiked out south at 23:40"]],
-        entTitle:"3. What was the Stag-Walker?",
-        ents:[["both","Both — Arthur's decoy AND something real"],["hoax","Hoax — decoy rig only"],["real","Real — ancient entity only"]],
-        canon:{ accuse:"hal", fate:"hatch", ent:"both", bestEvidence:["logbook","boots","radio","locker","lantern","tower","uv_rune","uv_print","vid_stag","pc_lead_disp","pc_lead_1998"], herrings:["tent","tracks"] },
+        fates:[["hatch","Sheltered alive in Sub-Hatch #4"],["deceased","Found deceased on Ridge 4"],["missing","Missing — fate unknown"]],
+        entTitle:"3. What was behind the Stag-Walker?",
+        ents:[["real","Real — The Stag-Walker"],["hoax","Hoax — Human cover-up"],["inc","Inconclusive — Trail went cold"]],
+        canon:{ accuse:"hal", fate:"hatch", ent:"hoax", bestEvidence:["logbook","boots","radio","locker","lantern","tower","uv_rune","uv_print","vid_stag","pc_lead_disp","pc_lead_1998"], herrings:["tent","tracks"] },
         endings:{
-          true:{ img:ASSETS.scene_clearing, kicker:"TRUE VERDICT // CASE 01", title:"The True Ledger", audio:"./end_c1_true.mp3", text:"You unbolt Sub-Hatch #4 at dawn with Marge's 1998 key—finding Elena alive inside. Hal's altered log collapses in court, while your flagged CAM-04 frame stays locked inside your coat pocket." },
-          hoax:{ img:ASSETS.scene_station, kicker:"CLOSED (HOAX) // CASE 01", title:"All Fog, No Teeth", audio:"./end_c1_hoax.mp3", text:"You file Case 01 as an elaborate prank—until the unmanned station repeater records 18.9 Hz again at 02:14 AM." },
-          other:{ img:ASSETS.scene_clearing, kicker:"CLOSED (PARTIAL) // CASE 01", title:"Debt to the Pines", audio:"./end_c1_other.mp3", text:"Loose threads keep the full cover-up buried. The county seals Ridge 4 for 'storm repair.'" }
+          true:{ img:ASSETS.scene_clearing, kicker:"TRUE // CASE 01", title:"What Walked Ridge 4", audio:"./end_c1_true.mp3?v=15170", text:"Dawn breaks quiet over the wet pines. Rescue crews find Elena Vance deceased near the upper ridge—no sign of a staged prank, no second set of human boots. Whatever stood behind the ferns at 02:14 AM was real, and Hollow Pines knows it." },
+          hoax:{ img:ASSETS.scene_station, kicker:"HOAX // CASE 01", title:"The Staged Ridge", audio:"./end_c1_hoax.mp3?v=15170", text:"Hal Miller's altered patrol ledger and cut repeater break under questioning. With the cover-up exposed, you unbolt Sub-Hatch #4 at dawn and bring Elena Vance out alive. Case closed—human greed wearing a ghost's antlers." },
+          other:{ img:ASSETS.scene_clearing, kicker:"INCONCLUSIVE // CASE 01", title:"Cold Trail", audio:"./end_c1_other.mp3?v=15170", text:"The rain washes out the ridge and the trail goes cold. Neither Hal Miller nor any creature can be definitively blamed. The folder stays unsolved in the cabinet—though folks down at the diner still keep looking up toward Tower 4 after dark." }
         }
       }
     },
@@ -3738,48 +4116,13 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         oil:     { scene:"boathouse",spot:"oil",      kind:"herring", emf:0.1,  mic:0.1, name:"Hanging Lit Oil Lantern", desc:"A metal hurricane lantern hanging from the boathouse rafters, burning with a steady warm amber flame—distinctly warmer than the pale cyan glow seen over the bog." }
       },
       suspects:{
-        hal:{
-          name:"Ranger Hal Miller", role:"Sector 4 Patrol",
-          opening:"Swamp gas and cheap whiskey, Detective. Nobody hauled barrels past South Gate.",
-          ask:[{ label:"[PRESS HARD] You drove past the diner at 01:15!", tone:"press", reply:"Half the county drives dark pickups." }],
-          reactions:{
-            register:{ win:true, reply:"Alright! Private haulers paid me to stash barrels past South Gate! The hunters bolted when they saw my truck—then three cold blue spheres drifted right against the wind!" },
-            pc_lead_gate:{ win:true, reply:"Badge #04 logged on the gate loop... fine! I opened South Gate at 01:15 for the flatbed." },
-            tackle:  { win:true, reply:"Fine, take the check stubs! I dumped the barrels, not those men." },
-            default: { win:false, reply:"Doesn't pin illegal dumping on me, Cole." }
-          },
-          cutscene:{ img:ASSETS.scene_boathouse, kicker:"ALIBI BROKEN // HAL MILLER", text:"Hal's hauling deal comes into sharp focus—leaving the glowing UV wall marks unexplained." }
-        },
-        arthur:{
-          name:"Arthur Graves", role:"Folklorist & Archivist",
-          opening:"The Mire-Lantern has walked Blackmarsh since 1924.",
-          ask:[{ label:"[SYMPATHETIC] You only protect the bog.", tone:"soft", reply:"Fear keeps bulldozers honest longer than town hall ever does." }],
-          reactions:{
-            lights: { win:true, reply:"482 nm cold luminescence! Not flares, not gas!" },
-            vid_mire:{ win:true, reply:"Caught on Dock Cam! Drifting straight into a coastal headwind!" },
-            uv_sap: { win:true, reply:"Even under UV—living cyan droplets! That confirms the old 1924 records." },
-            uv_hand:{ win:true, reply:"Four elongated glowing prints... something climbed onto that dock." },
-            default:{ win:false, reply:"Interesting, though it doesn't explain the cold light." }
-          },
-          cutscene:{ img:ASSETS.scene_bog, kicker:"ALIBI BROKEN // ARTHUR GRAVES", text:"A single pale cyan orb flares silently down the rotting boardwalk." }
-        },
-        marge:{
-          name:"Marge Delaney", role:"Last Light Diner",
-          opening:"Find those boys, Cole.",
-          ask:[{ label:"[SYMPATHETIC] Only asking to keep them safe.", tone:"soft", reply:"...Look behind the hallway frame if you haven't already." }],
-          reactions:{
-            hallway:{ win:true, reply:"I hid their keys so Hal wouldn't tow their truck and pretend they left town!" },
-            default:{ win:false, reply:"Doesn't bring those hunters back through my door." }
-          },
-          cutscene:{ img:ASSETS.scene_diner, kicker:"ALIBI BROKEN // MARGE DELANEY", text:"Two brass pickup keys gleam beside the coffee pot under the neon glow." }
-        }
       },
       verdict:{
         fateTitle:"2. Why did the hunters vanish?",
         fates:[["blind","Hid past South Gate after spotting Hal's barrels"],["drunk","Lost in ordinary fog"],["fled","Left town voluntarily"]],
         entTitle:"3. What is the Mire-Lantern?",
         ents:[["both","Both — Dumping/flares AND real cold lights"],["hoax","Hoax — Flares and swamp gas only"],["real","Real — Ancient bog phenomenon only"]],
-        canon:{ accuse:"hal", fate:"blind", ent:"both", bestEvidence:["register","tackle","lights","uv_sap","uv_hand","hallway","vid_mire","pc_lead_gate"], herrings:["boat","oil"] },
+        canon:{ accuse:"marge", fate:"blind", ent:"both", bestEvidence:["register","tackle","lights","uv_sap","uv_hand","hallway","vid_mire","pc_lead_gate"], herrings:["boat","oil"] },
         endings:{
           true:{ img:ASSETS.scene_bog, kicker:"TRUE VERDICT // CASE 02", title:"Cold Light Over Peat", audio:"./end_c2_true.mp3", text:"Your manifest nails Hal for illegal dumping, leading rescue crews past South Gate to pull both hunters alive from a flooded blind. Inside your satchel, one vial glows faintly cyan." },
           hoax:{ img:ASSETS.scene_boathouse, kicker:"CLOSED (HOAX) // CASE 02", title:"Marsh Gas & Rust", audio:"./end_c2_hoax.mp3", text:"You file Case 02 as swamp gas—until three silent blue lanterns drift past the locked gate next fogless night." },
@@ -3849,48 +4192,13 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         claws:    { scene:"bridge", spot:"claws",    kind:"herring", emf:0.2, mic:0.1, name:"Crosshatched Wall Timber Gouges", desc:"Deep criss-crossing diagonal gouges etched straight into the weathered gray interior plank wall. Darkened wood inside the grooves suggests age, though their pattern remains unusually deliberate." }
       },
       suspects:{
-        hal:{
-          name:"Ranger Hal Miller", role:"Sector 4 Patrol",
-          opening:"Scrap thieves keep stripping copper. I didn't rig any spooky voice tricks.",
-          ask:[{ label:"[PRESS HARD] You rigged audio tricks!", tone:"press", reply:"Prove it, Mercer." }],
-          reactions:{
-            saw:    { win:true, reply:"Fine! I clamped that speaker behind the saw to scare copper thieves—then something past the bridge repeated my clip back in MY voice!" },
-            sawdust:{ win:true, reply:"Okay, those are my prints at 01:28! I never thought the woods would talk back." },
-            vid_caller:{ win:true, reply:"That spike at 01:40:12 was my speaker—I don't know what answered back seventeen seconds later!" },
-            default:{ win:false, reply:"Doesn't tie my badge to any speaker." }
-          },
-          cutscene:{ img:ASSETS.scene_mill, kicker:"ALIBI BROKEN // HAL MILLER", text:"The lone work-lamp hums over the silent Bluetooth speaker in your palm." }
-        },
-        arthur:{
-          name:"Arthur Graves", role:"Folklorist & Archivist",
-          opening:"Two layers on that reel, Cole—one plastic, one horribly alive.",
-          ask:[{ label:"[SYMPATHETIC] You knew it predated Bluetooth.", tone:"soft", reply:"Fifty years old, Detective." }],
-          reactions:{
-            reel:     { win:true, reply:"You isolated both layers! Speaker left, living echo right." },
-            pc_lead_1976:{ win:true, reply:"Seventeen seconds later—just like November 1976!" },
-            uv_sym:   { win:true, reply:"That UV glyph predates the 1976 repaint. Something owns that bridge." },
-            corkboard:{ win:true, reply:"Hal's speaker just poked a hornets' nest." },
-            default:  { win:false, reply:"Doesn't explain the second voice." }
-          },
-          cutscene:{ img:ASSETS.scene_archive, kicker:"ALIBI BROKEN // ARTHUR GRAVES", text:"The dual waveform pulses quietly beneath the brass banker lamp." }
-        },
-        marge:{
-          name:"Marge Delaney", role:"Last Light Diner",
-          opening:"Leave my brother out of mill gossip.",
-          ask:[{ label:"[SYMPATHETIC] You heard his cough too, didn't you?", tone:"soft", reply:"...Don't look toward the water if it calls twice." }],
-          reactions:{
-            boards:{ win:true, reply:"Please turn that tape off... that's Thomas from ninety-eight. Never answer twice from the bridge mouth." },
-            default:{ win:false, reply:"Leave old ghosts alone." }
-          },
-          cutscene:{ img:ASSETS.scene_bridge, kicker:"ALIBI BROKEN // MARGE DELANEY", text:"Mist curls gently through the far mouth of the covered bridge." }
-        }
       },
       verdict:{
         fateTitle:"2. What scared the watchmen off?",
         fates:[["both","Hal's speaker prank answered by a real mimic"],["thieves","Scrap thieves only"],["wind","Wind in the rafters"]],
         entTitle:"3. What is the Pale Caller?",
         ents:[["both","Both — Speaker trick AND older mimic entity"],["hoax","Hoax — Bluetooth speaker only"],["real","Real — Ancient mimic in the pines"]],
-        canon:{ accuse:"hal", fate:"both", ent:"both", bestEvidence:["saw","sawdust","boards","mouth","uv_dust","uv_sym","reel","corkboard","vid_caller","pc_lead_1976"], herrings:["chute","claws"] },
+        canon:{ accuse:"arthur", fate:"both", ent:"both", bestEvidence:["saw","sawdust","boards","mouth","uv_dust","uv_sym","reel","corkboard","vid_caller","pc_lead_1976"], herrings:["chute","claws"] },
         endings:{
           true:{ img:ASSETS.scene_bridge, kicker:"TRUE VERDICT // CASE 03", title:"Two Voices in the Cedar", audio:"./end_c3_true.mp3", text:"You shut down Hal's speaker prank and secure the bridge. Yet replaying the filtered 01:40 tape in your cruiser later, a faint whisper speaks your own name from the far end of the reel." },
           hoax:{ img:ASSETS.scene_mill, kicker:"CLOSED (HOAX) // CASE 03", title:"Just Dead Air", audio:"./end_c3_hoax.mp3", text:"Case 03 closes as a deterrent prank—yet nobody in Hollow Pines crosses Cedar Creek after dusk." },
@@ -4737,7 +5045,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     renderPanPosition(panTarget);
 
     const foundCnt = (z.clues || []).filter(cid => cs.clues.includes(cid)).length;
-    if (izStatus) izStatus.textContent = `${z.label} · ${foundCnt}/${(z.clues || []).length}`;
+    if (izStatus) izStatus.textContent = foundCnt > 0 ? `${z.label} · ${foundCnt} logged` : z.label;
     // Slightly bias fy down from top edge so the inline Zoom Out pill never covers the target
     const safeFy = Math.max(18, Math.min(86, fy));
     if (tileA) {
@@ -4753,7 +5061,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     const c = curC(), cs = curS();
     const st = document.getElementById("zi-stage");
     const foundCnt = z.clues.filter(cid => cs.clues.includes(cid)).length;
-    document.getElementById("zi-prog").textContent = `${foundCnt}/${z.clues.length} found`;
+    document.getElementById("zi-prog").textContent = foundCnt > 0 ? `${foundCnt} logged` : "Uninspected";
     let htmlStr = "";
     z.clues.forEach((cid, idx) => {
       const cl = c.items[cid]; if (!cl) return;
@@ -4779,15 +5087,14 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         const req = cl.uv ? "uv" : (cl.reqTool || null);
         if (req && state.tool !== req) {
           sfx.key();
-          const label = req === "uv" ? "UV Light" : req === "emf" ? "EMF Meter" : req === "mic" ? "Audio Mic" : "Inspect";
-          document.getElementById("zi-note").textContent = `Tool required: switch to ${label} below to expose & log ${cl.name}.`;
+          document.getElementById("zi-note").textContent = "Nothing stands out right now.";
           return;
         }
         const isNew = !cs.clues.includes(cid);
         if (isNew) {
           cs.clues.push(cid); save();
           sfx.clueFound();
-          updateSceneClueCounter();
+          updateSceneClueCounter(); checkNewInterviewUnlocks();
           renderZoneLaunchBar(_activeZone.sceneId);
         } else {
           sfx.rustle();
@@ -4824,7 +5131,16 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     const prop = INTERACTIVE_PROPS[key];
     if (!prop) return false;
     const alreadyOpen = cs.openedProps.includes(key);
-    // Allow re-prying / re-inspecting physical housings interactively with Multi-Tool or Inspect!
+    // v15.12: Strict blind tool-gate — return "blocked" so button is NEVER marked OPENED!
+    if (!alreadyOpen && prop.foley === "metal" && state.tool !== "multitool") {
+      sfx.key();
+      const _spObs = SCENES[sceneId]?.spots?.find(s => s.id === spotId) || { x:50, y:50, w:10, h:10, label:"Sealed housing" };
+      const _obsText = (spotId === "trailcam")
+        ? "A rusted steel trail-cam box bolted to the pine. The latch is wedged shut."
+        : "A sealed metal housing. It won't budge by hand.";
+      inSceneZoomObserve(_spObs, _obsText);
+      return "blocked";
+    }
     if (alreadyOpen && state.tool !== "multitool" && state.tool !== "inspect") return false;
     if (!alreadyOpen) cs.openedProps.push(key);
     const _foleyMap = { canvas: "latch", wood: "wood", glass: "glass", metal: "metal" };
@@ -4986,13 +5302,9 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     const cs = curS();
     const analyzed = getAnalyzedCount(cs);
     const clues = cs.clues.length;
-    const props = (cs.openedProps || []).length;
-    const bonusOk = clues >= 5 && props >= 1 && analyzed >= 2;
-    const verdOk = clues >= 9 && props >= 3 && analyzed >= 3;
     bar.innerHTML = `
-      <span class="pc-gate-pill ${analyzed >= 3 ? "ok" : "warn"}">ANALYZED: ${analyzed}/${Math.max(clues, 0)}</span>
-      <span class="pc-gate-pill ${bonusOk ? "ok" : ""}">BONUS: ${Math.min(clues,5)}/5 clues · ${Math.min(props,1)}/1 prop · ${Math.min(analyzed,2)}/2 lab ${bonusOk ? "✓" : ""}</span>
-      <span class="pc-gate-pill ${verdOk ? "ok" : ""}">VERDICT: ${Math.min(clues,9)}/9 clues · ${Math.min(props,3)}/3 props · ${Math.min(analyzed,3)}/3 lab ${verdOk ? "✓" : ""}</span>
+      <span class="pc-gate-pill ${clues > 0 ? "ok" : ""}">SATCHEL: ${clues} logged</span>
+      <span class="pc-gate-pill ${analyzed > 0 ? "ok" : ""}">LAB: ${analyzed} analyzed</span>
     `;
   }
 
@@ -5185,7 +5497,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
             <h4 class="pc-bay-title">${mCl.name}</h4>
             <div class="pc-bay-meta">
               <span>${meta.typeLabel}</span>
-              <span>METHOD: ${getClueMethodBadge(mId, mCl)}</span>
+              
               ${mCl.emf ? `<span>EMF ${(mCl.emf * 5.2).toFixed(1)} mG</span>` : ""}
               ${mCl.uv ? `<span>UV REACTIVE</span>` : ""}
               ${mCl.scene ? `<span>LOC: ${mCl.scene.toUpperCase()}</span>` : ""}
@@ -5523,6 +5835,13 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     cellar: "Cellar"
   };
   function shortSceneLabel(sid, fallback) { return SCENE_SHORT_NAMES[sid] || fallback.split(" ")[0]; }
+  
+  document.getElementById("iobs-out-btn")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    sfx.key();
+    clearInSceneObserve();
+  });
+
   function setupExploreScene() {
     const c = curC(), cs = curS();
     const sceneId = c.order[cs.sceneIdx];
@@ -5623,7 +5942,9 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
       }
       btn.addEventListener("click", e => {
         e.stopPropagation();
-        if (tryOpenProp(c, cs, sceneId, sp.id)) {
+        const propRes = tryOpenProp(c, cs, sceneId, sp.id);
+        if (propRes === "blocked") return;
+        if (propRes === true) {
           btn.classList.add("prop-opened");
           const ch = btn.querySelector(".prop-action-chip"); if (ch) ch.textContent = "OPENED ✓";
           updateSceneClueCounter();
@@ -5638,45 +5959,87 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     sizePanorama();
     _compassStep = Math.max(0, Math.min(3, Math.round(((curS().angle ?? 0) / 100) * 3)));
     if (typeof updateCompassUI === "function") updateCompassUI();
-    setTool(state.tool);
+    setTool(state.tool, true);
     if (typeof syncSceneAmbience === 'function') syncSceneAmbience();
   }
 
   function updateSceneClueCounter() {
-    const c = curC(), cs = curS(), sceneId = c.order[cs.sceneIdx];
-    const itemsInScene = Object.entries(c.items).filter(([, it]) => it.scene === sceneId && !it.pc && !it.vid);
-    const found = itemsInScene.filter(([cid]) => cs.clues.includes(cid)).length;
-    const total = itemsInScene.length;
-    document.getElementById("satchel-btn").textContent = `Satchel (${cs.clues.length}) • ${found}/${total}`;
+    const cs = curS();
+    const n = cs.clues.length;
+    document.getElementById("satchel-btn").textContent = n > 0 ? `Satchel (${n})` : "Satchel";
+  }
+
+  let _inSceneZoomed = false;
+  function clearInSceneObserve() {
+    _inSceneZoomed = false;
+    const tA = document.getElementById("tile-a");
+    if (tA) { tA.style.transition = "transform 0.32s ease"; tA.style.transform = ""; }
+    const card = document.getElementById("inscene-obs-card");
+    if (card) card.classList.remove("show");
+  }
+  function inSceneZoomObserve(sp, rawText) {
+    _inSceneZoomed = true;
+    const tA = document.getElementById("tile-a");
+    if (tA && sp) {
+      const cx = (Number(sp.x) || 50) + (Number(sp.w) || 8) / 2;
+      const cy = (Number(sp.y) || 50) + (Number(sp.h) || 8) / 2;
+      tA.style.transformOrigin = `${cx.toFixed(1)}% ${cy.toFixed(1)}%`;
+      tA.style.transition = "transform 0.36s cubic-bezier(0.22, 0.80, 0.24, 1)";
+      tA.style.transform = "scale(1.52)";
+    }
+    const card = document.getElementById("inscene-obs-card");
+    const txt = document.getElementById("iobs-text");
+    if (txt) txt.textContent = rawText || "Something catches your eye here.";
+    if (card) card.classList.add("show");
+  }
+  function getRequiredToolForClue(cid, cl, sp) {
+    if ((sp && sp.uvOnly) || (cl && cl.uv)) return "uv";
+    if (cl && cl.reqTool === "emf") return "emf";
+    if (cl && cl.reqTool === "mic") return "mic";
+    const id = String(cid || "").toLowerCase();
+    const nm = String((cl && cl.name) || "").toLowerCase();
+    if (id === "tracks" || id === "sawdust" || id === "levee_crate" || id.includes("track") || nm.includes("hoof print") || nm.includes("boot print") || nm.includes("footprint") || nm.includes("print")) {
+      return "casting";
+    }
+    const baggable = ["hidden_sd","hidden_slip","hidden_rag","hidden_relay","hidden_coil","hidden_jumper","hidden_splice","hidden_memo","hidden_ash_key","hidden_gloves","hidden_tag","hidden_latch_note","hidden_spool","hidden_ledger"];
+    if (baggable.includes(id) || id.includes("sd") || nm.includes("card") || nm.includes("shard") || nm.includes("fiber") || nm.includes("tag") || nm.includes("slip")) {
+      return "tweezers";
+    }
+    return null;
+  }
+  function getRawObservation(cid, cl, sp, req) {
+    const id = String(cid || "").toLowerCase();
+    const nm = String((cl && cl.name) || "").toLowerCase();
+    if (req === "casting" || nm.includes("print") || id.includes("track")) {
+      return "Deep footprints pressed into the wet mud.";
+    }
+    if (req === "uv") return "Faint smears on the surface—nothing stands out right now.";
+    if (req === "emf") return "Looks ordinary from here, though something feels off.";
+    if (req === "mic") return "Just quiet woods for now.";
+    if (req === "tweezers") return "A small loose object tucked against the ground.";
+    return (sp && sp.label) ? `${sp.label}.` : "Nothing stands out right now.";
   }
 
   function examineSpot(sp, entry) {
     const cs = curS();
-    // Strict v11.2 multi-step tool gating — players must equip the right forensic tool first!
-    if ((sp.uvOnly || (entry && entry[1].uv)) && state.tool !== "uv") {
+    const cid = entry ? entry[0] : null;
+    const cl = entry ? entry[1] : null;
+    const req = getRequiredToolForClue(cid, cl, sp);
+    // v15.12: Two-step in-scene observation — zoom right in scene without leaving or auto-logging!
+    if (req && state.tool !== req) {
       sfx.key();
-      showToast("Hidden UV trace — switch to UV Light to expose & log it!");
+      inSceneZoomObserve(sp, getRawObservation(cid, cl, sp, req));
       return;
     }
-    if (entry && entry[1].reqTool === "emf" && state.tool !== "emf") {
+    // Also zoom & observe cleanly when using Inspect on an unlogged regular clue
+    if (!req && state.tool === "inspect" && cid && !cs.clues.includes(cid)) {
       sfx.key();
-      showToast("Active electrical anomaly — sweep with EMF Meter first!");
+      inSceneZoomObserve(sp, getRawObservation(cid, cl, sp, null));
       return;
     }
-    if (entry && entry[1].reqTool === "mic" && state.tool !== "mic") {
-      sfx.key();
-      showToast("Faint acoustic anomaly — equip Audio Mic to isolate & log it!");
-      return;
-    }
-    if (entry && entry[1].reqTool === "inspect" && state.tool !== "inspect") {
-      sfx.key();
-      showToast("Tiny physical trace — equip Inspect to examine & collect it!");
-      return;
-    }
-    // Audio Mic reward feedback for acoustic hotspots
-    if (entry && entry[1].mic >= 0.7 && state.tool !== "mic") {
-      showToast("Tip: Equip Audio Mic to capture the full acoustic anomaly here.");
-    }
+    clearInSceneObserve();
+    if (req === "casting") sfx.toolSwitch("casting");
+    else if (req === "tweezers") sfx.toolSwitch("tweezers");
     document.getElementById("examine-overlay").classList.add("open");
     if (entry) {
       const [cid, cl] = entry;
@@ -5733,9 +6096,22 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   }
 
   /* ---------------- TOOL BAG ---------------- */
-  const TOOL_LABELS = { flashlight:"Flashlight", uv:"UV Light", emf:"EMF Meter", mic:"Audio Mic", inspect:"Inspect", multitool:"Multi-Tool" };
-  const TOOL_TIPS = { flashlight:"Flashlight: lights up visible surface clues & decoys", uv:"UV Light: reveals hidden chemical, sap & handprint traces", emf:"EMF Meter: spikes near paranormal cold spots & radios", mic:"Audio Mic: captures echoes, knocks & 18.9 Hz hums", inspect:"Inspect: pick up physical evidence cleanly", multitool:"Multi-Tool: pry open trail-cams, latches, boxes, straps & panels" };
-  function setTool(t) {
+  const TOOL_LABELS = { flashlight:"Flashlight", uv:"UV Light", emf:"EMF Meter", mic:"Audio Mic", inspect:"Inspect", multitool:"Multi-Tool", casting:"Casting Kit", tweezers:"Tweezers & Bag" };
+  const TOOL_TIPS = { flashlight:"Flashlight: illuminates dark details", uv:"UV Light: exposes latent fluorescence", emf:"EMF Meter: detects electromagnetic pulses", mic:"Audio Mic: captures faint audio anomalies", inspect:"Inspect: observe objects up close", multitool:"Multi-Tool: pry latches, seals & metal housings", casting:"Casting Kit: pour plaster molds in mud or prints", tweezers:"Tweezers & Bag: lift & seal loose physical evidence" };
+  let _toolFxTimer = null;
+  function playToolActivationFX(t) {
+    const ov = document.getElementById("tool-fx-overlay");
+    if (!ov) return;
+    clearTimeout(_toolFxTimer);
+    ov.className = "";
+    void ov.offsetWidth;
+    const valid = ["flashlight","uv","emf","mic","multitool","casting","tweezers","inspect"];
+    const fxClass = valid.includes(t) ? `fx-${t}` : "fx-inspect";
+    ov.classList.add(fxClass);
+    if (typeof sfx !== "undefined" && sfx.toolSwitch) sfx.toolSwitch(t);
+    _toolFxTimer = setTimeout(() => { ov.className = ""; }, 650);
+  }
+  function setTool(t, silent) {
     state.tool = t;
     document.getElementById("active-tool-lbl").textContent = TOOL_LABELS[t];
     const tt = document.getElementById("tool-tip-line"); if (tt) tt.textContent = TOOL_TIPS[t] || "";
@@ -5748,6 +6124,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     document.getElementById("mic-box").classList.toggle("show", t === "mic");
     updateUVMask();
     document.getElementById("tool-tray").classList.remove("open");
+    if (!silent) playToolActivationFX(t);
   }
 
   const wbWrap = document.getElementById("wave-bars");
@@ -6235,51 +6612,183 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   ];
   EXTRA_CLUE_PC_RECORDS.forEach(r => PC_RECORDS.push(r));
 
+  function showPCHome() {
+    const hg = document.getElementById("pc-home-grid");
+    const sp = document.getElementById("pc-subpage");
+    const hb = document.getElementById("pc-home-btn");
+    const tt = document.getElementById("pc-title");
+    if (hg) hg.style.display = "grid";
+    if (sp) sp.style.display = "none";
+    if (hb) hb.style.display = "none";
+    if (tt) tt.textContent = "HOLLOW_PINES_DB // FIELD TERMINAL";
+    renderPCGateBar();
+  }
+  function openPCSection(cat) {
+    state.pcCat = cat; state.pcQuery = "";
+    const sr = document.getElementById("pc-search");
+    if (sr) sr.value = "";
+    const hg = document.getElementById("pc-home-grid");
+    const sp = document.getElementById("pc-subpage");
+    const hb = document.getElementById("pc-home-btn");
+    const sRow = document.getElementById("pc-search-row");
+    const tt = document.getElementById("pc-title");
+    if (hg) hg.style.display = "none";
+    if (sp) sp.style.display = "block";
+    if (hb) hb.style.display = "inline-flex";
+    if (sRow) sRow.style.display = (cat === "research" || cat === "clippings") ? "flex" : "none";
+    const labels = { labs: "ANALYZE FILES", research: "CASE RESEARCH", clippings: "TOWN NEWS", tree: "CLUE TREE" };
+    if (tt) tt.textContent = `FIELD TERMINAL // ${labels[cat] || "FILES"}`;
+    renderPCList();
+  }
   function openFieldPC() {
     sfx.pcOpen();
     ensureV10State();
-    renderPCGateBar();
-    if (curS().clues.length > 0 && state.pcCat === "clippings" && !state.pcQuery) {
-      state.pcCat = "labs";
-      document.querySelectorAll(".pc-tab").forEach(x => x.classList.toggle("active", x.dataset.cat === "labs"));
-    }
-    document.getElementById("pc-search").value = state.pcQuery;
-    renderPCList();
+    showPCHome();
     document.getElementById("pc-modal").classList.add("open");
   }
+  let _ctSelectedNode = null;
+  let _ctPendingClue = null;
+  const TREE_SLOTS = [
+    { key:"root",   tier:"INCIDENT ROOT",   x:50, y:16 },
+    { key:"ev1",    tier:"PHYSICAL CLUE",   x:22, y:44 },
+    { key:"ev2",    tier:"PHYSICAL CLUE",   x:50, y:44 },
+    { key:"ev3",    tier:"PHYSICAL CLUE",   x:78, y:44 },
+    { key:"mot1",   tier:"MOTIVE / LINK",   x:28, y:74 },
+    { key:"mot2",   tier:"WITNESS / LINK",  x:54, y:74 },
+    { key:"contra", tier:"CONTRADICTION",   x:80, y:74 }
+  ];
+  const TREE_EDGES = [
+    ["root","ev1"],["root","ev2"],["root","ev3"],
+    ["ev1","mot1"],["ev2","mot1"],["ev2","mot2"],["ev3","mot2"],["ev3","contra"],["mot2","contra"]
+  ];
+  function ensureClueTree(cs) {
+    if (!cs.clueTree || typeof cs.clueTree !== "object") cs.clueTree = { slots: {}, links: [] };
+    if (!cs.clueTree.slots || typeof cs.clueTree.slots !== "object") cs.clueTree.slots = {};
+    if (!Array.isArray(cs.clueTree.links)) cs.clueTree.links = [];
+    return cs.clueTree;
+  }
+  function renderClueTree(el) {
+    const c = curC(), cs = curS(), tree = ensureClueTree(cs);
+    const placedMap = {};
+    Object.entries(tree.slots).forEach(([sk, cid]) => { if (cid) placedMap[cid] = sk; });
+    const chips = cs.clues.map(cid => {
+      const cl = c.items[cid];
+      if (!cl) return "";
+      const isPlaced = Boolean(placedMap[cid]);
+      const isSel = _ctPendingClue === cid;
+      return `<button type="button" draggable="true" class="ct-chip ${isPlaced ? "placed" : ""} ${isSel ? "active-pick" : ""}" data-cid="${cid}">${isPlaced ? "✓ " : isSel ? "→ " : "+ "}${cl.name}</button>`;
+    }).join("");
+    const slotByKey = {};
+    TREE_SLOTS.forEach(s => { slotByKey[s.key] = s; });
+    const autoEdges = TREE_EDGES.map(([a, b]) => {
+      const sa = slotByKey[a], sb = slotByKey[b];
+      const both = tree.slots[a] && tree.slots[b];
+      return `<line x1="${sa.x}%" y1="${sa.y}%" x2="${sb.x}%" y2="${sb.y}%" stroke="${both ? "rgba(218,74,66,0.85)" : "rgba(120,145,128,0.22)"}" stroke-width="${both ? "2.2" : "1.2"}" ${both ? "" : 'stroke-dasharray="4 4"'}/>`;
+    }).join("");
+    const customEdges = tree.links.map(([a, b]) => {
+      const sa = slotByKey[a], sb = slotByKey[b];
+      if (!sa || !sb) return "";
+      return `<line x1="${sa.x}%" y1="${sa.y}%" x2="${sb.x}%" y2="${sb.y}%" stroke="rgba(240,192,102,0.78)" stroke-width="1.8" stroke-dasharray="6 3"/>`;
+    }).join("");
+    const slotsHtml = TREE_SLOTS.map(s => {
+      const cid = tree.slots[s.key];
+      const cl = cid ? c.items[cid] : null;
+      const isSel = _ctSelectedNode === s.key;
+      const waiting = Boolean(_ctPendingClue && !cid);
+      return `<div class="ct-slot ${cl ? "filled" : ""} ${isSel ? "selected" : ""} ${waiting ? "drop-ready" : ""}" data-slot="${s.key}" style="left:${s.x}%;top:${s.y}%;">
+        <div class="ct-slot-tier"><span>${s.tier}</span>${cl ? `<button type="button" class="ct-node-del" data-del="${s.key}" aria-label="Remove">&times;</button>` : ""}</div>
+        <div class="ct-slot-body">${cl ? cl.name : (waiting ? "Tap to place here" : "Empty slot")}</div>
+      </div>`;
+    }).join("");
+    const placedCount = Object.values(tree.slots).filter(Boolean).length;
+    el.innerHTML = `<div class="ct-wrap">
+      <div class="pc-card lead" style="padding:10px 12px;">
+        <div class="pc-meta">CASE SKILL TREE &amp; EVIDENCE BOARD</div>
+        <p style="font-size:0.74rem;margin:2px 0 0;">Drag or tap a clue from your Satchel, then drop/tap it into a tree slot to build your case. Connected filled slots link with red thread. Tap two filled slots to add or remove a gold cross-link.</p>
+      </div>
+      <div class="ct-palette">${chips || `<span style="font-family:var(--mono);font-size:0.65rem;color:var(--muted);">Log clues in the field to populate your Clue Tree.</span>`}</div>
+      <div class="ct-toolbar">
+        <span>${_ctPendingClue ? `Placing: <strong>${(c.items[_ctPendingClue] || {}).name || ""}</strong> — tap a slot` : _ctSelectedNode ? `Linking from <strong>${(slotByKey[_ctSelectedNode] || {}).tier}</strong> — tap another filled slot` : `Slots Filled: ${placedCount}/${TREE_SLOTS.length} · Cross-links: ${tree.links.length}`}</span>
+        ${placedCount > 0 || tree.links.length > 0 ? `<button type="button" class="btn-ghost" id="ct-clear-btn" style="padding:3px 8px;font-size:0.58rem;">Clear Tree</button>` : ""}
+      </div>
+      <div class="ct-board" id="ct-board">
+        <svg class="ct-lines" viewBox="0 0 100 100" preserveAspectRatio="none">${autoEdges}${customEdges}</svg>
+        ${slotsHtml}
+      </div>
+    </div>`;
+    el.querySelectorAll(".ct-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const cid = btn.dataset.cid;
+        _ctPendingClue = (_ctPendingClue === cid) ? null : cid;
+        _ctSelectedNode = null;
+        sfx.key(); renderClueTree(el);
+      });
+      btn.addEventListener("dragstart", (e) => {
+        e.dataTransfer.setData("text/plain", btn.dataset.cid);
+        _ctPendingClue = btn.dataset.cid;
+      });
+    });
+    el.querySelectorAll(".ct-node-del").forEach(btn => btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const sk = btn.dataset.del;
+      delete tree.slots[sk];
+      tree.links = tree.links.filter(([a, b]) => a !== sk && b !== sk);
+      if (_ctSelectedNode === sk) _ctSelectedNode = null;
+      save(); sfx.key(); renderClueTree(el);
+    }));
+    const placeInto = (sk, cid) => {
+      if (!cid) return;
+      Object.keys(tree.slots).forEach(k => { if (tree.slots[k] === cid) delete tree.slots[k]; });
+      tree.slots[sk] = cid;
+      _ctPendingClue = null; _ctSelectedNode = null;
+      save(); sfx.prop("paper", 0.55); renderClueTree(el);
+    };
+    el.querySelectorAll(".ct-slot").forEach(slotEl => {
+      const sk = slotEl.dataset.slot;
+      slotEl.addEventListener("dragover", (e) => { e.preventDefault(); slotEl.classList.add("drop-ready"); });
+      slotEl.addEventListener("dragleave", () => { if (!_ctPendingClue) slotEl.classList.remove("drop-ready"); });
+      slotEl.addEventListener("drop", (e) => {
+        e.preventDefault();
+        const cid = e.dataTransfer.getData("text/plain") || _ctPendingClue;
+        placeInto(sk, cid);
+      });
+      slotEl.addEventListener("click", () => {
+        if (_ctPendingClue) { placeInto(sk, _ctPendingClue); return; }
+        if (!tree.slots[sk]) return;
+        if (!_ctSelectedNode) { _ctSelectedNode = sk; sfx.key(); renderClueTree(el); return; }
+        if (_ctSelectedNode === sk) { _ctSelectedNode = null; sfx.key(); renderClueTree(el); return; }
+        const pk = [_ctSelectedNode, sk].sort().join("::");
+        const idx = tree.links.findIndex(([a, b]) => [a, b].sort().join("::") === pk);
+        if (idx >= 0) tree.links.splice(idx, 1);
+        else tree.links.push([_ctSelectedNode, sk]);
+        _ctSelectedNode = null;
+        save(); sfx.prop("paper", 0.45); renderClueTree(el);
+      });
+    });
+    const clr = document.getElementById("ct-clear-btn");
+    if (clr) clr.addEventListener("click", () => {
+      tree.slots = {}; tree.links = []; _ctPendingClue = null; _ctSelectedNode = null;
+      save(); sfx.key(); renderClueTree(el);
+    });
+  }
+
   function renderPCList() {
     const q = state.pcQuery.trim().toLowerCase();
-    const cs = curS();
+    const CAT_GROUPS = {
+      research: ["archive", "folklore", "dispatch", "missing"]
+    };
     const list = PC_RECORDS.filter(r => {
-      if (!q && r.cat !== state.pcCat) return false;
+      // v15.13: Strictly isolate Field PC Research & News records to the active case!
+      if (r.caseId && r.caseId !== state.caseId) return false;
       if (q) return (r.title + " " + r.text + " " + r.date).toLowerCase().includes(q);
-      return true;
+      const grp = CAT_GROUPS[state.pcCat];
+      if (grp) return grp.includes(r.cat);
+      return r.cat === state.pcCat;
     });
     const el = document.getElementById("pc-list");
     renderPCGateBar();
     if (!q && state.pcCat === "labs") { renderForensicLabs(el); return; }
-    if (!q && state.pcCat === "connections") {
-      const c = curC();
-      const analyzed = getAnalyzedCount(cs);
-      const propsOpen = (cs.openedProps || []).length;
-      const rows = cs.clues.map(cid => {
-        const cl = c.items[cid];
-        if (!cl) return "";
-        const m = getClueForensicMeta(c, cid, cl);
-        const done = cs.analyzedClues && cs.analyzedClues[cid];
-        return `<div class="pc-card ${done ? "lead" : ""}">
-          <div class="pc-meta">${m.typeLabel} &bull; ${m.foundAt} ${done ? "&bull; LAB VERIFIED" : ""}</div>
-          <h4>${cl.name}</h4>
-          <p>${cl.desc}</p>
-        </div>`;
-      }).join("");
-      el.innerHTML = `<div class="pc-card lead">
-        <div class="pc-meta">CASE THEORY &amp; VERDICT READINESS</div>
-        <h4>${c.num}: ${c.title}</h4>
-        <p>Clues logged: <strong>${cs.clues.length}</strong> (need 9) &bull; Props opened: <strong>${propsOpen}</strong> (need 3) &bull; Lab analyzed: <strong>${analyzed}</strong> (need 3)</p>
-      </div>` + (rows || `<div class="pc-card"><p>Log clues from the scene first to map cross-references here.</p></div>`);
-      return;
-    }
+    if (!q && state.pcCat === "tree") { renderClueTree(el); return; }
     if (list.length === 0) {
       el.innerHTML = `<div class="pc-card"><p>No matching archive entries for "${q}".</p></div>`;
       return;
@@ -6306,21 +6815,23 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
       renderPCList();
     }));
   }
-  document.querySelectorAll(".pc-tab").forEach(t => t.addEventListener("click", () => {
+  document.querySelectorAll(".pc-home-card").forEach(b => b.addEventListener("click", () => {
     sfx.key();
-    state.pcCat = t.dataset.cat; state.pcQuery = "";
-    document.getElementById("pc-search").value = "";
-    document.querySelectorAll(".pc-tab").forEach(x => x.classList.toggle("active", x === t));
-    renderPCList();
+    openPCSection(b.dataset.cat);
   }));
+  const _pcHomeBtn = document.getElementById("pc-home-btn");
+  if (_pcHomeBtn) _pcHomeBtn.addEventListener("click", () => { sfx.key(); showPCHome(); });
   document.getElementById("pc-search").addEventListener("input", e => { sfx.pcKey();
     state.pcQuery = e.target.value; renderPCList();
   });
 
   /* ---------------- SEPARATE FULL-SCREEN INTERVIEWS & BRIEFINGS ---------------- */
   function pickRandomBackdrop() {
-    const pool = ALL_SCENE_IDS.filter(id => id !== state.lastBackdropId);
-    const chosen = pool[Math.floor(Math.random() * pool.length)];
+    const c = curC();
+    const caseScenes = (c && Array.isArray(c.order) && c.order.length) ? c.order : ALL_SCENE_IDS;
+    const pool = caseScenes.filter(id => id !== state.lastBackdropId);
+    const usePool = pool.length ? pool : caseScenes;
+    const chosen = usePool[Math.floor(Math.random() * usePool.length)];
     state.lastBackdropId = chosen;
     return SCENES[chosen];
   }
@@ -6334,16 +6845,75 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     const val = curS().composure[state.npcId] ?? 3;
     pips.innerHTML = [0,1,2].map(i => `<span class="comp-pip ${i >= val ? "lost" : ""}"></span>`).join("");
   }
+  function isInterviewUnlocked(c, cs, sid) {
+    if (!c || c.id !== "stag") return true;
+    if (sid === "hal") return true;
+    const cl = Array.isArray(cs.clues) ? cs.clues : [];
+    if (sid === "arthur") return cl.length >= 2 || ["lantern","uv_rune","locker","vid_stag","tracks"].some(k => cl.includes(k));
+    if (sid === "marge")  return cl.length >= 4 || ["tower","pc_lead_1998","hidden_sd","logbook"].some(k => cl.includes(k));
+    return true;
+  }
+  function checkNewInterviewUnlocks() {
+    const c = curC(), cs = curS();
+    if (!c || c.id !== "stag") return;
+    if (!cs.unlockedInterviews) cs.unlockedInterviews = { hal: true };
+    ["arthur","marge"].forEach(sid => {
+      if (!cs.unlockedInterviews[sid] && isInterviewUnlocked(c, cs, sid)) {
+        cs.unlockedInterviews[sid] = true;
+        save();
+        showV10Toast("New interview available.");
+      }
+    });
+  }
+  function ensureColeLean(cs) {
+    if (!cs.coleLean || typeof cs.coleLean !== "object") cs.coleLean = { true: 0, hoax: 0, inc: 0 };
+    return cs.coleLean;
+  }
+  function swayColeLean(kind) {
+    const cs = curS();
+    const lean = ensureColeLean(cs);
+    if (kind === "true") lean.true += 1;
+    else if (kind === "hoax") lean.hoax += 1;
+    else lean.inc += 1;
+    save();
+    updateColeLeanPill();
+  }
+  function getColeLeanLabel(cs) {
+    const l = ensureColeLean(cs);
+    const total = l.true + l.hoax + l.inc;
+    if (total === 0) return "Lean: Unsettled";
+    if (l.true > l.hoax && l.true >= l.inc) return "Lean: Real";
+    if (l.hoax > l.true && l.hoax >= l.inc) return "Lean: Hoax";
+    return "Lean: Inconclusive";
+  }
+  function updateColeLeanPill() {
+    const pill = document.getElementById("rpg-status-pill");
+    if (!pill || state.rpgMode === "briefing") return;
+    const cs = curS();
+    const cracked = cs.cracked && cs.cracked.includes(state.npcId);
+    const leanTxt = getColeLeanLabel(cs);
+    pill.textContent = cracked ? `ALIBI BROKEN · ${leanTxt}` : leanTxt;
+  }
   function renderSwitchBar() {
     const sw = document.getElementById("rpg-switch");
     if (state.rpgMode === "briefing") { sw.innerHTML = ""; return; }
-    const cs = curS();
-    sw.innerHTML = ["hal","arthur","marge"].map(sid => {
+    const c = curC(), cs = curS();
+    const caseSuspectIds = Object.keys(c.suspects || {});
+    if (caseSuspectIds.length === 0) { sw.innerHTML = ""; return; }
+    sw.innerHTML = caseSuspectIds.map(sid => {
+      const unlocked = isInterviewUnlocked(c, cs, sid);
       const nm = sid === "hal" ? "Hal" : sid === "arthur" ? "Arthur" : "Marge";
       const img = sid === "hal" ? ASSETS.portrait_hal : sid === "arthur" ? ASSETS.portrait_arthur : ASSETS.portrait_marge;
-      return `<button class="suspect-chip ${state.npcId===sid?"active":""} ${cs.cracked.includes(sid)?"cracked":""}" data-sid="${sid}" type="button"><img src="${img}" alt="${nm}">${nm}</button>`;
+      return `<button class="suspect-chip ${state.npcId===sid?"active":""} ${cs.cracked.includes(sid)?"cracked":""} ${unlocked?"":"is-locked"}" data-sid="${sid}" data-locked="${unlocked?"0":"1"}" type="button" style="${unlocked?"":"opacity:0.48;filter:grayscale(0.9);"}"><img src="${img}" alt="${unlocked?nm:"Locked"}">${unlocked ? nm : "🔒 Locked"}</button>`;
     }).join("");
-    sw.querySelectorAll(".suspect-chip").forEach(b => b.addEventListener("click", () => { sfx.whoosh(); openRPG(b.dataset.sid); }));
+    sw.querySelectorAll(".suspect-chip").forEach(b => b.addEventListener("click", () => {
+      if (b.dataset.locked === "1") {
+        sfx.key();
+        showToast("Locked — uncover more evidence in the field.");
+        return;
+      }
+      sfx.whoosh(); openRPG(b.dataset.sid);
+    }));
   }
 
 
@@ -6684,12 +7254,39 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   }
 
   function openRPG(npcId) {
+    const c = curC(), cs = curS();
+    const keys = Object.keys(c.suspects || {});
+    if (keys.length === 0) {
+      state.rpgMode = "interview"; state.rpgStage = 0; state.presentOpen = false; state.npcId = null;
+      closePresentDrawer();
+      const bg = pickRandomBackdrop();
+      document.getElementById("rpg-bg").src = bg.img;
+      document.getElementById("rpg-loc-badge").textContent = `${c.num} // INTERVIEWS`;
+      document.getElementById("rpg-cole-img").src = ASSETS.portrait_cole;
+      const npcImg = document.getElementById("rpg-npc-img");
+      if (npcImg) { npcImg.style.opacity = "0"; }
+      document.getElementById("rpg-status-pill").textContent = "PENDING";
+      stopBriefingAudio();
+      document.getElementById("rpg-switch").innerHTML = "";
+      document.getElementById("rpg-speaker").textContent = "CASE ARCHIVE";
+      document.getElementById("rpg-text").textContent = "Witness dossiers pending for this case.";
+      document.getElementById("rpg-stage-note").textContent = "New cast coming soon.";
+      document.getElementById("rpg-choices").innerHTML = `<button class="rpg-choice" type="button" id="rpg-pending-back">Return to 360° Scene</button>`;
+      document.getElementById("rpg-pending-back")?.addEventListener("click", () => { sfx.whoosh(); showScreen("screen-explore"); setupExploreScene(); });
+      showScreen("screen-rpg");
+      return;
+    }
+    const npcImgEl = document.getElementById("rpg-npc-img");
+    if (npcImgEl) npcImgEl.style.opacity = "";
+    if (!c.suspects[npcId] || !isInterviewUnlocked(c, cs, npcId)) {
+      npcId = keys.find(k => isInterviewUnlocked(c, cs, k)) || keys[0];
+    }
     state.rpgMode = "interview"; state.rpgStage = 0; state.presentOpen = false; state.npcId = npcId;
     closePresentDrawer();
-    const c = curC(), cs = curS(), s = c.suspects[npcId];
+    const s = c.suspects[npcId];
     const bg = pickRandomBackdrop();
     document.getElementById("rpg-bg").src = bg.img;
-    document.getElementById("rpg-loc-badge").textContent = `INTERVIEW // ${bg.name.split(" ")[0].toUpperCase()}`;
+    document.getElementById("rpg-loc-badge").textContent = `${c.num} // INTERVIEW // ${bg.name.split(" ")[0].toUpperCase()}`;
     document.getElementById("rpg-cole-img").src = ASSETS.portrait_cole;
     document.getElementById("rpg-npc-img").src = npcId === "hal" ? ASSETS.portrait_hal : npcId === "arthur" ? ASSETS.portrait_arthur : ASSETS.portrait_marge;
     document.getElementById("rpg-status-pill").textContent = cs.cracked.includes(npcId) ? "ALIBI BROKEN" : "";
@@ -6738,7 +7335,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
       note.textContent = "Choose your tone before confronting with evidence.";
       s.ask.forEach(a => items.push({ cls:"", text:a.label, fn:() => {
         sfx.key();
-        if (a.tone === "press") { cs.composure[state.npcId] = Math.max(0, (cs.composure[state.npcId] ?? 3) - 1); save(); renderComposure(); }
+        if (a.tone === "press") { cs.composure[state.npcId] = Math.max(0, (cs.composure[state.npcId] ?? 3) - 1); save(); renderComposure(); swayColeLean("hoax"); } else if (a.tone === "soft") { swayColeLean("inc"); }
         setRPGSpeaker("npc", s.name.toUpperCase(), a.reply, a.tone === "press");
         state.rpgStage = 2;
         setTimeout(() => { if (state.rpgMode === "interview") renderRPGChoices(); }, 400);
@@ -7124,8 +7721,20 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     ov.classList.remove("playing");
     void ov.offsetWidth;
     ov.classList.add("playing");
-    sfx.prop("laptop", 0.85);
-    _lapAnimTimer = setTimeout(finish, 1850);
+    const _kbd = document.getElementById("la-kbd");
+    if (_kbd && !_kbd.dataset.built) {
+      const rows = [
+        [1,1,1,1,1,1,1,1,1,1,1],
+        [1.4,1,1,1,1,1,1,1,1,1,1],
+        [1.7,1,1,1,1,1,1,1,1,1],
+        [1,1,1,"space",1,1,1]
+      ];
+      _kbd.innerHTML = rows.map(r => `<div class="la-kbd-row">${r.map(k => `<div class="la-key ${k === "space" ? "space" : k > 1 ? "wide" : ""}"></div>`).join("")}</div>`).join("");
+      _kbd.dataset.built = "1";
+    }
+    sfx.prop("latch", 0.42);
+    _lapFoleyTimers.push(setTimeout(() => sfx.prop("laptop", 0.88), 160));
+    _lapAnimTimer = setTimeout(finish, 2180);
   }
 
   let _satAnimTimer = null, _satFoleyTimers = [];
@@ -7315,10 +7924,13 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     const c = curC(), cs = curS();
     document.getElementById("accuse-title").textContent = `${c.num}: ${c.title} — Final Verdict`;
     const g = document.getElementById("accuse-grid");
-    g.innerHTML = ["hal","arthur","marge"].map(sid => {
-      const nm = sid === "hal" ? "Hal Miller" : sid === "arthur" ? "Arthur Graves" : "Marge Delaney";
-      return `<button class="accuse-card ${cs.accuse===sid?"selected":""}" data-ac="${sid}" type="button"><img src="${sid==="hal"?ASSETS.portrait_hal:sid==="arthur"?ASSETS.portrait_arthur:ASSETS.portrait_marge}" alt="${nm}"><div class="ab">${nm}</div></button>`;
-    }).join("");
+    const _sids = Object.keys(c.suspects || {});
+    g.innerHTML = _sids.length === 0
+      ? `<div style="grid-column:1/-1;padding:12px;border-radius:8px;border:1px dashed #3b4b41;font-family:var(--mono);font-size:0.72rem;color:var(--muted);text-align:center;">Witness dossiers pending for this case.</div>`
+      : _sids.map(sid => {
+          const nm = c.suspects[sid].name || sid;
+          return `<button class="accuse-card ${cs.accuse===sid?"selected":""}" data-ac="${sid}" type="button"><img src="${sid==="hal"?ASSETS.portrait_hal:sid==="arthur"?ASSETS.portrait_arthur:ASSETS.portrait_marge}" alt="${nm}"><div class="ab">${nm}</div></button>`;
+        }).join("");
     g.querySelectorAll(".accuse-card").forEach(b => b.addEventListener("click", () => { sfx.key(); cs.accuse = b.dataset.ac; save(); openAccuse(); }));
     document.getElementById("acc-fate-lbl").textContent = c.verdict.fateTitle;
     document.getElementById("acc-fate-opts").innerHTML = c.verdict.fates.map(([k,t]) => `<button class="pill-btn ${cs.fate===k?"selected":""}" data-f="${k}" type="button">${t}</button>`).join("");
@@ -7346,9 +7958,9 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     const evCount = cs.clues.length;
     const suspectName = (c.suspects[cs.accuse] && c.suspects[cs.accuse].name) || "no one definitive";
     if (c.id === "stag") {
-      if (key === "true") return `I pulled the county seal on this one at dawn. Hal Miller tried to bury Elena's disappearance under a fake lightning outage and timber hush money — his altered ledger and size-12 clay boots nailed that lie shut. But the warm soot-stained lantern left sitting upright was only half the story. Between the UV claw gouges nine feet up that cedar and the trail-cam frame I'm keeping out of court, something real walked Ridge 4 that night. Elena's alive inside Sub-Hatch #4, and I'm signing this one TRUE — unexplained. (${evCount} clues logged, ${score}/100.)`;
-      if (key === "hoax") return `I filed Case 01 as a staged prank — a left-behind camp lantern, old stories, and panicked elk tracks. Part of me still wants to believe that's all it was, even with ${evCount} pieces of evidence sitting on my desk. If that dead repeater kicks back up at 02:14 AM, I'm going to regret closing this folder as FALSE. (${score}/100.)`;
-      return `Too many threads stayed loose on Ridge 4. I pointed at ${suspectName}, logged ${evCount} clues, and sealed the folder before the county forced me out. My gut says Hal covered something human — and the woods kept the rest. (${score}/100.)`;
+      if (key === "true") return `Search teams found Elena Vance deceased near the upper ridge just past first light. No staged rig, no clean human story left to pin on anyone. Between the UV resin high on the cedar and the CAM-04 timestamp, I'm signing Case 01 TRUE — the Stag-Walker walked Ridge 4. (${evCount} clues logged, ${score}/100.)`;
+      if (key === "hoax") return `Hal Miller's altered ledger and fake lightning outage didn't survive the morning. We exposed the staged cover-up, unbolted Sub-Hatch #4, and pulled Elena Vance out alive. Filed as HOAX — human greed wearing old folklore. (${evCount} clues logged, ${score}/100.)`;
+      return `The ridge went quiet and the trail ran cold. ${evCount} clues logged, and still not enough to hang it on Hal Miller or swear to the Stag-Walker. Case 01 stays unsolved — though nobody in Hollow Pines stopped talking about it. (${score}/100.)`;
     }
     if (c.id === "mire") {
       if (key === "true") return `Dirty hauling slips and Badge #04 cracked Hal wide open — the hunters bolted from his midnight solvent flatbed, not a ghost. Still, the cold 482 nm cyan glow moving dead against a coastal headwind has zero to do with diesel or flares. Rescue crews brought both men home alive, and I'm ruling the anomaly TRUE while the dumping goes to court. (${evCount} clues logged, ${score}/100.)`;
@@ -7434,7 +8046,20 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     });
     score = Math.min(100, Math.round(score));
     cs.score = score;
-    const key = (score >= 75 && cs.accuse === cn.accuse) ? "true" : cs.ent === "hoax" ? "hoax" : "other";
+    let key;
+    if (c.id === "stag") {
+      const _lean = ensureColeLean(cs);
+      if (cs.ent === "real" && cs.fate === "deceased") key = "true";
+      else if (cs.ent === "hoax" && cs.accuse === "hal") key = "hoax";
+      else if (cs.ent === "real" && score >= 55) key = "true";
+      else if (cs.ent === "hoax" && score >= 55) key = "hoax";
+      else if (cs.ent === "inc" || cs.fate === "missing") key = "other";
+      else if (_lean.true > _lean.hoax && _lean.true > _lean.inc && cs.ent !== "hoax") key = "true";
+      else if (_lean.hoax > _lean.true && _lean.hoax > _lean.inc && cs.ent !== "real") key = "hoax";
+      else key = "other";
+    } else {
+      key = (score >= 75 && cs.accuse === cn.accuse) ? "true" : cs.ent === "hoax" ? "hoax" : "other";
+    }
     cs.status = key === "true" ? "true" : "closed"; cs.endingKey = key; cs.mercerSummary = buildMercerSummary(c, cs, key); save();
     // v10.9: Distinct Web Audio closing sting per verdict type
     try {
@@ -7475,7 +8100,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
 
   /* ---------------- WIRE EVENTS ---------------- */
   document.getElementById("exit-scene-btn").addEventListener("click", () => { stopBriefingAudio(); sfx.thud(); showScreen("screen-board"); renderBoard(); });
-  document.getElementById("open-interviews-btn").addEventListener("click", () => { sfx.whoosh(); openRPG("hal"); });
+  document.getElementById("open-interviews-btn").addEventListener("click", () => { sfx.whoosh(); const _c = curC(); const _ks = Object.keys(_c.suspects || {}); openRPG(_ks.length ? ((_c.briefingNpc && _c.suspects[_c.briefingNpc]) ? _c.briefingNpc : _ks[0]) : null); });
   document.getElementById("rpg-back-scene-btn").addEventListener("click", () => { stopBriefingAudio(); sfx.whoosh(); showScreen("screen-explore"); setupExploreScene(); });
   document.getElementById("satchel-btn").addEventListener("click", playSatchelOpenAnimation);
   document.getElementById("satchel-close-btn").addEventListener("click", () => { sfx.rustle(); document.getElementById("satchel-modal").classList.remove("open"); });
