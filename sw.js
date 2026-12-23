@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hollow-pines-v15-26';
+const CACHE_NAME = 'hollow-pines-v15-28';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -42,6 +42,14 @@ const OPTIONAL_ASSETS = [
   './end_c2_true.mp3',
   './end_c1_other.mp3?v=15170',
   './end_c1_collapsed.mp3?v=15210',
+  './vc_c1_hal_boots_r.mp3?v=15280',
+  './vc_c1_hal_disp_r.mp3?v=15280',
+  './vc_c1_hal_uv_r.mp3?v=15280',
+  './vc_c1_hal_press.mp3?v=15280',
+  './vc_c1_hal_soft.mp3?v=15280',
+  './vc_c1_art_uv_r.mp3?v=15280',
+  './vc_c1_art_vid_r.mp3?v=15280',
+  './vc_c1_mar_1998_r.mp3?v=15280',
   './end_c1_hoax.mp3?v=15170',
   './vc_c2_dale_open.mp3?v=15180',
   './vc_c2_nora_open.mp3?v=15180',

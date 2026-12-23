@@ -3132,6 +3132,27 @@
     display: none !important;
     opacity: 0 !important;
   }
+
+  /* === HOLLOW PINES v15.27: INTERACTIVE FORENSIC EVIDENCE BENCH === */
+  .fb-btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 9px; }
+  .fb-btn {
+    flex: 1 1 auto; font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.04em;
+    padding: 8px 9px; border-radius: 7px; cursor: pointer;
+    background: rgba(14,22,18,0.92); border: 1px solid rgba(98,128,110,0.42);
+    color: #dbe8df; transition: border-color 0.16s ease, background 0.16s ease;
+  }
+  .fb-btn:hover { border-color: rgba(240,192,102,0.58); }
+  .fb-btn.done {
+    border-color: rgba(124,196,150,0.68);
+    background: rgba(20,38,28,0.90);
+    color: #dff3e6;
+  }
+  .fb-res {
+    font-size: 0.72rem; line-height: 1.42; color: #d5e2d9;
+    padding: 7px 9px; margin-top: 5px; border-radius: 6px;
+    background: rgba(8,13,10,0.88); border-left: 2px solid rgba(240,192,102,0.52);
+  }
+  .fb-res-lbl { font-family: var(--mono); font-size: 0.64rem; color: #f0cf90; text-transform: uppercase; letter-spacing: 0.04em; }
 </style>
 </head>
 <body>
@@ -3147,7 +3168,7 @@
   <div class="splash-stage" id="splash-stage">
     <canvas id="splash-canvas" width="512" height="512"></canvas>
   </div>
-  <span class="build-badge">BUILD v15.26</span>
+  <span class="build-badge">BUILD v15.28</span>
   <button class="splash-skip" id="splash-skip-btn" type="button">Skip &rarr;</button>
 </div>
 
@@ -3164,7 +3185,7 @@
   <div class="board-wrap">
     <div class="board-header">
       <div>
-        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v15.26</div>
+        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v15.28</div>
         <h1 class="title">HOLLOW PINES</h1>
         <p class="subtitle">
           Investigate seamless 360° panoramic crime scenes, cross-reference archived records on the <strong>Field PC</strong>, scrub found-footage <strong>Video Evidence</strong>, and expose lies across three standalone cryptid cases.
@@ -3185,7 +3206,7 @@
     </div>
 
     <div class="case-grid" id="case-grid"></div>
-    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v15.26</div>
+    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v15.28</div>
   </div>
 </section>
 
@@ -5466,7 +5487,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   function detectLabModule(cid, cl) {
     const txt = ((cid || "") + " " + (cl.name || "") + " " + (cl.desc || "")).toLowerCase();
     if (cl.vid || /tape|reel|cassette|audio|echo|voice|radio|cough|sound|static|hum|recording|splice|mic/.test(txt)) return "audio";
-    if (/cast|track|print|hoof|boot|gouge|claw|antler|stride|mud|impression|tread|mark|scrape/.test(txt)) return "cast";
+    if (["tracks","levee_crate","sawdust"].includes(String(cid || "").toLowerCase())) return "cast";
     if (cl.uv || /swab|rag|kerosene|solvent|resin|sap|drip|fluid|oil|paint|phosphor|ash|chemical|residue|spore|pollen|water|stain|blood|moss/.test(txt)) return "chem";
     return "photo";
   }
@@ -5743,8 +5764,20 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         <div class="pc-readout" id="pc-mod-read">${savedPM ? `Selected comparison: ${(KNOWN_PRINTS.find(x => x.id === savedPM) || {}).name || savedPM}` : "Scroll and select the closest known print or impression match."}</div>
       </div>`;
     } else {
-      modHTML = `<div class="pc-mod-box" style="padding:9px 11px;">
-        <div class="pc-readout" id="pc-mod-read" style="margin:0;">Evidence photo logged cleanly. Review details above and record your finding below.</div>
+      const doneFT = (cs.forensicTests && cs.forensicTests[mId]) ? cs.forensicTests[mId] : {};
+      const ftBtns = [
+        ["fp", "Fingerprints"],
+        ["bio", "Fur / Fiber / Residue"],
+        ["tamper", "Tampering / Tool-Marks"]
+      ].map(([k, lbl]) => `<button type="button" class="fb-btn ${doneFT[k] ? "done" : ""}" data-ft="${k}">${doneFT[k] ? "✓ " : ""}${lbl}</button>`).join("");
+      const ftResults = Object.entries(doneFT).map(([k, txt]) => {
+        const name = k === "fp" ? "Fingerprints" : k === "bio" ? "Fur / Fiber / Residue" : "Tampering / Tool-Marks";
+        return `<div class="fb-res"><span class="fb-res-lbl">${name}:</span> ${txt}</div>`;
+      }).join("");
+      modHTML = `<div class="pc-mod-box">
+        <h5>Forensic Evidence Bench</h5>
+        <div class="fb-btn-row" id="fb-btn-row">${ftBtns}</div>
+        <div id="fb-results-wrap">${ftResults || `<div class="pc-readout" id="pc-mod-read" style="margin:0;">Run any forensic check above to inspect this item closer.</div>`}</div>
       </div>`;
     }
 
@@ -5861,7 +5894,28 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     } else {
       const media = document.getElementById("pc-bay-media");
       if (media) media.addEventListener("click", () => { media.classList.toggle("zoomed"); });
-      userChoice = { inspected: true };
+      if (!cs.forensicTests || typeof cs.forensicTests !== "object") cs.forensicTests = {};
+      if (!cs.forensicTests[mId] || typeof cs.forensicTests[mId] !== "object") cs.forensicTests[mId] = {};
+      const resWrap = document.getElementById("fb-results-wrap");
+      const paintFT = () => {
+        const d = cs.forensicTests[mId];
+        const rows = Object.entries(d).map(([k, txt]) => {
+          const nm = k === "fp" ? "Fingerprints" : k === "bio" ? "Fur / Fiber / Residue" : "Tampering / Tool-Marks";
+          return `<div class="fb-res"><span class="fb-res-lbl">${nm}:</span> ${txt}</div>`;
+        }).join("");
+        if (resWrap) resWrap.innerHTML = rows || `<div class="pc-readout" style="margin:0;">Run any forensic check above to inspect this item closer.</div>`;
+      };
+      container.querySelectorAll(".fb-btn").forEach(fb => fb.addEventListener("click", () => {
+        sfx.pcKey();
+        const k = fb.dataset.ft;
+        const resultTxt = getForensicBenchResult(mId, k);
+        cs.forensicTests[mId][k] = resultTxt;
+        save();
+        fb.classList.add("done");
+        if (!fb.textContent.startsWith("✓ ")) fb.textContent = "✓ " + fb.textContent;
+        paintFT();
+      }));
+      userChoice = { inspected: true, tests: cs.forensicTests[mId] };
     }
 
     // Confirm & log lab finding
@@ -7061,6 +7115,108 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   // v15.21: Multi-layered Case 01 forensic briefs & Clue Tree evaluator (zero slot spoilers)
 
   // v15.24: Known Prints & Impressions Reference Matcher (zero pre-highlighted answers!)
+
+  // v15.27: Interactive Forensic Evidence Bench (Fingerprints / Fur-Fiber-Residue / Tampering)
+  const FORENSIC_BENCH_DATA = {
+    tower: {
+      fp: "Partial smudged palm print on the lower bolted ladder rail; too weathered for ridge ID.",
+      bio: "Dried ridge clay transfer on the bottom three rungs. No hair or fur recovered.",
+      tamper: "Bolts and framing intact; zero pry marks or fresh saw cuts on the ladder."
+    },
+    tent: {
+      fp: "Nothing recovered from weathered canvas weave.",
+      bio: "Two short pale-brown fibers snagged inside the torn flap seam; rain-soaked pine needles along hem.",
+      tamper: "Outer tear is ragged canvas fatigue. Inner tie-down strap shows a clean straight blade cut."
+    },
+    hidden_strap: {
+      fp: "Smudged cotton-glove impression along the strap end; no bare skin ridges.",
+      bio: "Micro-traces of damp clearing clay on the stitched fold. No animal hair.",
+      tamper: "Clean, straight single-pass blade cut — inconsistent with wind or claw tearing."
+    },
+    lantern: {
+      fp: "Two partial thumb prints on the brass handle consistent with normal carrying; oil haze obscures detail.",
+      bio: "Soot buildup inside chimney cap; dry kerosene residue in base tank.",
+      tamper: "Glass chimney unbroken, bail latch intact. Wick lowered cleanly by hand."
+    },
+    trailcam: {
+      fp: "Smudged steel plate — appears wiped with cloth across the front hinge.",
+      bio: "Light rust flakes and damp conifer pitch inside the strap groove.",
+      tamper: "Flat-blade pry gouges right beside the steel latch; hinge pin bent slightly outward."
+    },
+    hidden_sd: {
+      fp: "Partial oily ridge smudge along the matte edge of the cracked casing.",
+      bio: "Greenish battery corrosion salts dusting the plastic seam. No organic fiber.",
+      tamper: "SD card snapped cleanly at mid-body; battery contact tabs deliberately bent outward."
+    },
+    logbook: {
+      fp: "Multiple overlapping station prints across cover margin (routine daily handling).",
+      bio: "Nothing recovered.",
+      tamper: "Double-coat titanium white-out layered over 02:00–02:30 AM entry. Angled pen indentation reads 'Truck at clearing 02:07 AM.'"
+    },
+    locker: {
+      fp: "Distinct partial index print on the inner handle edge (matches routine station access).",
+      bio: "Dried clearing clay flakes settled inside the bottom tray corner.",
+      tamper: "Lock cylinder unforced — door left ajar using a standard station key."
+    },
+    boots: {
+      fp: "Nothing recovered from scuffed leather uppers.",
+      bio: "Wet dark peat-clay packed into sole lugs matching the Fire Tower Clearing path.",
+      tamper: "Normal sole wear; no cuts or staged markings."
+    },
+    radio: {
+      fp: "Single clean fingertip print on the breaker toggle switch face.",
+      bio: "Dry indoor dust across rear vents; zero charred soot or ozone residue.",
+      tamper: "Breaker cleanly depressed to OFF by hand — zero lightning arc pitting or surge burn."
+    },
+    uv_rune: {
+      fp: "Nothing recovered — rough conifer bark holds no ridge detail.",
+      bio: "Fresh viscous pine resin fluorescing faintly violet at 365 nm. One coarse dark guard hair trapped in sap.",
+      tamper: "Parallel vertical gouges cut above normal human shoulder height."
+    },
+    uv_print: {
+      fp: "Oily latent smear across drawer front; lacks clear ridge loops (gloved contact).",
+      bio: "365 nm UV chemical profile matches pine bark resin from Fire Tower Clearing.",
+      tamper: "Drawer face intact; smear deposited by transfer rather than forced entry."
+    },
+    register: {
+      fp: "Routine diner staff prints along corner pages.",
+      bio: "Nothing recovered.",
+      tamper: "Two consecutive midnight delivery lines neatly crossed out with heavier ink."
+    },
+    tackle: {
+      fp: "Wet corroded lid yields no usable ridge prints.",
+      bio: "Brackish bog silt and faint diesel-solvent film along the hinge seam.",
+      tamper: "Latch bent upward slightly as if opened in haste."
+    },
+    padlock: {
+      fp: "Nothing recovered from pitted iron shackle.",
+      bio: "Wet marsh grease residue along the keyhole cylinder.",
+      tamper: "Zero saw or bolt-cutter marks — cylinder turned cleanly with a matching key."
+    },
+    reel: {
+      fp: "Partial print on plastic flange rim.",
+      bio: "Fine magnetic oxide dust dusting the pinch roller.",
+      tamper: "Physical diagonal splice join detected on tape ribbon; leader glued cleanly."
+    },
+    saw: {
+      fp: "Smudged metal clamp bracket beneath saw guard.",
+      bio: "Damp cedar sawdust packed around mounting bolt.",
+      tamper: "Fresh clamp marks and taped speaker wire routed behind the blade housing."
+    },
+    claws: {
+      fp: "Nothing recovered from splintered dry timber.",
+      bio: "No hair or sap recovered inside the grooves.",
+      tamper: "Shallow crosshatched marks showing inconsistent spacing and blunt tool edges."
+    }
+  };
+  function getForensicBenchResult(cid, testKey) {
+    const entry = FORENSIC_BENCH_DATA[cid];
+    if (entry && entry[testKey]) return entry[testKey];
+    if (testKey === "fp") return "No usable ridge prints recovered.";
+    if (testKey === "bio") return "Nothing recovered — ordinary surface dust only.";
+    return "No signs of forced entry or tool tampering.";
+  }
+
   const KNOWN_PRINTS = [
     { id:"elk",     name:"Adult Elk / Stag",                   dim:"9.5 × 11 cm · Stride 95–112 cm",  depth:"Moderate-deep heel", note:"Rounded twin cloven halves; dewclaws show in deep mud.", svg:`<svg viewBox="0 0 48 48" width="38" height="38"><path d="M22 10c-5 2-9 10-8 19 0 5 3 8 6 7 2-1 3-6 2-13zm4 0c5 2 9 10 8 19 0 5-3 8-6 7-2-1-3-6-2-13z" fill="currentColor" opacity="0.88"/></svg>` },
     { id:"deer",    name:"Whitetail Deer",                     dim:"5.5 × 7.5 cm · Stride 70–85 cm",  depth:"Light-moderate",     note:"Narrow heart-shaped twin print; pointed leading tips.", svg:`<svg viewBox="0 0 48 48" width="38" height="38"><path d="M22 14c-3 2-5 8-4 14 0 3 2 5 4 4 1-1 2-4 1-10zm4 0c3 2 5 8 4 14 0 3-2 5-4 4-1-1-2-4-1-10z" fill="currentColor" opacity="0.88"/></svg>` },
@@ -7451,13 +7607,13 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     "No. Lightning knocked the Sector 4 repeater out at eleven sharp. Check the Field PC if you don't believe me.": () => ASSETS.vc_c1_hal_br1,
     "Watch your footing on the clay—and don't waste time poking around that old steel hatch under the tower.": () => ASSETS.vc_hal_01,
     "Make it quick, Cole. Storm fried the radio, hiker walked out south.": () => ASSETS.vc_c1_hal_open,
-    "Because it's rusted shut! Quit fishing for a crooked ranger.": () => ASSETS.vc_hal_02,
-    "...Timber reps lean hard on this office. That's all I'll say.": () => ASSETS.vc_hal_03,
+    "Because it's rusted shut! Quit fishing for a crooked ranger.": () => "./vc_c1_hal_press.mp3?v=15280",
+    "...Timber reps lean hard on this office. That's all I'll say.": () => "./vc_c1_hal_soft.mp3?v=15280",
     "Dammit! Alright—I cut the repeater at 02:06 and whited out the ledger for timber hush money. When I drove up at 02:07, something nine feet tall stood behind her lantern. I bolted!": () => ASSETS.vc_c1_hal_conf,
-    "Fine, those are my boots! I went to run Elena off—until I saw real bone antlers towering above the mist.": () => ASSETS.vc_c1_hal_conf,
+    "Fine, those are my boots! I went to run Elena off—until I saw real bone antlers towering above the mist.": () => "./vc_c1_hal_boots_r.mp3?v=15280",
     "Okay! There wasn't any lightning strike. I pulled the breaker myself at 02:06.": () => ASSETS.vc_c1_hal_boot,
-    "You pulled the dispatch log from the Field PC?! Fine—there was no storm. I killed the breaker myself!": () => ASSETS.vc_c1_hal_boot,
-    "How did you see that on my floor?! That resin got on my gloves when I ran past the cedar trunk at 02:07!": () => ASSETS.vc_c1_hal_conf,
+    "You pulled the dispatch log from the Field PC?! Fine—there was no storm. I killed the breaker myself!": () => "./vc_c1_hal_disp_r.mp3?v=15280",
+    "How did you see that on my floor?! That resin got on my gloves when I ran past the cedar trunk at 02:07!": () => "./vc_c1_hal_uv_r.mp3?v=15280",
     "God almighty... I saw that exact thing standing behind the ferns at 02:07. My truck spun out getting down the ridge.": () => ASSETS.vc_c1_hal_vid,
     "Doesn't tie my badge to anything illegal, Cole.": () => ASSETS.vc_c1_hal_def,
     "Those wire clippings and fresh boot marks near the tower ladder? That's trail maintenance crew work, Cole. Quit bagging every rusted bolt you find out in the pines.": () => "./v112_hal_extra.mp3",
@@ -7468,8 +7624,8 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     "People always blame the man with the old notebooks whenever the woods push back.": () => ASSETS.vc_c1_art_open,
     "I did foolish things to keep surveyors off Ridge 4—just not Tuesday night.": () => ASSETS.vc_art_01,
     "Alright! I left amber gel once and built a cedar decoy in 2018. But Tuesday my rig stayed chained in the trunk!": () => ASSETS.vc_c1_art_conf,
-    "Nine feet up under UV?! Good God—my tallest rig only reaches six! That proves something real walked Ridge 4.": () => ASSETS.vc_c1_art_conf,
-    "Look at the joint ratio on that trail-cam frame... no human rig can stand like that!": () => ASSETS.vc_c1_art_conf,
+    "Nine feet up under UV?! Good God—my tallest rig only reaches six! That proves something real walked Ridge 4.": () => "./vc_c1_art_uv_r.mp3?v=15280",
+    "Look at the joint ratio on that trail-cam frame... no human rig can stand like that!": () => "./vc_c1_art_vid_r.mp3?v=15280",
     "Yes, I sent Hal that warning because 18.9 Hz rolled off the tower before midnight.": () => ASSETS.vc_art_02,
     "Interesting curio, Detective, but it proves nothing against me.": () => ASSETS.vc_art_03,
 
@@ -7477,7 +7633,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     "Ask your questions and let me wipe the counter, Cole.": () => ASSETS.vc_mar_01,
     "...I just gave Elena the one steel door up there that bolts from the inside.": () => ASSETS.vc_mar_02,
     "Fine—I gave Elena Thomas's 1998 brass key to Sub-Hatch #4 at 00:45 AM. She might still be sheltered inside!": () => ASSETS.vc_c1_mar_conf,
-    "You dug up the '98 Gazette... yes, I kept Thomas's duplicate key behind the register and slipped it to Elena.": () => ASSETS.vc_c1_mar_conf,
+    "You dug up the '98 Gazette... yes, I kept Thomas's duplicate key behind the register and slipped it to Elena.": () => "./vc_c1_mar_1998_r.mp3?v=15280",
     "Doesn't look like anything from my diner, Detective.": () => ASSETS.vc_mar_03,
 
     // ===== CASE 02: MIRE-LANTERN — MARGE DELANEY (Kore) =====
