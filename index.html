@@ -2969,7 +2969,7 @@
   <div class="splash-stage" id="splash-stage">
     <canvas id="splash-canvas" width="512" height="512"></canvas>
   </div>
-  <span class="build-badge">BUILD v15.17</span>
+  <span class="build-badge">BUILD v15.19</span>
   <button class="splash-skip" id="splash-skip-btn" type="button">Skip &rarr;</button>
 </div>
 
@@ -2986,7 +2986,7 @@
   <div class="board-wrap">
     <div class="board-header">
       <div>
-        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v15.17</div>
+        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v15.19</div>
         <h1 class="title">HOLLOW PINES</h1>
         <p class="subtitle">
           Investigate seamless 360° panoramic crime scenes, cross-reference archived records on the <strong>Field PC</strong>, scrub found-footage <strong>Video Evidence</strong>, and expose lies across three standalone cryptid cases.
@@ -3007,7 +3007,7 @@
     </div>
 
     <div class="case-grid" id="case-grid"></div>
-    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v15.17</div>
+    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v15.19</div>
   </div>
 </section>
 
@@ -4116,13 +4116,56 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         oil:     { scene:"boathouse",spot:"oil",      kind:"herring", emf:0.1,  mic:0.1, name:"Hanging Lit Oil Lantern", desc:"A metal hurricane lantern hanging from the boathouse rafters, burning with a steady warm amber flame—distinctly warmer than the pale cyan glow seen over the bog." }
       },
       suspects:{
+        dale:{
+          name:"Dale Boone", role:"County Waterways Foreman", initials:"DB",
+          opening:"You're wasting boots out on that peat, Detective. County keeps South Gate locked after ten for a reason. Whatever lights those hunters chased weren't my concern.",
+          ask:[
+            { label:"[PRESS] Then explain the midnight flatbed past South Gate.", tone:"press", reply:"Contract crews move gear at night sometimes. Doesn't tie my lock key to two missing hunters." },
+            { label:"[SYMPATHETIC] Long shift keeping the levee clear?", tone:"soft", reply:"Twenty years of black water and broken pumps. Keep digging and you won't like what floats up." }
+          ],
+          reactions:{
+            register:{ win:true, reply:"Alright—I logged the barrels out after midnight! They paid me to keep the gate unlocked. I swear I never saw those pale blue lights move upwind!" },
+            pc_lead_gate:{ win:true, reply:"Sensor Log #04... damn it, fine. I opened South Gate myself. The hunters saw my flatbed and ran straight into the flooded blind." },
+            vid_mire:{ win:true, reply:"I don't own any lights that drift dead against a coastal headwind, Cole. That isn't mine." },
+            default:{ win:false, reply:"That doesn't pin a thing on my levee crew, Detective." }
+          },
+          cutscene:{ img:ASSETS.scene_bog, kicker:"ALIBI BROKEN // DALE BOONE", text:"Dale's South Gate log confirms the midnight dumping run—yet the cold cyan spheres remain unexplained." }
+        },
+        nora:{
+          name:"Nora Vega", role:"Diner Night Cook", initials:"NV",
+          opening:"Their pickup's been cold outside my window since sunrise. Nobody crosses Blackmarsh chasing swamp gas, Cole—and nobody hauls steel drums past South Gate at one fifteen A.M. unless they're hiding something.",
+          ask:[
+            { label:"[PRESS] Did you recognize the driver of that flatbed?", tone:"press", reply:"Mud-caked county plates, high beams killed before the curve. Same truck that buys coffee from Dale on Tuesdays." },
+            { label:"[SYMPATHETIC] You knew the hunters well?", tone:"soft", reply:"My brother's boots are still sitting in the bed of that truck. Just bring him back alive." }
+          ],
+          reactions:{
+            tackle:{ win:true, reply:"That's his tackle box! He dropped it running back from the dock—he wasn't chasing swamp gas, he was running from the flatbed." },
+            lights:{ win:true, reply:"I watched three cold blue orbs drift right past my neon sign with zero sound. That ain't road flares." },
+            default:{ win:false, reply:"Doesn't tell me where my brother ended up, Cole." }
+          },
+          cutscene:{ img:ASSETS.scene_diner, kicker:"WITNESS STATEMENT // NORA VEGA", text:"Nora places the flatbed at 01:15 AM—right before the cold cyan lights swept over the boardwalk." }
+        },
+        owen:{
+          name:"Owen Pike", role:"Dock Mechanic & Bait Shop", initials:"OP",
+          opening:"Don't point that badge at my bait dock. I pulled the winch cable tight after dark—and when that pale blue glow floated straight into a twenty-knot headwind, I locked the boathouse and didn't look back.",
+          ask:[
+            { label:"[PRESS] Who cut the chain on the boardwalk gate?", tone:"press", reply:"Nobody cut it—someone had the county cylinder key. You want names, check who keeps the levee log." },
+            { label:"[SYMPATHETIC] Sounded like a bad night on the water.", tone:"soft", reply:"Water went dead flat when those orbs passed over. Not a single frog singing for twenty minutes." }
+          ],
+          reactions:{
+            uv_sap:{ win:true, reply:"482 nanometers under UV... zero diesel, zero kerosene. Whatever left that sheen on my pilings wasn't human dumping." },
+            uv_hand:{ win:true, reply:"That cyan residue matches the railing I locked at midnight. Somebody—or something—came right up out of the peat." },
+            default:{ win:false, reply:"Just old rust and wet timber on that one, Detective." }
+          },
+          cutscene:{ img:ASSETS.scene_boathouse, kicker:"DOCK REPORT // OWEN PIKE", text:"Owen's testimony confirms an unlocked county gate—and an unmistakable 482 nm cold glow." }
+        }
       },
       verdict:{
         fateTitle:"2. Why did the hunters vanish?",
         fates:[["blind","Hid past South Gate after spotting Hal's barrels"],["drunk","Lost in ordinary fog"],["fled","Left town voluntarily"]],
         entTitle:"3. What is the Mire-Lantern?",
         ents:[["both","Both — Dumping/flares AND real cold lights"],["hoax","Hoax — Flares and swamp gas only"],["real","Real — Ancient bog phenomenon only"]],
-        canon:{ accuse:"marge", fate:"blind", ent:"both", bestEvidence:["register","tackle","lights","uv_sap","uv_hand","hallway","vid_mire","pc_lead_gate"], herrings:["boat","oil"] },
+        canon:{ accuse:"dale", fate:"blind", ent:"both", bestEvidence:["register","tackle","lights","uv_sap","uv_hand","hallway","vid_mire","pc_lead_gate"], herrings:["boat","oil"] },
         endings:{
           true:{ img:ASSETS.scene_bog, kicker:"TRUE VERDICT // CASE 02", title:"Cold Light Over Peat", audio:"./end_c2_true.mp3", text:"Your manifest nails Hal for illegal dumping, leading rescue crews past South Gate to pull both hunters alive from a flooded blind. Inside your satchel, one vial glows faintly cyan." },
           hoax:{ img:ASSETS.scene_boathouse, kicker:"CLOSED (HOAX) // CASE 02", title:"Marsh Gas & Rust", audio:"./end_c2_hoax.mp3", text:"You file Case 02 as swamp gas—until three silent blue lanterns drift past the locked gate next fogless night." },
@@ -4192,13 +4235,55 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         claws:    { scene:"bridge", spot:"claws",    kind:"herring", emf:0.2, mic:0.1, name:"Crosshatched Wall Timber Gouges", desc:"Deep criss-crossing diagonal gouges etched straight into the weathered gray interior plank wall. Darkened wood inside the grooves suggests age, though their pattern remains unusually deliberate." }
       },
       suspects:{
+        earl:{
+          name:"Earl Callahan", role:"Retired Night Watchman", initials:"EC",
+          opening:"Worked that mill thirty years before the boilers went cold. There's a rule on Cedar Creek older than both of us, Detective—you hear someone call your dead brother's voice from the bridge mouth, you never answer twice.",
+          ask:[
+            { label:"[PRESS] You think someone's playing a speaker trick out there?", tone:"press", reply:"Kids strung speakers before. They don't match the pause between breaths from nineteen seventy-six." },
+            { label:"[SYMPATHETIC] You still hear it from your porch?", tone:"soft", reply:"Every time the creek rises past the bridge piers. You keep your window latched and wait for morning." }
+          ],
+          reactions:{
+            pc_lead_1976:{ win:true, reply:"Seventeen seconds exact. That's the same gap logged the night my partner walked onto the bridge and never answered roll call." },
+            mouth:{ win:true, reply:"If you caught that tremor from the covered bridge mouth, stop listening to it after dark." },
+            default:{ win:false, reply:"Doesn't explain the second voice, Detective." }
+          },
+          cutscene:{ img:ASSETS.scene_bridge, kicker:"WATCHMAN LOG // EARL CALLAHAN", text:"Earl ties the 01:40 AM echo directly to the 1976 Cedar Creek mimic incident." }
+        },
+        clara:{
+          name:"Clara Hayes", role:"County Archivist", initials:"CH",
+          opening:"I cataloged the nineteen seventy-six county tapes myself. Same seventeen-second gap, same echo rolling off the creek water. That Bluetooth speaker upstairs is a cheap trick—it's what answered back that scares me.",
+          ask:[
+            { label:"[PRESS] Could the tape itself be spliced or faked?", tone:"press", reply:"Magnetic oxide doesn't lie, Cole. The analog reel matches the live mill CCTV timestamp down to the frame." },
+            { label:"[SYMPATHETIC] Must be hard digging through those old files.", tone:"soft", reply:"Everyone wanted 1976 buried in a cardboard box. Somebody forgot the creek never forgets." }
+          ],
+          reactions:{
+            reel:{ win:true, reply:"Listen right at the end of the tape—that low cough wasn't on the Bluetooth loop. It answered from the fog." },
+            uv_sym:{ win:true, reply:"Those pale UV markings on the archive beam match the old watchman warnings from '76." },
+            default:{ win:false, reply:"Interesting piece, but the archive doesn't tie it to the bridge echo." }
+          },
+          cutscene:{ img:ASSETS.scene_archive, kicker:"ARCHIVE MATCH // CLARA HAYES", text:"Clara's 1976 reel confirms the seventeen-second acoustic delay wasn't digital." }
+        },
+        rick:{
+          name:"Rick Malone", role:"Timber Mill Foreman", initials:"RM",
+          opening:"Look, copper thieves tore up half my breaker conduit last fall. Maybe somebody strung a speaker to spook 'em off—fine. Just tell me how a dead radio reel knew my uncle's cough at one forty in the morning.",
+          ask:[
+            { label:"[PRESS] Did you clamp that speaker behind the mill saw?", tone:"press", reply:"Alright, maybe I rigged an old Bluetooth unit to keep scrappers out! I just didn't record my dead uncle!" },
+            { label:"[SYMPATHETIC] Tough trying to guard an empty mill alone.", tone:"soft", reply:"Nobody wants the night shift on Cedar Creek anymore—not since the watchmen quit last month." }
+          ],
+          reactions:{
+            saw:{ win:true, reply:"Fine! That's my speaker mount behind the saw. I pulled the breaker and looped static to scare thieves off—I swear that second voice wasn't mine." },
+            vid_caller:{ win:true, reply:"Look at the waveform spike... my speaker died at 01:40:12. What answered seventeen seconds later wasn't coming from my wiring." },
+            default:{ win:false, reply:"Doesn't tie to my crew's padlock, Cole." }
+          },
+          cutscene:{ img:ASSETS.scene_mill, kicker:"ALIBI BROKEN // RICK MALONE", text:"Rick admits to the Bluetooth deterrent prank—leaving the second voice from the bridge unexplained." }
+        }
       },
       verdict:{
         fateTitle:"2. What scared the watchmen off?",
         fates:[["both","Hal's speaker prank answered by a real mimic"],["thieves","Scrap thieves only"],["wind","Wind in the rafters"]],
         entTitle:"3. What is the Pale Caller?",
         ents:[["both","Both — Speaker trick AND older mimic entity"],["hoax","Hoax — Bluetooth speaker only"],["real","Real — Ancient mimic in the pines"]],
-        canon:{ accuse:"arthur", fate:"both", ent:"both", bestEvidence:["saw","sawdust","boards","mouth","uv_dust","uv_sym","reel","corkboard","vid_caller","pc_lead_1976"], herrings:["chute","claws"] },
+        canon:{ accuse:"rick", fate:"both", ent:"both", bestEvidence:["saw","sawdust","boards","mouth","uv_dust","uv_sym","reel","corkboard","vid_caller","pc_lead_1976"], herrings:["chute","claws"] },
         endings:{
           true:{ img:ASSETS.scene_bridge, kicker:"TRUE VERDICT // CASE 03", title:"Two Voices in the Cedar", audio:"./end_c3_true.mp3", text:"You shut down Hal's speaker prank and secure the bridge. Yet replaying the filtered 01:40 tape in your cruiser later, a faint whisper speaks your own name from the far end of the reel." },
           hoax:{ img:ASSETS.scene_mill, kicker:"CLOSED (HOAX) // CASE 03", title:"Just Dead Air", audio:"./end_c3_hoax.mp3", text:"Case 03 closes as a deterrent prank—yet nobody in Hollow Pines crosses Cedar Creek after dusk." },
@@ -6846,18 +6931,31 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     pips.innerHTML = [0,1,2].map(i => `<span class="comp-pip ${i >= val ? "lost" : ""}"></span>`).join("");
   }
   function isInterviewUnlocked(c, cs, sid) {
-    if (!c || c.id !== "stag") return true;
-    if (sid === "hal") return true;
+    if (!c) return true;
     const cl = Array.isArray(cs.clues) ? cs.clues : [];
-    if (sid === "arthur") return cl.length >= 2 || ["lantern","uv_rune","locker","vid_stag","tracks"].some(k => cl.includes(k));
-    if (sid === "marge")  return cl.length >= 4 || ["tower","pc_lead_1998","hidden_sd","logbook"].some(k => cl.includes(k));
+    if (c.id === "stag") {
+      if (sid === "hal") return true;
+      if (sid === "arthur") return cl.length >= 2 || ["lantern","uv_rune","locker","vid_stag","tracks"].some(k => cl.includes(k));
+      if (sid === "marge")  return cl.length >= 4 || ["tower","pc_lead_1998","hidden_sd","logbook"].some(k => cl.includes(k));
+    }
+    if (c.id === "mire") {
+      if (sid === "dale") return true;
+      if (sid === "nora") return cl.length >= 2;
+      if (sid === "owen") return cl.length >= 4;
+    }
+    if (c.id === "caller") {
+      if (sid === "earl") return true;
+      if (sid === "clara") return cl.length >= 2;
+      if (sid === "rick") return cl.length >= 4;
+    }
     return true;
   }
   function checkNewInterviewUnlocks() {
     const c = curC(), cs = curS();
-    if (!c || c.id !== "stag") return;
-    if (!cs.unlockedInterviews) cs.unlockedInterviews = { hal: true };
-    ["arthur","marge"].forEach(sid => {
+    if (!c || !c.suspects) return;
+    if (!cs.unlockedInterviews) cs.unlockedInterviews = {};
+    Object.keys(c.suspects).forEach((sid, idx) => {
+      if (idx === 0) { cs.unlockedInterviews[sid] = true; return; }
       if (!cs.unlockedInterviews[sid] && isInterviewUnlocked(c, cs, sid)) {
         cs.unlockedInterviews[sid] = true;
         save();
@@ -6894,6 +6992,25 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     const leanTxt = getColeLeanLabel(cs);
     pill.textContent = cracked ? `ALIBI BROKEN · ${leanTxt}` : leanTxt;
   }
+  
+  function makeNoirMonogramDataURI(initials) {
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'>` +
+      `<defs><radialGradient id='g' cx='50%' cy='42%' r='62%'><stop offset='0%' stop-color='#202c25'/><stop offset='100%' stop-color='#090d0b'/></radialGradient></defs>` +
+      `<rect width='240' height='240' fill='url(#g)'/>` +
+      `<rect x='14' y='14' width='212' height='212' rx='8' fill='none' stroke='rgba(233,193,115,0.28)' stroke-width='1.5'/>` +
+      `<text x='120' y='134' text-anchor='middle' font-family='ui-monospace, monospace' font-size='64' font-weight='700' letter-spacing='6' fill='rgba(240,214,158,0.82)'>${initials}</text>` +
+      `</svg>`;
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+  function getSuspectPortrait(c, sid) {
+    if (sid === "hal") return ASSETS.portrait_hal;
+    if (sid === "arthur") return ASSETS.portrait_arthur;
+    if (sid === "marge") return ASSETS.portrait_marge;
+    const s = c && c.suspects && c.suspects[sid];
+    const init = (s && s.initials) ? s.initials : String(sid || "??").slice(0, 2).toUpperCase();
+    return makeNoirMonogramDataURI(init);
+  }
+
   function renderSwitchBar() {
     const sw = document.getElementById("rpg-switch");
     if (state.rpgMode === "briefing") { sw.innerHTML = ""; return; }
@@ -6902,8 +7019,8 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     if (caseSuspectIds.length === 0) { sw.innerHTML = ""; return; }
     sw.innerHTML = caseSuspectIds.map(sid => {
       const unlocked = isInterviewUnlocked(c, cs, sid);
-      const nm = sid === "hal" ? "Hal" : sid === "arthur" ? "Arthur" : "Marge";
-      const img = sid === "hal" ? ASSETS.portrait_hal : sid === "arthur" ? ASSETS.portrait_arthur : ASSETS.portrait_marge;
+      const nm = (c.suspects[sid] && c.suspects[sid].name ? c.suspects[sid].name.split(" ")[0] : sid);
+      const img = getSuspectPortrait(c, sid);
       return `<button class="suspect-chip ${state.npcId===sid?"active":""} ${cs.cracked.includes(sid)?"cracked":""} ${unlocked?"":"is-locked"}" data-sid="${sid}" data-locked="${unlocked?"0":"1"}" type="button" style="${unlocked?"":"opacity:0.48;filter:grayscale(0.9);"}"><img src="${img}" alt="${unlocked?nm:"Locked"}">${unlocked ? nm : "🔒 Locked"}</button>`;
     }).join("");
     sw.querySelectorAll(".suspect-chip").forEach(b => b.addEventListener("click", () => {
@@ -6919,6 +7036,46 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
 
   /* ---------------- CHARACTER VOICE ENGINE (100% REAL STUDIO MP3 AUDIO — ZERO ROBOT VOICE) ---------------- */
   const STUDIO_LINE_CLIPS = {
+    // ===== CASE 02: MIRE-LANTERN — NEW CAST (DALE, NORA, OWEN) =====
+    "You're wasting boots out on that peat, Detective. County keeps South Gate locked after ten for a reason. Whatever lights those hunters chased weren't my concern.": () => "./vc_c2_dale_open.mp3?v=15180",
+    "Their pickup's been cold outside my window since sunrise. Nobody crosses Blackmarsh chasing swamp gas, Cole—and nobody hauls steel drums past South Gate at one fifteen A.M. unless they're hiding something.": () => "./vc_c2_nora_open.mp3?v=15180",
+    "Don't point that badge at my bait dock. I pulled the winch cable tight after dark—and when that pale blue glow floated straight into a twenty-knot headwind, I locked the boathouse and didn't look back.": () => "./vc_c2_owen_open.mp3?v=15180",
+    // ===== CASE 03: PALE CALLER — NEW CAST (EARL, CLARA, RICK) =====
+    "Worked that mill thirty years before the boilers went cold. There's a rule on Cedar Creek older than both of us, Detective—you hear someone call your dead brother's voice from the bridge mouth, you never answer twice.": () => "./vc_c3_earl_open.mp3?v=15180",
+    "I cataloged the nineteen seventy-six county tapes myself. Same seventeen-second gap, same echo rolling off the creek water. That Bluetooth speaker upstairs is a cheap trick—it's what answered back that scares me.": () => "./vc_c3_clara_open.mp3?v=15180",
+    "Look, copper thieves tore up half my breaker conduit last fall. Maybe somebody strung a speaker to spook 'em off—fine. Just tell me how a dead radio reel knew my uncle's cough at one forty in the morning.": () => "./vc_c3_rick_open.mp3?v=15180",
+    // ===== CASE 02 & 03 FULL VOICED FOLLOW-UPS & CONFESSIONS (v15.19) =====
+    "Contract crews move gear at night sometimes. Doesn't tie my lock key to two missing hunters.": () => "./vc_c2_dale_press.mp3?v=15190",
+    "Twenty years of black water and broken pumps. Keep digging and you won't like what floats up.": () => "./vc_c2_dale_soft.mp3?v=15190",
+    "Alright—I logged the barrels out after midnight! They paid me to keep the gate unlocked. I swear I never saw those pale blue lights move upwind!": () => "./vc_c2_dale_register.mp3?v=15190",
+    "Sensor Log #04... damn it, fine. I opened South Gate myself. The hunters saw my flatbed and ran straight into the flooded blind.": () => "./vc_c2_dale_gate.mp3?v=15190",
+    "I don't own any lights that drift dead against a coastal headwind, Cole. That isn't mine.": () => "./vc_c2_dale_vid.mp3?v=15190",
+    "That doesn't pin a thing on my levee crew, Detective.": () => "./vc_c2_dale_def.mp3?v=15190",
+    "Mud-caked county plates, high beams killed before the curve. Same truck that buys coffee from Dale on Tuesdays.": () => "./vc_c2_nora_press.mp3?v=15190",
+    "My brother's boots are still sitting in the bed of that truck. Just bring him back alive.": () => "./vc_c2_nora_soft.mp3?v=15190",
+    "That's his tackle box! He dropped it running back from the dock—he wasn't chasing swamp gas, he was running from the flatbed.": () => "./vc_c2_nora_tackle.mp3?v=15190",
+    "I watched three cold blue orbs drift right past my neon sign with zero sound. That ain't road flares.": () => "./vc_c2_nora_lights.mp3?v=15190",
+    "Doesn't tell me where my brother ended up, Cole.": () => "./vc_c2_nora_def.mp3?v=15190",
+    "Nobody cut it—someone had the county cylinder key. You want names, check who keeps the levee log.": () => "./vc_c2_owen_press.mp3?v=15190",
+    "Water went dead flat when those orbs passed over. Not a single frog singing for twenty minutes.": () => "./vc_c2_owen_soft.mp3?v=15190",
+    "482 nanometers under UV... zero diesel, zero kerosene. Whatever left that sheen on my pilings wasn't human dumping.": () => "./vc_c2_owen_uvsap.mp3?v=15190",
+    "That cyan residue matches the railing I locked at midnight. Somebody—or something—came right up out of the peat.": () => "./vc_c2_owen_uvhand.mp3?v=15190",
+    "Just old rust and wet timber on that one, Detective.": () => "./vc_c2_owen_def.mp3?v=15190",
+    "Kids strung speakers before. They don't match the pause between breaths from nineteen seventy-six.": () => "./vc_c3_earl_press.mp3?v=15190",
+    "Every time the creek rises past the bridge piers. You keep your window latched and wait for morning.": () => "./vc_c3_earl_soft.mp3?v=15190",
+    "Seventeen seconds exact. That's the same gap logged the night my partner walked onto the bridge and never answered roll call.": () => "./vc_c3_earl_1976.mp3?v=15190",
+    "If you caught that tremor from the covered bridge mouth, stop listening to it after dark.": () => "./vc_c3_earl_mouth.mp3?v=15190",
+    "Doesn't explain the second voice, Detective.": () => "./vc_c3_earl_def.mp3?v=15190",
+    "Magnetic oxide doesn't lie, Cole. The analog reel matches the live mill CCTV timestamp down to the frame.": () => "./vc_c3_clara_press.mp3?v=15190",
+    "Everyone wanted 1976 buried in a cardboard box. Somebody forgot the creek never forgets.": () => "./vc_c3_clara_soft.mp3?v=15190",
+    "Listen right at the end of the tape—that low cough wasn't on the Bluetooth loop. It answered from the fog.": () => "./vc_c3_clara_reel.mp3?v=15190",
+    "Those pale UV markings on the archive beam match the old watchman warnings from '76.": () => "./vc_c3_clara_uvsym.mp3?v=15190",
+    "Interesting piece, but the archive doesn't tie it to the bridge echo.": () => "./vc_c3_clara_def.mp3?v=15190",
+    "Alright, maybe I rigged an old Bluetooth unit to keep scrappers out! I just didn't record my dead uncle!": () => "./vc_c3_rick_press.mp3?v=15190",
+    "Nobody wants the night shift on Cedar Creek anymore—not since the watchmen quit last month.": () => "./vc_c3_rick_soft.mp3?v=15190",
+    "Fine! That's my speaker mount behind the saw. I pulled the breaker and looped static to scare thieves off—I swear that second voice wasn't mine.": () => "./vc_c3_rick_saw.mp3?v=15190",
+    "Look at the waveform spike... my speaker died at 01:40:12. What answered seventeen seconds later wasn't coming from my wiring.": () => "./vc_c3_rick_vid.mp3?v=15190",
+    "Doesn't tie to my crew's padlock, Cole.": () => "./vc_c3_rick_def.mp3?v=15190",
     // ===== CASE 01: STAG-WALKER — HAL MILLER (Orus) =====
     "Torn tent, warm lantern, hoof marks in the mud. Probably a startled bull elk.": () => ASSETS.vc_c1_hal_br0,
     "No. Lightning knocked the Sector 4 repeater out at eleven sharp. Check the Field PC if you don't believe me.": () => ASSETS.vc_c1_hal_br1,
@@ -7288,7 +7445,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     document.getElementById("rpg-bg").src = bg.img;
     document.getElementById("rpg-loc-badge").textContent = `${c.num} // INTERVIEW // ${bg.name.split(" ")[0].toUpperCase()}`;
     document.getElementById("rpg-cole-img").src = ASSETS.portrait_cole;
-    document.getElementById("rpg-npc-img").src = npcId === "hal" ? ASSETS.portrait_hal : npcId === "arthur" ? ASSETS.portrait_arthur : ASSETS.portrait_marge;
+    document.getElementById("rpg-npc-img").src = getSuspectPortrait(c, npcId);
     document.getElementById("rpg-status-pill").textContent = cs.cracked.includes(npcId) ? "ALIBI BROKEN" : "";
     stopBriefingAudio();
     document.getElementById("br-replay-btn").style.display = "none";
@@ -7929,7 +8086,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
       ? `<div style="grid-column:1/-1;padding:12px;border-radius:8px;border:1px dashed #3b4b41;font-family:var(--mono);font-size:0.72rem;color:var(--muted);text-align:center;">Witness dossiers pending for this case.</div>`
       : _sids.map(sid => {
           const nm = c.suspects[sid].name || sid;
-          return `<button class="accuse-card ${cs.accuse===sid?"selected":""}" data-ac="${sid}" type="button"><img src="${sid==="hal"?ASSETS.portrait_hal:sid==="arthur"?ASSETS.portrait_arthur:ASSETS.portrait_marge}" alt="${nm}"><div class="ab">${nm}</div></button>`;
+          return `<button class="accuse-card ${cs.accuse===sid?"selected":""}" data-ac="${sid}" type="button"><img src="${getSuspectPortrait(c, sid)}" alt="${nm}"><div class="ab">${nm}</div></button>`;
         }).join("");
     g.querySelectorAll(".accuse-card").forEach(b => b.addEventListener("click", () => { sfx.key(); cs.accuse = b.dataset.ac; save(); openAccuse(); }));
     document.getElementById("acc-fate-lbl").textContent = c.verdict.fateTitle;
