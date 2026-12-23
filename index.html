@@ -3001,6 +3001,87 @@
     100% { opacity: 0; transform: scale(1.45); }
   }
   #pano-viewport.tool-camera { cursor: crosshair; }
+
+  .iobs-use-btn {
+    background: rgba(208,162,78,0.18) !important;
+    border-color: rgba(240,192,102,0.68) !important;
+    color: #f6e0b0 !important;
+    font-weight: 600;
+    padding: 8px 11px !important;
+    min-height: 34px;
+    transition: background 0.16s ease, transform 0.12s ease;
+  }
+  .iobs-use-btn:active { transform: scale(0.96); background: rgba(208,162,78,0.32) !important; }
+  #inscene-obs-card.nudge { animation: iobsNudge 0.28s ease; }
+  @keyframes iobsNudge {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    25% { transform: translateX(-52%) translateY(0); }
+    75% { transform: translateX(-48%) translateY(0); }
+  }
+
+  /* === HOLLOW PINES v15.24: KNOWN PRINTS & IMPRESSIONS MATCHER === */
+  .pm-list {
+    display: flex; flex-direction: column; gap: 7px;
+    max-height: 250px; overflow-y: auto; padding-right: 4px;
+    margin: 6px 0 8px;
+  }
+  .pm-card {
+    display: flex; align-items: center; gap: 11px; width: 100%;
+    text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer;
+    background: rgba(12,18,15,0.88); border: 1px solid rgba(90,118,100,0.34);
+    color: #d6e4da; transition: border-color 0.16s ease, background 0.16s ease;
+  }
+  .pm-card:hover { border-color: rgba(240,192,102,0.52); }
+  .pm-card.selected {
+    border-color: rgba(240,192,102,0.88);
+    background: rgba(34,29,18,0.86);
+    box-shadow: inset 0 0 0 1px rgba(240,192,102,0.32);
+  }
+  .pm-sil {
+    flex-shrink: 0; width: 46px; height: 46px; border-radius: 6px;
+    background: rgba(6,10,8,0.9); border: 1px solid rgba(110,138,118,0.28);
+    display: flex; align-items: center; justify-content: center;
+    color: #e2e8e2;
+  }
+  .pm-info { min-width: 0; }
+  .pm-name { font-size: 0.78rem; font-weight: 600; color: #eef3ee; }
+  .pm-dim { font-family: var(--mono); font-size: 0.62rem; color: #b9c8bc; margin-top: 1px; }
+  .pm-note { font-size: 0.68rem; color: #96aa9c; line-height: 1.3; margin-top: 2px; }
+
+  /* === HOLLOW PINES v15.25: ZERO GLOWING BALLS / ZERO VISUAL CUES ON CLUES === */
+  .pano-spot .spot-fx-flash,
+  .pano-spot .spot-fx-emf,
+  .pano-spot .spot-fx-mic,
+  .pano-spot .mic-ring,
+  .pano-spot .spot-fx-reticle,
+  .pano-spot .prop-glint,
+  .pano-spot .spot-dot,
+  .pano-spot .spot-ping,
+  .pano-spot .spot-glow,
+  .pano-spot::before,
+  .pano-spot::after {
+    display: none !important;
+    opacity: 0 !important;
+    box-shadow: none !important;
+    background: none !important;
+    animation: none !important;
+    pointer-events: none !important;
+  }
+  .pano-spot,
+  .pano-spot:hover,
+  .pano-spot:active,
+  .pano-spot:focus,
+  .pano-spot.near-tool,
+  .pano-spot.is-physical.near-tool,
+  .pano-spot.is-emf.near-tool,
+  .pano-spot.is-mic.near-tool,
+  .pano-spot.is-subtle.near-tool,
+  .pano-spot.prop-opened {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
 </style>
 </head>
 <body>
@@ -3016,7 +3097,7 @@
   <div class="splash-stage" id="splash-stage">
     <canvas id="splash-canvas" width="512" height="512"></canvas>
   </div>
-  <span class="build-badge">BUILD v15.21</span>
+  <span class="build-badge">BUILD v15.25</span>
   <button class="splash-skip" id="splash-skip-btn" type="button">Skip &rarr;</button>
 </div>
 
@@ -3033,7 +3114,7 @@
   <div class="board-wrap">
     <div class="board-header">
       <div>
-        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v15.21</div>
+        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v15.25</div>
         <h1 class="title">HOLLOW PINES</h1>
         <p class="subtitle">
           Investigate seamless 360° panoramic crime scenes, cross-reference archived records on the <strong>Field PC</strong>, scrub found-footage <strong>Video Evidence</strong>, and expose lies across three standalone cryptid cases.
@@ -3054,7 +3135,7 @@
     </div>
 
     <div class="case-grid" id="case-grid"></div>
-    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v15.21</div>
+    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v15.25</div>
   </div>
 </section>
 
@@ -3448,7 +3529,7 @@
 <div id="tool-fx-overlay" aria-hidden="true"></div>
 <div id="inscene-obs-card" role="status" aria-live="polite">
   <div class="iobs-text" id="iobs-text"></div>
-  <button type="button" class="iobs-btn" id="iobs-out-btn">Zoom Out</button>
+  <button type="button" class="iobs-btn iobs-use-btn" id="iobs-use-btn">Use Tool</button>
 </div>
 <div id="zone-inspect-overlay">
   <div class="zi-head">
@@ -3705,7 +3786,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
       id:"clearing", name:"Fire Tower Clearing", img:ASSETS.scene_clearing,
       spots:[
         { id:"uv_rune",              x:3,  y:36, w:6,  h:20, label:"Pine Trunk Gouges & UV Resin", uvOnly:true },
-        { id:"tent",                 x:9,  y:58, w:23, h:25, label:"Collapsed Shredded Tent" },
+        { id:"tent",                 x:9,  y:58, w:23, h:25, label:"Torn Canvas A-Frame Tent" },
         { id:"lantern",              x:20, y:84, w:9,  h:12, label:"Tipped Unlit Camp Lantern" },
         { id:"clearing_bark_fiber",  x:26, y:26, w:5,  h:9,  label:"Coarse Fiber on Pine Bark" },
         { id:"clearing_mud_boot",    x:34, y:74, w:8,  h:10, label:"Faint Boot Heel Print" },
@@ -5222,7 +5303,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         const req = cl.uv ? "uv" : (cl.reqTool || null);
         if (req && state.tool !== req) {
           sfx.key();
-          document.getElementById("zi-note").textContent = "Nothing stands out right now.";
+          document.getElementById("zi-note").textContent = "Ordinary surface detail.";
           return;
         }
         const isNew = !cs.clues.includes(cid);
@@ -5253,7 +5334,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     const spent = Date.now() - _zoneEnteredAt;
     const now = Date.now();
     // Pull-out jumpscare on exit (~32% chance if interacted or >=3s spent, 22s cooldown, respects Scares toggle)
-    if (state.scaresOn !== false && spent >= 800 && (now - _lastPullScareAt > 55000) && Math.random() < 0.14 && window.HOLLOW_PINES_SCARE) {
+    if (state.scaresOn !== false && (typeof isScaresAllowedByLean !== "function" || isScaresAllowedByLean()) && spent >= 800 && (now - _lastPullScareAt > 55000) && Math.random() < 0.14 && window.HOLLOW_PINES_SCARE) {
       _lastPullScareAt = now;
       setTimeout(() => window.HOLLOW_PINES_SCARE.trigger(), 260);
     }
@@ -5273,7 +5354,8 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
       const _obsText = (spotId === "trailcam")
         ? "A rusted steel trail-cam box bolted to the pine. The latch is wedged shut."
         : "A sealed metal housing. It won't budge by hand.";
-      inSceneZoomObserve(_spObs, _obsText);
+      const _pEntry = Object.entries(c.items || {}).find(([, v]) => v && v.scene === sceneId && v.spot === spotId) || null;
+      inSceneZoomObserve(_spObs, _obsText, _pEntry);
       return "blocked";
     }
     if (alreadyOpen && state.tool !== "multitool" && state.tool !== "inspect") return false;
@@ -5431,7 +5513,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
       const b = (userChoice && userChoice.brightness) || 100;
       const ct = (userChoice && userChoice.contrast) || 100;
       const inv = (userChoice && userChoice.invert) ? " + Inverted" : "";
-      stamp = `LAB: LOUPE VERIFIED`;
+      stamp = `LAB: VERIFIED`;
       finding = `Enhanced plate (${b}% bright / ${ct}% contrast${inv}) clarified fine edge details, tool marks, and timestamp legibility on the physical artifact.`;
     }
 
@@ -5595,27 +5677,24 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         <div class="pc-readout" id="pc-mod-read">Scrub across the waveform to inspect mechanical tape splice clicks vs. continuous live echo.</div>
       </div>`;
     } else if (mMod === "cast") {
+      const savedPM = (cs.printMatches && cs.printMatches[mId]) ? cs.printMatches[mId].id : null;
+      const refCards = KNOWN_PRINTS.map(p => `
+        <button type="button" class="pm-card ${savedPM === p.id ? "selected" : ""}" data-pid="${p.id}">
+          <div class="pm-sil">${p.svg}</div>
+          <div class="pm-info">
+            <div class="pm-name">${p.name}</div>
+            <div class="pm-dim">${p.dim} · ${p.depth}</div>
+            <div class="pm-note">${p.note}</div>
+          </div>
+        </button>`).join("");
       modHTML = `<div class="pc-mod-box">
-        <h5>Cast / Impression Caliper</h5>
-        <div class="pc-ctrl-row"><label>Stride (cm)</label><input type="range" id="pc-cast-sl" min="80" max="160" value="136"><span id="pc-cast-val">136 cm</span></div>
-        <div class="pc-prof-grid">
-          <button type="button" class="pc-prof-btn" data-cprof="Elk / Deer" data-anom="0">Elk / Deer (95–112 cm)</button>
-          <button type="button" class="pc-prof-btn" data-cprof="Boot / Mechanical" data-anom="0">Boot / Mechanical</button>
-          <button type="button" class="pc-prof-btn active" data-cprof="Unmatched Anomaly" data-anom="1" style="grid-column:span 2;">Unmatched Anomaly (&ge;130 cm)</button>
-        </div>
-        <div class="pc-readout" id="pc-mod-read">Measured 136 cm — Exceeds standard Roosevelt elk baseline. Compare profile before logging.</div>
+        <h5>Known Prints &amp; Impressions Reference</h5>
+        <div class="pm-list" id="pm-ref-list">${refCards}</div>
+        <div class="pc-readout" id="pc-mod-read">${savedPM ? `Selected comparison: ${(KNOWN_PRINTS.find(x => x.id === savedPM) || {}).name || savedPM}` : "Scroll and select the closest known print or impression match."}</div>
       </div>`;
     } else {
-      modHTML = `<div class="pc-mod-box">
-        <h5>Photo / Document Loupe &amp; Contrast Deck</h5>
-        <div class="pc-ctrl-row"><label>Brightness</label><input type="range" id="pc-img-br" min="60" max="180" value="105"><span id="pc-br-val">105%</span></div>
-        <div class="pc-ctrl-row"><label>Contrast</label><input type="range" id="pc-img-ct" min="80" max="220" value="125"><span id="pc-ct-val">125%</span></div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="btn-ghost" id="pc-img-inv" style="padding:5px 9px;font-size:0.68rem;">Invert: OFF</button>
-          <button type="button" class="btn-ghost" id="pc-img-zoom" style="padding:5px 9px;font-size:0.68rem;">Loupe 2x: OFF</button>
-          <button type="button" class="btn-ghost" id="pc-img-reset" style="padding:5px 9px;font-size:0.68rem;">Reset</button>
-        </div>
-        <div class="pc-readout" id="pc-mod-read">Adjust contrast/brightness or engage 2x Loupe to pull hidden timestamps, ink, or bent-pin sabotage out of the artifact.</div>
+      modHTML = `<div class="pc-mod-box" style="padding:9px 11px;">
+        <div class="pc-readout" id="pc-mod-read" style="margin:0;">Evidence photo logged cleanly. Review details above and record your finding below.</div>
       </div>`;
     }
 
@@ -5640,7 +5719,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
             <div class="pc-bay-meta">
               <span>${meta.typeLabel}</span>
               
-              ${mCl.emf ? `<span>EMF ${(mCl.emf * 5.2).toFixed(1)} mG</span>` : ""}
+              ${((cs.scannedTools && cs.scannedTools[mId] && cs.scannedTools[mId].emf) || getRequiredToolForClue(mId, mCl, null) === "emf") && mCl.emf ? `<span>EMF ${(mCl.emf * 5.2).toFixed(1)} mG</span>` : ""}
               ${mCl.uv ? `<span>UV REACTIVE</span>` : ""}
               ${mCl.scene ? `<span>LOC: ${mCl.scene.toUpperCase()}</span>` : ""}
             </div>
@@ -5710,44 +5789,29 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
       tgl.addEventListener("click", () => { sfx.pcKey(); showSplice = !showSplice; liveOnly = !showSplice; tgl.textContent = `Splice Overlay: ${showSplice ? "ON" : "OFF"}`; paint(); });
       liveBtn.addEventListener("click", () => { sfx.pcKey(); showSplice = false; liveOnly = true; tgl.textContent = "Splice Overlay: OFF"; paint(); if (rd) rd.textContent = "Live acoustic comparison active — continuous low echo lacks mechanical splice click."; });
     } else if (mMod === "cast") {
-      const sl = document.getElementById("pc-cast-sl"), val = document.getElementById("pc-cast-val"), rd = document.getElementById("pc-mod-read");
-      userChoice = { cm: 136, profile: "Unmatched Anomaly", isAnomaly: true };
-      const updateRead = () => {
-        val.textContent = `${userChoice.cm} cm`;
-        rd.textContent = userChoice.cm <= 114
-          ? `Measured ${userChoice.cm} cm (${userChoice.profile}) — Within adult Roosevelt elk baseline.`
-          : (userChoice.cm < 130 ? `Measured ${userChoice.cm} cm (${userChoice.profile}) — Borderline heavy gait / booted stride.` : `Measured ${userChoice.cm} cm (${userChoice.profile}) — Exceeds known wildlife baseline.`);
-      };
-      sl.addEventListener("input", () => { userChoice.cm = Number(sl.value); updateRead(); });
-      container.querySelectorAll("[data-cprof]").forEach(b => b.addEventListener("click", () => {
+      if (!cs.printMatches || typeof cs.printMatches !== "object") cs.printMatches = {};
+      const rd = document.getElementById("pc-mod-read");
+      const btns = container.querySelectorAll(".pm-card");
+      btns.forEach(b => b.addEventListener("click", () => {
         sfx.pcKey();
-        container.querySelectorAll("[data-cprof]").forEach(x => x.classList.toggle("active", x === b));
-        userChoice.profile = b.dataset.cprof;
-        userChoice.isAnomaly = b.dataset.anom === "1";
-        updateRead();
+        btns.forEach(x => x.classList.toggle("selected", x === b));
+        const pid = b.dataset.pid;
+        const pObj = KNOWN_PRINTS.find(x => x.id === pid);
+        if (pObj) {
+          const accepted = CANON_PRINT_MATCH[mId] || [];
+          const matchOk = accepted.length ? accepted.includes(pid) : true;
+          cs.printMatches[mId] = { id: pid, name: pObj.name, ok: matchOk };
+          save();
+          userChoice = { profile: pObj.name, printId: pid, isAnomaly: pid === "anom" };
+          if (rd) rd.textContent = `Matched to: ${pObj.name} (${pObj.dim}) — confirm below to log this comparison.`;
+        }
       }));
+      const existingPM = cs.printMatches[mId];
+      if (existingPM) userChoice = { profile: existingPM.name, printId: existingPM.id, isAnomaly: existingPM.id === "anom" };
     } else {
       const media = document.getElementById("pc-bay-media");
-      const br = document.getElementById("pc-img-br"), ct = document.getElementById("pc-img-ct");
-      const bv = document.getElementById("pc-br-val"), cvl = document.getElementById("pc-ct-val");
-      const invBtn = document.getElementById("pc-img-inv"), zmBtn = document.getElementById("pc-img-zoom"), rsBtn = document.getElementById("pc-img-reset");
-      const rd = document.getElementById("pc-mod-read");
-      let inv = false, zoomed = false;
-      const applyFilter = () => {
-        const b = Number(br.value), k = Number(ct.value);
-        bv.textContent = `${b}%`; cvl.textContent = `${k}%`;
-        userChoice = { brightness: b, contrast: k, invert: inv };
-        const img = media ? media.querySelector("img") : null;
-        if (img) img.style.filter = `brightness(${b}%) contrast(${k}%)${inv ? " invert(1)" : ""}`;
-        if (media) media.classList.toggle("zoomed", zoomed);
-        if (rd) rd.textContent = `Loupe filter: ${b}% brightness · ${k}% contrast · Invert ${inv ? "ON" : "OFF"} · Zoom ${zoomed ? "2x" : "1x"}.`;
-      };
-      applyFilter();
-      br.addEventListener("input", applyFilter);
-      ct.addEventListener("input", applyFilter);
-      invBtn.addEventListener("click", () => { sfx.pcKey(); inv = !inv; invBtn.textContent = `Invert: ${inv ? "ON" : "OFF"}`; applyFilter(); });
-      zmBtn.addEventListener("click", () => { sfx.pcKey(); zoomed = !zoomed; zmBtn.textContent = `Loupe 2x: ${zoomed ? "ON" : "OFF"}`; applyFilter(); });
-      rsBtn.addEventListener("click", () => { sfx.pcKey(); br.value = 100; ct.value = 100; inv = false; zoomed = false; invBtn.textContent = "Invert: OFF"; zmBtn.textContent = "Loupe 2x: OFF"; applyFilter(); });
+      if (media) media.addEventListener("click", () => { media.classList.toggle("zoomed"); });
+      userChoice = { inspected: true };
     }
 
     // Confirm & log lab finding
@@ -5771,7 +5835,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         res.hypothesis = chosenTxt;
         res.stamp = chosenLean === "true" ? "ANALYST: TRUE" : chosenLean === "false" ? "ANALYST: STAGED" : "ANALYST: OPEN";
         res.revisions = (prev && prev.revisions ? prev.revisions : 0) + (prev ? 1 : 0);
-        res.finding = `ANALYST THEORY — ${chosenTxt} ${res.finding}`;
+        res.finding = `Note: ${chosenTxt}. ${res.finding}`;
       }
       cs.analyzedClues[mId] = res;
       if (!cs.labNotes.some(n => n.id === `lab_${mId}`)) {
@@ -5960,7 +6024,8 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
 
   document.getElementById("iz-back-btn")?.addEventListener("click", (e) => {
     e.stopPropagation();
-    exitInPlaceZoom(true);
+    clearInSceneObserve();
+    if (typeof exitInPlaceZoom === "function") exitInPlaceZoom(true);
   });
 
   const SCENE_SHORT_NAMES = {
@@ -5978,10 +6043,56 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   };
   function shortSceneLabel(sid, fallback) { return SCENE_SHORT_NAMES[sid] || fallback.split(" ")[0]; }
   
-  document.getElementById("iobs-out-btn")?.addEventListener("click", (e) => {
+  let _activeObsSpot = null;
+  let _activeObsEntry = null;
+  function syncIObsUseBtn() {
+    const btn = document.getElementById("iobs-use-btn");
+    if (!btn) return;
+    const lbl = (typeof TOOL_LABELS !== "undefined" && TOOL_LABELS[state.tool]) ? TOOL_LABELS[state.tool] : "Tool";
+    btn.textContent = `Use ${lbl}`;
+  }
+  document.getElementById("iobs-use-btn")?.addEventListener("click", (e) => {
     e.stopPropagation();
-    sfx.key();
-    clearInSceneObserve();
+    if (!_activeObsSpot) { clearInSceneObserve(); return; }
+    const c = curC(), cs = curS(), sceneId = c.order[cs.sceneIdx];
+    const sp = _activeObsSpot, entry = _activeObsEntry;
+    const cid = entry ? entry[0] : null;
+    const cl = entry ? entry[1] : null;
+    const req = getRequiredToolForClue(cid, cl, sp);
+    // Check interactive metal prop first (e.g. Trail-Cam Box)
+    const propKey = `${c.id}:${sceneId}:${sp.id}`;
+    const prop = (typeof INTERACTIVE_PROPS !== "undefined") ? INTERACTIVE_PROPS[propKey] : null;
+    if (prop && !cs.openedProps.includes(propKey) && prop.foley === "metal") {
+      if (state.tool === "multitool") {
+        const res = tryOpenProp(c, cs, sceneId, sp.id);
+        if (res === true) {
+          clearInSceneObserve();
+          const btnEl = document.querySelector(`.pano-spot[data-spot-id="${sp.id}"]`);
+          if (btnEl) {
+            btnEl.classList.add("prop-opened");
+            const ch = btnEl.querySelector(".prop-action-chip"); if (ch) ch.textContent = "OPENED ✓";
+          }
+          updateSceneClueCounter();
+          return;
+        }
+      } else {
+        playToolActivationFX(state.tool);
+        const card = document.getElementById("inscene-obs-card");
+        const txt = document.getElementById("iobs-text");
+        if (txt) txt.textContent = "That doesn't seem right for this locked housing.";
+        if (card) { card.classList.remove("nudge"); void card.offsetWidth; card.classList.add("nudge"); }
+        return;
+      }
+    }
+    if (req && state.tool !== req) {
+      playToolActivationFX(state.tool);
+      const card = document.getElementById("inscene-obs-card");
+      const txt = document.getElementById("iobs-text");
+      if (txt) txt.textContent = "That doesn't seem right for this spot.";
+      if (card) { card.classList.remove("nudge"); void card.offsetWidth; card.classList.add("nudge"); }
+      return;
+    }
+    examineSpot(sp, entry);
   });
 
   function setupExploreScene() {
@@ -6115,6 +6226,8 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   let _zoomLockUntil = 0;
   function clearInSceneObserve() {
     _inSceneZoomed = false;
+    _activeObsSpot = null;
+    _activeObsEntry = null;
     const vpEl = document.getElementById("pano-viewport");
     const tA = document.getElementById("tile-a");
     const strip = document.getElementById("pano-strip");
@@ -6131,53 +6244,69 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     const card = document.getElementById("inscene-obs-card");
     if (card) card.classList.remove("show");
   }
-  function inSceneZoomObserve(sp, rawText) {
+  function inSceneZoomObserve(sp, rawText, entry) {
     _inSceneZoomed = true;
     _zoomLockUntil = performance.now() + 280;
+    if (sp) _activeObsSpot = sp;
+    if (entry !== undefined) _activeObsEntry = entry;
     const vpEl = document.getElementById("pano-viewport");
     const tA = document.getElementById("tile-a");
     const strip = document.getElementById("pano-strip");
     if (vpEl) vpEl.classList.add("is-zoomed");
     if (tA && strip && vpEl && sp) {
       const vpW = vpEl.clientWidth || window.innerWidth;
-      const vpH = vpEl.clientHeight || Math.round(window.innerHeight * 0.6);
-      const cx = (Number(sp.x) || 50) + (Number(sp.w) || 8) / 2;
       const cy = (Number(sp.y) || 50) + (Number(sp.h) || 8) / 2;
+      const cx = (Number(sp.x) || 50) + (Number(sp.w) || 8) / 2;
       const scale = 1.72;
       // Pan strip smoothly so target hotspot centers horizontally in #pano-viewport
       const targetX = (cx / 100) * tileW;
       const idealTx = (vpW * 0.5) - targetX;
       strip.style.transition = "transform 0.44s cubic-bezier(0.22, 0.85, 0.28, 1)";
       strip.style.transform = `translate3d(${idealTx.toFixed(1)}px, 0, 0)`;
-      // Zoom #tile-a smoothly around target coordinate, shifting Y slightly up above #inscene-obs-card
-      const originY = Math.max(12, Math.min(88, cy + 12));
+      // v15.22: Lift low ground-level clues (cy > 55) firmly into center-upper clear space above #inscene-obs-card
+      const lift = cy > 55 ? Math.min(28, (cy - 45) * 0.72) : 6;
+      const originY = Math.max(12, Math.min(92, cy + lift));
       tA.style.transformOrigin = `${cx.toFixed(1)}% ${originY.toFixed(1)}%`;
       tA.style.transition = "transform 0.44s cubic-bezier(0.22, 0.85, 0.28, 1)";
       void tA.offsetWidth;
       tA.style.transform = `scale(${scale})`;
-      // Keep panCurrent synced conceptually so Zoom Out returns smoothly
       panVel = 0;
     }
     const card = document.getElementById("inscene-obs-card");
     const txt = document.getElementById("iobs-text");
     if (txt) txt.textContent = rawText || "Something catches your eye here.";
+    if (typeof syncIObsUseBtn === "function") syncIObsUseBtn();
     if (card) card.classList.add("show");
   }
   function getRequiredToolForClue(cid, cl, sp) {
     if ((sp && sp.uvOnly) || (cl && cl.uv)) return "uv";
-    if (cl && cl.reqTool === "emf") return "emf";
-    if (cl && cl.reqTool === "mic") return "mic";
+    if (cl && cl.reqTool) return cl.reqTool;
     const id = String(cid || "").toLowerCase();
     const nm = String((cl && cl.name) || "").toLowerCase();
-    if (id === "tracks" || id === "sawdust" || id === "levee_crate" || id.includes("track") || nm.includes("hoof print") || nm.includes("boot print") || nm.includes("footprint") || nm.includes("print")) {
+    // 1. Footprints & soft impressions -> Casting Kit
+    if (["tracks","sawdust","levee_crate"].includes(id) || id.includes("track") || nm.includes("hoof print") || nm.includes("boot print") || nm.includes("footprint") || nm.includes("sawdust trail")) {
       return "casting";
     }
-    const baggable = ["hidden_sd","hidden_slip","hidden_rag","hidden_relay","hidden_coil","hidden_jumper","hidden_splice","hidden_memo","hidden_ash_key","hidden_gloves","hidden_tag","hidden_latch_note","hidden_spool","hidden_ledger"];
-    if (baggable.includes(id) || id.includes("sd") || nm.includes("card") || nm.includes("shard") || nm.includes("fiber") || nm.includes("tag") || nm.includes("slip")) {
+    // 2. Sealed metal housings / padlocks / crates / cabinets -> Multi-Tool
+    if (["trailcam","padlock","tackle","keycab","boiler","crates"].includes(id) || nm.includes("padlock") || nm.includes("chained")) {
+      return "multitool";
+    }
+    // 3. Loose small physical evidence -> Tweezers & Bag
+    const baggable = ["hallway","hidden_sd","hidden_slip","hidden_rag","hidden_relay","hidden_coil","hidden_jumper","hidden_splice","hidden_memo","hidden_ash_key","hidden_gloves","hidden_tag","hidden_latch_note","hidden_spool","hidden_ledger"];
+    if (baggable.includes(id) || id.includes("sd") || nm.includes("card") || nm.includes("shard") || nm.includes("fiber") || nm.includes("tag") || nm.includes("slip") || nm.includes("keys") || nm.includes("memo") || nm.includes("gloves")) {
       return "tweezers";
     }
-    const photoLandmarks = ["tower","tent","lantern","binocs","loft_radio","trapdoor","keycab","logbook","boots","locker","trailcam","sign","boathouse","pier","diner_sign","mill_wheel","bridge","gauge"];
-    if (photoLandmarks.includes(id) || nm.includes("tower") || nm.includes("tent") || nm.includes("lantern") || nm.includes("locker") || nm.includes("boots") || nm.includes("binoculars")) {
+    // 4. Electrical / EMF anomalies -> EMF Meter
+    if (["radio","breaker_bog","breaker_mill","generator","lights"].includes(id) || nm.includes("breaker") || nm.includes("generator") || nm.includes("mist glow")) {
+      return "emf";
+    }
+    // 5. Acoustic / recording anomalies -> Audio Mic
+    if (["saw","mouth","reel"].includes(id) || nm.includes("recorder") || nm.includes("voiceprint") || nm.includes("fog exit")) {
+      return "mic";
+    }
+    // 6. Stationary physical landmarks, documents, scratches & rooms -> Camera
+    const photoLandmarks = ["tower","tent","lantern","binocs","loft_radio","trapdoor","logbook","boots","locker","register","boglamp","wheel","culvert","boat","oil","boards","corkboard","bench","chute","claws","sign","boathouse","pier","diner_sign","mill_wheel","bridge","gauge"];
+    if (photoLandmarks.includes(id) || nm.includes("tower") || nm.includes("tent") || nm.includes("lantern") || nm.includes("locker") || nm.includes("boots") || nm.includes("binoculars") || nm.includes("ledger") || nm.includes("logbook") || nm.includes("clipping") || nm.includes("gouges")) {
       return "camera";
     }
     return null;
@@ -6185,15 +6314,22 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   function getRawObservation(cid, cl, sp, req) {
     const id = String(cid || "").toLowerCase();
     const nm = String((cl && cl.name) || "").toLowerCase();
-    if (req === "casting" || nm.includes("print") || id.includes("track")) {
-      return "Deep footprints pressed into the wet mud.";
+    if (id === "sawdust") return "A damp sawdust trail disturbed across the mill floor.";
+    if (id === "levee_crate") return "Heavy muddy boot prints stamped beside the open crate.";
+    if (req === "casting" || nm.includes("print") || id.includes("track")) return "Deep impressions pressed into the wet mud.";
+    if (req === "uv") return "Dark smears across the surface.";
+    if (req === "emf") return "An electrical fixture mounted in place.";
+    if (req === "mic") return "Ambient air and distant wind.";
+    if (req === "multitool") return "A latched metal fitting held tightly shut.";
+    if (req === "tweezers") return "A small loose object resting in plain sight.";
+    if (req === "camera") {
+      if (id === "lantern") return "A tipped brass camp lantern resting unlit in the mud by the tent.";
+      if (id === "tent") return "An olive-khaki A-frame tent still pitched upright, its side canvas torn.";
+      if (id === "tower") return "A weathered wooden fire lookout tower with a bolted ladder climbing to the deck.";
+      if (id === "claws") return "Deep crosshatched gouges cut across the weathered bridge timbers.";
+      return (cl && cl.name) ? `${cl.name}.` : ((sp && sp.label) ? `${sp.label}.` : "Part of the scene.");
     }
-    if (req === "uv") return "Faint smears on the surface—nothing stands out right now.";
-    if (req === "emf") return "Looks ordinary from here, though something feels off.";
-    if (req === "mic") return "Just quiet woods for now.";
-    if (req === "tweezers") return "A small loose object tucked against the ground.";
-    if (req === "camera") return (cl && cl.name) ? `${cl.name}. Worth documenting up close.` : ((sp && sp.label) ? `${sp.label}.` : "A notable detail in the scene.");
-    return (sp && sp.label) ? `${sp.label}.` : "Nothing stands out right now.";
+    return (sp && sp.label) ? `${sp.label}.` : "Ordinary surface detail.";
   }
 
   function examineSpot(sp, entry) {
@@ -6204,13 +6340,13 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     // v15.12: Two-step in-scene observation — zoom right in scene without leaving or auto-logging!
     if (req && state.tool !== req) {
       sfx.key();
-      inSceneZoomObserve(sp, getRawObservation(cid, cl, sp, req));
+      inSceneZoomObserve(sp, getRawObservation(cid, cl, sp, req), entry);
       return;
     }
     // Also zoom & observe cleanly when using Inspect on an unlogged regular clue
     if (!req && state.tool === "inspect" && cid && !cs.clues.includes(cid)) {
       sfx.key();
-      inSceneZoomObserve(sp, getRawObservation(cid, cl, sp, null));
+      inSceneZoomObserve(sp, getRawObservation(cid, cl, sp, null), entry);
       return;
     }
     clearInSceneObserve();
@@ -6324,6 +6460,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     document.getElementById("mic-box").classList.toggle("show", t === "mic");
     updateUVMask();
     document.getElementById("tool-tray").classList.remove("open");
+    if (typeof syncIObsUseBtn === "function") syncIObsUseBtn();
     if (!silent) playToolActivationFX(t);
   }
 
@@ -6367,7 +6504,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
       const dPtr = Math.hypot(px - bx, py - by);
       const dCtr = Math.hypot(cx - bx, cy - by);
       const radius = state.tool === "flashlight" ? 190 : state.tool === "inspect" ? 160 : 210;
-      btn.classList.toggle("near-tool", Math.min(dPtr, dCtr * 1.1) < radius);
+      btn.classList.remove("near-tool");
     });
 
     if (state.tool === "emf") {
@@ -6866,6 +7003,24 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   ];
 
   // v15.21: Multi-layered Case 01 forensic briefs & Clue Tree evaluator (zero slot spoilers)
+
+  // v15.24: Known Prints & Impressions Reference Matcher (zero pre-highlighted answers!)
+  const KNOWN_PRINTS = [
+    { id:"elk",     name:"Adult Elk / Stag",                   dim:"9.5 × 11 cm · Stride 95–112 cm",  depth:"Moderate-deep heel", note:"Rounded twin cloven halves; dewclaws show in deep mud.", svg:`<svg viewBox="0 0 48 48" width="38" height="38"><path d="M22 10c-5 2-9 10-8 19 0 5 3 8 6 7 2-1 3-6 2-13zm4 0c5 2 9 10 8 19 0 5-3 8-6 7-2-1-3-6-2-13z" fill="currentColor" opacity="0.88"/></svg>` },
+    { id:"deer",    name:"Whitetail Deer",                     dim:"5.5 × 7.5 cm · Stride 70–85 cm",  depth:"Light-moderate",     note:"Narrow heart-shaped twin print; pointed leading tips.", svg:`<svg viewBox="0 0 48 48" width="38" height="38"><path d="M22 14c-3 2-5 8-4 14 0 3 2 5 4 4 1-1 2-4 1-10zm4 0c3 2 5 8 4 14 0 3-2 5-4 4-1-1-2-4-1-10z" fill="currentColor" opacity="0.88"/></svg>` },
+    { id:"bear",    name:"Black Bear",                         dim:"11 × 16 cm · Plantigrade",        depth:"Even broad pad",     note:"Five rounded toe pads above a wide triangular heel.", svg:`<svg viewBox="0 0 48 48" width="38" height="38"><ellipse cx="24" cy="30" rx="11" ry="8" fill="currentColor" opacity="0.88"/><circle cx="12" cy="18" r="2.7" fill="currentColor"/><circle cx="18" cy="14" r="2.8" fill="currentColor"/><circle cx="24" cy="12" r="2.9" fill="currentColor"/><circle cx="30" cy="14" r="2.8" fill="currentColor"/><circle cx="36" cy="18" r="2.7" fill="currentColor"/></svg>` },
+    { id:"forged",  name:"Weighted / Forged Hoof Stamp",       dim:"12 × 13 cm · Uniform edge",       depth:"Flat synthetic rim", note:"Unnaturally crisp outer bevel with flat pressure plane.", svg:`<svg viewBox="0 0 48 48" width="38" height="38"><path d="M14 12h8v24h-8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4zm12 0h8a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-8V12z" fill="none" stroke="currentColor" stroke-width="2.6"/><line x1="12" y1="24" x2="36" y2="24" stroke="currentColor" stroke-width="1.2" opacity="0.5"/></svg>` },
+    { id:"boot11",  name:"Men's Lug-Sole Work Boot (Size 11)", dim:"11.5 × 31 cm · Rubber lug tread", depth:"Deep notched heel",  note:"Distinct rectangular perimeter lugs & recessed arch gap.", svg:`<svg viewBox="0 0 48 48" width="38" height="38"><rect x="16" y="7" width="16" height="20" rx="6" fill="currentColor" opacity="0.85"/><rect x="17" y="30" width="14" height="11" rx="3" fill="currentColor" opacity="0.85"/><path d="M16 14h16M16 20h16M17 35h14" stroke="#0b110d" stroke-width="1.8"/></svg>` },
+    { id:"wader10", name:"Rubber Marsh Wader (Size 10)",       dim:"11 × 30 cm · Shallow wave bars",  depth:"Flat heel lip",      note:"Soft chevron ripples typical of molded neoprene waders.", svg:`<svg viewBox="0 0 48 48" width="38" height="38"><rect x="17" y="8" width="14" height="32" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M18 16l6 3 6-3M18 23l6 3 6-3M18 30l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>` },
+    { id:"drag",    name:"Heavy Drag Mark / Pallet Edge",      dim:"Linear scrape · 8–18 cm wide",    depth:"Shallow front ridge",note:"Parallel wood/nail striations without heel strike.", svg:`<svg viewBox="0 0 48 48" width="38" height="38"><rect x="8" y="16" width="32" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><line x1="11" y1="21" x2="37" y2="21" stroke="currentColor" stroke-width="1.5"/><line x1="11" y1="27" x2="37" y2="27" stroke="currentColor" stroke-width="1.5"/></svg>` },
+    { id:"anom",    name:"Unidentified / Anomalous Stride",    dim:"13–14 cm · Stride 136+ cm",       depth:"Deep splayed split", note:"Exceeds standard county wildlife stride and weight ratio.", svg:`<svg viewBox="0 0 48 48" width="38" height="38"><path d="M21 6c-7 3-12 13-10 26 1 7 4 10 8 8 3-1 3-8 2-17zm6 0c7 3 12 13 10 26-1 7-4 10-8 8-3-1-3-8-2-17z" fill="currentColor" opacity="0.9"/><line x1="6" y1="24" x2="42" y2="24" stroke="currentColor" stroke-dasharray="2 3" stroke-width="1.1" opacity="0.55"/></svg>` }
+  ];
+  const CANON_PRINT_MATCH = {
+    tracks: ["anom", "elk", "forged"],
+    levee_crate: ["boot11", "wader10"],
+    sawdust: ["boot11", "drag"]
+  };
+
   const C1_FORENSIC_LAYERS = {
     logbook: { surface:"Altered Ranger Station patrol ledger covering 02:00–02:30 AM.", lab:"Double-coat titanium white-out masking original ballpoint indentation: 'R4 gate locked. Truck at clearing 02:07 AM.'", xref:"Matches 02:06:14 AM manual breaker drop on Sector 4 dispatch.", note:"High reliability — physical tampering verified under angled light." },
     boots: { surface:"Worn brown lace-up work boots beside the green steel locker.", lab:"Clay-peat mineral profile matches the wet clearing path below Tower 4; fresh wet residue on treads.", xref:"Places wearer inside the clearing during the same rain window as Elena's disappearance.", note:"Moderate-high — corroborates presence, not exact time alone." },
@@ -8936,8 +9091,20 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     return "distant_eyes";
   }
 
+  function isScaresAllowedByLean() {
+    const cs = (typeof curS === "function") ? curS() : null;
+    if (!cs) return true;
+    if (cs.ent === "hoax") return false;
+    const lean = (typeof ensureColeLean === "function") ? ensureColeLean(cs) : (cs.coleLean || { true:0, hoax:0, inc:0 });
+    const t = Number(lean.true) || 0;
+    const h = Number(lean.hoax) || 0;
+    const inc = Number(lean.inc) || 0;
+    if (h > t && h > inc) return false;
+    return true;
+  }
+
   function triggerScare(forcedMode) {
-    if (!SCARE_CONFIG.enabled || state.scaresOn === false) return false;
+    if (!SCARE_CONFIG.enabled || state.scaresOn === false || !isScaresAllowedByLean()) return false;
     const now = Date.now();
     if (!forcedMode && now - SCARE_CONFIG.startTs < 12000) return false;
     if (!forcedMode && now - SCARE_CONFIG.lastTriggered < SCARE_CONFIG.cooldownMs) return false;
@@ -8995,7 +9162,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   }
   window.HOLLOW_PINES_SCARE = { config: SCARE_CONFIG, trigger: triggerScare, peek: triggerEdgePeek, eyes: triggerDistantEyes, howl: playDistantHowl };
   setInterval(() => {
-    if (!SCARE_CONFIG.enabled || state.scaresOn === false) return;
+    if (!SCARE_CONFIG.enabled || state.scaresOn === false || !isScaresAllowedByLean()) return;
     if (!document.getElementById("screen-explore").classList.contains("active")) return;
     const now = Date.now();
     if (now - _lastPullScareAt < 55000) return;
