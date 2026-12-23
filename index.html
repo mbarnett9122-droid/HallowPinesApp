@@ -3082,6 +3082,56 @@
     box-shadow: none !important;
     outline: none !important;
   }
+
+  /* === HOLLOW PINES v15.26: TOOL TRAY ALWAYS ABOVE OBS CARD + ALL 9 TOOLS VISIBLE === */
+  #screen-explore .hp-dock-row .tool-tray,
+  #tool-tray {
+    z-index: 9960 !important;
+    max-height: min(64vh, 470px) !important;
+    overflow-y: auto !important;
+    padding: 8px !important;
+    gap: 5px !important;
+    bottom: calc(100% + 10px) !important;
+  }
+  #tool-tray .tool-btn {
+    padding: 8px 11px !important;
+    min-height: 36px !important;
+    font-size: 0.74rem !important;
+  }
+  #inscene-obs-card.suppressed-by-tray {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translateX(-50%) translateY(14px) !important;
+  }
+
+  /* === HOLLOW PINES v15.26: OPENED PROPS STAY VISIBLY OPEN (NO .settled FADE-OUT!) === */
+  .prop-rig.open .prop-cavity,
+  .prop-rig.open.settled .prop-cavity {
+    opacity: 0.94 !important;
+    background: radial-gradient(ellipse at center, rgba(4,7,6,0.96) 0%, rgba(10,14,12,0.88) 72%, rgba(20,24,20,0.42) 100%) !important;
+    box-shadow: inset 0 4px 12px rgba(0,0,0,0.92), 0 0 0 1px rgba(42,38,30,0.55) !important;
+  }
+  .prop-rig.open .prop-flap-door,
+  .prop-rig.open.settled .prop-flap-door,
+  .prop-rig.animating.open .prop-flap-door {
+    opacity: 0.92 !important;
+    filter: brightness(0.72) contrast(1.08) !important;
+    box-shadow: 4px 6px 14px rgba(0,0,0,0.78) !important;
+  }
+  .prop-rig.rig-tent.open .prop-cavity,
+  .prop-rig.rig-tent.open.settled .prop-cavity {
+    opacity: 0.92 !important;
+  }
+  .prop-rig.rig-tent.open .prop-flap-door,
+  .prop-rig.rig-tent.open.settled .prop-flap-door {
+    opacity: 0.90 !important;
+  }
+  .prop-rig.open .prop-glint,
+  .prop-rig.open.settled .prop-glint {
+    display: none !important;
+    opacity: 0 !important;
+  }
 </style>
 </head>
 <body>
@@ -3097,7 +3147,7 @@
   <div class="splash-stage" id="splash-stage">
     <canvas id="splash-canvas" width="512" height="512"></canvas>
   </div>
-  <span class="build-badge">BUILD v15.25</span>
+  <span class="build-badge">BUILD v15.26</span>
   <button class="splash-skip" id="splash-skip-btn" type="button">Skip &rarr;</button>
 </div>
 
@@ -3114,7 +3164,7 @@
   <div class="board-wrap">
     <div class="board-header">
       <div>
-        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v15.25</div>
+        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v15.26</div>
         <h1 class="title">HOLLOW PINES</h1>
         <p class="subtitle">
           Investigate seamless 360° panoramic crime scenes, cross-reference archived records on the <strong>Field PC</strong>, scrub found-footage <strong>Video Evidence</strong>, and expose lies across three standalone cryptid cases.
@@ -3135,7 +3185,7 @@
     </div>
 
     <div class="case-grid" id="case-grid"></div>
-    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v15.25</div>
+    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v15.26</div>
   </div>
 </section>
 
@@ -6188,7 +6238,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         const _isOpen = cs.openedProps && cs.openedProps.includes(_pk);
         btn.classList.add("has-prop", "anim-" + (_pr.anim || "swing"));
         const rig = document.createElement("span");
-        rig.className = `prop-rig ${_rigKind}` + (_isOpen ? " open animating settled" : "");
+        rig.className = `prop-rig ${_rigKind}` + (_isOpen ? " open animating" : "");
         rig.innerHTML = `<span class="prop-cavity"></span><span class="prop-glint"></span><span class="prop-flap-door"></span>`;
         btn.insertBefore(rig, btn.firstChild);
         if (_isOpen) btn.classList.add("prop-opened");
@@ -6260,7 +6310,12 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
       const scale = 1.72;
       // Pan strip smoothly so target hotspot centers horizontally in #pano-viewport
       const targetX = (cx / 100) * tileW;
-      const idealTx = (vpW * 0.5) - targetX;
+      const rawTx = (vpW * 0.5) - targetX;
+      // v15.26: Clamp horizontal offset within scaled tile bounds to eliminate left-edge seam
+      const extraHalf = (tileW * (scale - 1)) * 0.5;
+      const minTx = Math.min(0, vpW - tileW - extraHalf * 0.15);
+      const maxTx = Math.max(0, extraHalf * 0.15);
+      const idealTx = Math.max(minTx, Math.min(maxTx, rawTx));
       strip.style.transition = "transform 0.44s cubic-bezier(0.22, 0.85, 0.28, 1)";
       strip.style.transform = `translate3d(${idealTx.toFixed(1)}px, 0, 0)`;
       // v15.22: Lift low ground-level clues (cy > 55) firmly into center-upper clear space above #inscene-obs-card
@@ -6460,6 +6515,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     document.getElementById("mic-box").classList.toggle("show", t === "mic");
     updateUVMask();
     document.getElementById("tool-tray").classList.remove("open");
+    document.getElementById("inscene-obs-card")?.classList.remove("suppressed-by-tray");
     if (typeof syncIObsUseBtn === "function") syncIObsUseBtn();
     if (!silent) playToolActivationFX(t);
   }
@@ -8610,7 +8666,12 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   document.getElementById("accuse-close-btn").addEventListener("click", () => { sfx.rustle(); document.getElementById("accuse-modal").classList.remove("open"); });
   document.getElementById("accuse-cancel-btn").addEventListener("click", () => { sfx.rustle(); document.getElementById("accuse-modal").classList.remove("open"); });
   document.getElementById("accuse-confirm-btn").addEventListener("click", sealEnding);
-  document.getElementById("toolbag-fab").addEventListener("click", () => { sfx.rustle(); document.getElementById("tool-tray").classList.toggle("open"); });
+  document.getElementById("toolbag-fab").addEventListener("click", () => {
+    sfx.rustle();
+    const tr = document.getElementById("tool-tray");
+    const isOpen = tr.classList.toggle("open");
+    document.getElementById("inscene-obs-card")?.classList.toggle("suppressed-by-tray", isOpen);
+  });
   document.querySelectorAll(".tool-btn").forEach(b => b.addEventListener("click", () => { sfx.key(); setTool(b.dataset.tool); }));
   document.addEventListener("keydown", e => {
     if (document.getElementById("screen-explore").classList.contains("active")) {
