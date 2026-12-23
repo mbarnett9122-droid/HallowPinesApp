@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hollow-pines-v15-19';
+const CACHE_NAME = 'hollow-pines-v15-21';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -41,6 +41,7 @@ const OPTIONAL_ASSETS = [
   './end_c2_hoax.mp3',
   './end_c2_true.mp3',
   './end_c1_other.mp3?v=15170',
+  './end_c1_collapsed.mp3?v=15210',
   './end_c1_hoax.mp3?v=15170',
   './vc_c2_dale_open.mp3?v=15180',
   './vc_c2_nora_open.mp3?v=15180',

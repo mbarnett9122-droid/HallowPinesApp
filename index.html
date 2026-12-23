@@ -2954,6 +2954,53 @@
     text-transform: uppercase;
   }
 
+
+  /* === HOLLOW PINES v15.20: TACTILE LIVE TOOL FEEDBACK (NO CARTOON HAND) === */
+  #pano-viewport.vp-pry-shake {
+    animation: vpPryShake 0.24s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  }
+  @keyframes vpPryShake {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    20% { transform: translate3d(-4px, 1.5px, 0); }
+    45% { transform: translate3d(4px, -1.5px, 0); }
+    70% { transform: translate3d(-2.5px, 1px, 0); }
+  }
+  #tool-fx-overlay.fx-camera { opacity: 1; }
+  #tool-fx-overlay.fx-camera::before {
+    background:
+      linear-gradient(to right, rgba(240,210,140,0.85) 26px, transparent 26px) 10% 18% / 60px 2px no-repeat,
+      linear-gradient(to bottom, rgba(240,210,140,0.85) 26px, transparent 26px) 10% 18% / 2px 60px no-repeat,
+      linear-gradient(to left, rgba(240,210,140,0.85) 26px, transparent 26px) 90% 18% / 60px 2px no-repeat,
+      linear-gradient(to bottom, rgba(240,210,140,0.85) 26px, transparent 26px) 90% 18% / 2px 60px no-repeat,
+      linear-gradient(to right, rgba(240,210,140,0.85) 26px, transparent 26px) 10% 82% / 60px 2px no-repeat,
+      linear-gradient(to top, rgba(240,210,140,0.85) 26px, transparent 26px) 10% 82% / 2px 60px no-repeat,
+      linear-gradient(to left, rgba(240,210,140,0.85) 26px, transparent 26px) 90% 82% / 60px 2px no-repeat,
+      linear-gradient(to top, rgba(240,210,140,0.85) 26px, transparent 26px) 90% 82% / 2px 60px no-repeat;
+    animation: tfxCamFlash 0.38s ease-out forwards;
+  }
+  #tool-fx-overlay.fx-camera::after {
+    background: rgba(255, 252, 240, 0.72);
+    animation: tfxShutter 0.32s ease-out forwards;
+  }
+  @keyframes tfxCamFlash {
+    0% { opacity: 0; transform: scale(1.06); }
+    22% { opacity: 1; transform: scale(1.0); }
+    100% { opacity: 0; transform: scale(0.98); }
+  }
+  @keyframes tfxShutter {
+    0% { opacity: 0.92; }
+    100% { opacity: 0; }
+  }
+  #tool-fx-overlay.fx-casting::after {
+    background: radial-gradient(circle at var(--tfx-x, 50%) var(--tfx-y, 55%), rgba(226,232,224,0.34) 0%, rgba(200,212,205,0.18) 14%, transparent 32%);
+    animation: tfxPourRing 0.62s cubic-bezier(0.22, 0.85, 0.28, 1) forwards;
+  }
+  @keyframes tfxPourRing {
+    0% { opacity: 0; transform: scale(0.55); }
+    35% { opacity: 0.95; transform: scale(1.0); }
+    100% { opacity: 0; transform: scale(1.45); }
+  }
+  #pano-viewport.tool-camera { cursor: crosshair; }
 </style>
 </head>
 <body>
@@ -2969,7 +3016,7 @@
   <div class="splash-stage" id="splash-stage">
     <canvas id="splash-canvas" width="512" height="512"></canvas>
   </div>
-  <span class="build-badge">BUILD v15.19</span>
+  <span class="build-badge">BUILD v15.21</span>
   <button class="splash-skip" id="splash-skip-btn" type="button">Skip &rarr;</button>
 </div>
 
@@ -2986,7 +3033,7 @@
   <div class="board-wrap">
     <div class="board-header">
       <div>
-        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v15.19</div>
+        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v15.21</div>
         <h1 class="title">HOLLOW PINES</h1>
         <p class="subtitle">
           Investigate seamless 360° panoramic crime scenes, cross-reference archived records on the <strong>Field PC</strong>, scrub found-footage <strong>Video Evidence</strong>, and expose lies across three standalone cryptid cases.
@@ -3007,7 +3054,7 @@
     </div>
 
     <div class="case-grid" id="case-grid"></div>
-    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v15.19</div>
+    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v15.21</div>
   </div>
 </section>
 
@@ -3112,6 +3159,7 @@
     <button class="tool-btn" data-tool="multitool" type="button">🔧 Multi-Tool</button>
       <button class="tool-btn" data-tool="casting" type="button">🧪 Casting Kit</button>
       <button class="tool-btn" data-tool="tweezers" type="button">🥢 Tweezers &amp; Bag</button>
+      <button class="tool-btn" data-tool="camera" type="button">📷 Camera</button>
       <div id="tool-tip-line" style="font-family:var(--mono);font-size:0.60rem;color:var(--muted);padding:6px 8px 2px;border-top:1px solid var(--border);margin-top:2px;line-height:1.35;">Flashlight: illuminates visible items</div>
     </div>
     <button class="toolbag-fab" id="toolbag-fab" type="button">Tool Bag: <span id="active-tool-lbl">Flashlight</span></button>
@@ -3416,6 +3464,7 @@
     <button type="button" class="zi-tool-btn" data-zt="emf">EMF</button>
     <button type="button" class="zi-tool-btn" data-zt="mic">Mic</button>
     <button type="button" class="zi-tool-btn" data-zt="inspect">Inspect</button>
+    <button type="button" class="zi-tool-btn" data-zt="camera">Cam</button>
   </div>
 </div>
 <div class="zi-zone-bar" id="zi-zone-bar"></div>
@@ -3983,7 +4032,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         logbook: { scene:"station", spot:"logbook", kind:"key",     emf:0.2, mic:0.1, name:"Altered Patrol Logbook", desc:"White-out covers 02:00–02:30. Under light: 'R4 gate locked. Truck at clearing 02:07 AM.'" },
         boots:   { scene:"station", spot:"boots",   kind:"key",     emf:0.2, mic:0.1, name:"Mud-Spattered Leather Boots", desc:"Worn brown lace-up work boots resting on wet, mud-spattered floorboards beside the green locker. Dark brown mud dried along the soles and puddle matches the wet clearing trail." },
         locker:  { scene:"station", spot:"locker",  kind:"key",     emf:0.3, mic:0.1, name:"Ajar Green Metal Locker", desc:"Weathered green steel locker standing slightly ajar with a yellow note stuck to the edge and rolled maps tucked beside it. Inside: payment stubs and a warning note from Arthur about 18.9 Hz." },
-        lantern: { scene:"clearing",spot:"lantern", kind:"key",     emf:0.3, mic:0.2, name:"Tipped Unlit Brass Camp Lantern", desc:"A brass hurricane lantern knocked onto its side in the wet leaves right in front of the shredded tent, glass intact and flame completely out—left behind during a sudden exit." },
+        lantern: { scene:"clearing",spot:"lantern", kind:"key",     emf:0.3, mic:0.2, name:"Tipped Unlit Brass Camp Lantern", desc:"A brass hurricane lantern knocked onto its side in the wet leaves right in front of the torn tent, glass intact and flame completely out—left behind during a sudden exit." },
         tower:   { scene:"clearing",spot:"tower",   kind:"key",     emf:0.05, mic:0.15, name:"Wooden Fire Lookout Tower & Ladder", desc:"A weathered timber fire tower with an enclosed wooden-and-glass lookout cab and catwalk deck above the fog. A continuous bolted ladder runs straight from the muddy ground base up to the deck landing." },
         radio:   { scene:"station", spot:"radio",   kind:"key",     emf:0.5, mic:0.9, name:"VHF Base Radio & Breaker", desc:"The Sector 4 two-way VHF base radio sits dead with the breaker clicked cleanly off by hand—zero lightning scorch marks. The Audio Mic picks up a steady 18.9 Hz hum." },
         uv_rune: { scene:"clearing",spot:"uv_rune", kind:"key",     uv:true, emf:0.05, mic:0.10, name:"Deep Pine Bark Gouges & UV Resin", desc:"Deep parallel gouges cut into the left foreground pine trunk with dark wet resin dripping straight down the bark—fluorescing faintly violet under UV light." },
@@ -3991,7 +4040,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         vid_stag:{ scene:"clearing",spot:"vid",     kind:"key",     vid:true, name:"CAM-04 Trail-Cam Frame (02:14:07 AM)", desc:"Flagged trail-cam frame showing a towering nine-foot antlered figure standing dead still between the pines — far taller than Arthur's 6-foot decoy rig." },
         pc_lead_disp:{ scene:"station", spot:"pc",  kind:"key",     pc:true,  name:"Weather Dispatch Contradiction", desc:"Official county weather log confirms zero lightning on Oct 27 — proving Hal flipped the Sector 4 breaker manually." },
         pc_lead_1998:{ scene:"station", spot:"pc",  kind:"key",     pc:true,  name:"1998 Gazette Clipping", desc:"Proves Thomas Bell carried a duplicate key to Sub-Hatch #4 — explaining how Elena could lock it from inside." },
-        tent:    { scene:"clearing",spot:"tent",    kind:"herring", emf:0.1, mic:0.1, name:"Collapsed Shredded Canvas Tent", desc:"A torn olive-khaki A-frame canvas tent pitched in the ferns on the far left of the clearing, its front flap hanging loose over dark damp earth." },
+        tent:    { scene:"clearing",spot:"tent",    kind:"herring", emf:0.1, mic:0.1, name:"Torn Canvas A-Frame Tent", desc:"A torn olive-khaki A-frame canvas tent pitched in the ferns on the far left of the clearing, its front flap hanging loose over dark damp earth." },
         trailcam:{ scene:"clearing",spot:"trailcam",kind:"key",     emf:0.72, mic:0.25, name:"Pried Metal Trail-Camera Box", desc:"A rusted steel trail-cam housing strapped to the far right pine trunk—latch pried open and SD camera unit cleanly removed. Faint residual EMF pulse from the stripped wiring." },
       trapdoor:  { scene:"loft",    spot:"trapdoor",  kind:"key", emf:0.35, mic:0.25, name:"Ajar Wooden Floor Trapdoor", desc:"The loft floor hatch sits cracked slightly open above the dark ladder shaft—fresh boot dust brushed along the inner rim." },
       loft_radio:{ scene:"loft",    spot:"loft_radio",kind:"key", emf:0.62, mic:0.85, name:"Loft Radio & Marked Map", desc:"Vintage base radio wired beside a topographic map circled in red grease pencil around Ridge 4 and Sub-Hatch #4." },
@@ -4052,7 +4101,8 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         endings:{
           true:{ img:ASSETS.scene_clearing, kicker:"TRUE // CASE 01", title:"What Walked Ridge 4", audio:"./end_c1_true.mp3?v=15170", text:"Dawn breaks quiet over the wet pines. Rescue crews find Elena Vance deceased near the upper ridge—no sign of a staged prank, no second set of human boots. Whatever stood behind the ferns at 02:14 AM was real, and Hollow Pines knows it." },
           hoax:{ img:ASSETS.scene_station, kicker:"HOAX // CASE 01", title:"The Staged Ridge", audio:"./end_c1_hoax.mp3?v=15170", text:"Hal Miller's altered patrol ledger and cut repeater break under questioning. With the cover-up exposed, you unbolt Sub-Hatch #4 at dawn and bring Elena Vance out alive. Case closed—human greed wearing a ghost's antlers." },
-          other:{ img:ASSETS.scene_clearing, kicker:"INCONCLUSIVE // CASE 01", title:"Cold Trail", audio:"./end_c1_other.mp3?v=15170", text:"The rain washes out the ridge and the trail goes cold. Neither Hal Miller nor any creature can be definitively blamed. The folder stays unsolved in the cabinet—though folks down at the diner still keep looking up toward Tower 4 after dark." }
+          other:{ img:ASSETS.scene_clearing, kicker:"INCONCLUSIVE // CASE 01", title:"Cold Trail", audio:"./end_c1_other.mp3?v=15170", text:"The rain washes out the ridge and the trail goes cold. Neither Hal Miller nor any creature can be definitively blamed. The folder stays unsolved in the cabinet—though folks down at the diner still keep looking up toward Tower 4 after dark." },
+          collapsed:{ img:ASSETS.scene_station, kicker:"CASE COLLAPSED // CASE 01", title:"Case Collapsed", audio:"./end_c1_collapsed.mp3?v=15210", text:"The Mercer Review threw the Ridge 4 file out on a broken chain of custody. Contradictions went unanswered, unrelated items sat pinned where hard evidence belonged, and the county prosecutor refused to touch it. The file is sealed. Hal keeps his badge—and Elena Vance remains missing in the pines." }
         }
       }
     },
@@ -5319,6 +5369,13 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         suspect = "Hal Miller";
         xref = "Supports timeline reconstruction around Fire Tower Clearing (02:06–02:14 AM).";
       }
+      const _fl = getCase1ForensicLayers(cid);
+      if (_fl) {
+        finding = `SURFACE: ${_fl.surface} | LAB: ${_fl.lab}`;
+        xref = `TIMELINE: ${_fl.xref} | RELIABILITY: ${_fl.note}`;
+      }
+      if (false) {
+      }
     } else if (c.id === "mire") {
       if (/rag|kerosene|solvent|relay|timer|breaker|coil|spool|cable|wire|barrel|truck|fuel|lamp/.test(txt)) {
         suspect = "Marge Delaney";
@@ -6055,22 +6112,51 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   }
 
   let _inSceneZoomed = false;
+  let _zoomLockUntil = 0;
   function clearInSceneObserve() {
     _inSceneZoomed = false;
+    const vpEl = document.getElementById("pano-viewport");
     const tA = document.getElementById("tile-a");
-    if (tA) { tA.style.transition = "transform 0.32s ease"; tA.style.transform = ""; }
+    const strip = document.getElementById("pano-strip");
+    if (vpEl) vpEl.classList.remove("is-zoomed");
+    if (tA) {
+      tA.style.transition = "transform 0.38s cubic-bezier(0.22, 0.85, 0.28, 1)";
+      tA.style.transform = "scale(1)";
+    }
+    if (strip) {
+      strip.style.transition = "transform 0.38s cubic-bezier(0.22, 0.85, 0.28, 1)";
+      renderPanPosition(panCurrent);
+      setTimeout(() => { if (!_inSceneZoomed && strip) strip.style.transition = ""; }, 410);
+    }
     const card = document.getElementById("inscene-obs-card");
     if (card) card.classList.remove("show");
   }
   function inSceneZoomObserve(sp, rawText) {
     _inSceneZoomed = true;
+    _zoomLockUntil = performance.now() + 280;
+    const vpEl = document.getElementById("pano-viewport");
     const tA = document.getElementById("tile-a");
-    if (tA && sp) {
+    const strip = document.getElementById("pano-strip");
+    if (vpEl) vpEl.classList.add("is-zoomed");
+    if (tA && strip && vpEl && sp) {
+      const vpW = vpEl.clientWidth || window.innerWidth;
+      const vpH = vpEl.clientHeight || Math.round(window.innerHeight * 0.6);
       const cx = (Number(sp.x) || 50) + (Number(sp.w) || 8) / 2;
       const cy = (Number(sp.y) || 50) + (Number(sp.h) || 8) / 2;
-      tA.style.transformOrigin = `${cx.toFixed(1)}% ${cy.toFixed(1)}%`;
-      tA.style.transition = "transform 0.36s cubic-bezier(0.22, 0.80, 0.24, 1)";
-      tA.style.transform = "scale(1.52)";
+      const scale = 1.72;
+      // Pan strip smoothly so target hotspot centers horizontally in #pano-viewport
+      const targetX = (cx / 100) * tileW;
+      const idealTx = (vpW * 0.5) - targetX;
+      strip.style.transition = "transform 0.44s cubic-bezier(0.22, 0.85, 0.28, 1)";
+      strip.style.transform = `translate3d(${idealTx.toFixed(1)}px, 0, 0)`;
+      // Zoom #tile-a smoothly around target coordinate, shifting Y slightly up above #inscene-obs-card
+      const originY = Math.max(12, Math.min(88, cy + 12));
+      tA.style.transformOrigin = `${cx.toFixed(1)}% ${originY.toFixed(1)}%`;
+      tA.style.transition = "transform 0.44s cubic-bezier(0.22, 0.85, 0.28, 1)";
+      void tA.offsetWidth;
+      tA.style.transform = `scale(${scale})`;
+      // Keep panCurrent synced conceptually so Zoom Out returns smoothly
+      panVel = 0;
     }
     const card = document.getElementById("inscene-obs-card");
     const txt = document.getElementById("iobs-text");
@@ -6090,6 +6176,10 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     if (baggable.includes(id) || id.includes("sd") || nm.includes("card") || nm.includes("shard") || nm.includes("fiber") || nm.includes("tag") || nm.includes("slip")) {
       return "tweezers";
     }
+    const photoLandmarks = ["tower","tent","lantern","binocs","loft_radio","trapdoor","keycab","logbook","boots","locker","trailcam","sign","boathouse","pier","diner_sign","mill_wheel","bridge","gauge"];
+    if (photoLandmarks.includes(id) || nm.includes("tower") || nm.includes("tent") || nm.includes("lantern") || nm.includes("locker") || nm.includes("boots") || nm.includes("binoculars")) {
+      return "camera";
+    }
     return null;
   }
   function getRawObservation(cid, cl, sp, req) {
@@ -6102,6 +6192,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     if (req === "emf") return "Looks ordinary from here, though something feels off.";
     if (req === "mic") return "Just quiet woods for now.";
     if (req === "tweezers") return "A small loose object tucked against the ground.";
+    if (req === "camera") return (cl && cl.name) ? `${cl.name}. Worth documenting up close.` : ((sp && sp.label) ? `${sp.label}.` : "A notable detail in the scene.");
     return (sp && sp.label) ? `${sp.label}.` : "Nothing stands out right now.";
   }
 
@@ -6123,8 +6214,9 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
       return;
     }
     clearInSceneObserve();
-    if (req === "casting") sfx.toolSwitch("casting");
-    else if (req === "tweezers") sfx.toolSwitch("tweezers");
+    if (req === "camera") playToolActivationFX("camera");
+    else if (req === "casting") playToolActivationFX("casting");
+    else if (req === "tweezers") playToolActivationFX("tweezers");
     document.getElementById("examine-overlay").classList.add("open");
     if (entry) {
       const [cid, cl] = entry;
@@ -6146,7 +6238,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
       const meta = getClueForensicMeta(curC(), cid, cl);
       if (exTw) { exTw.style.display = "block"; exTw.innerHTML = `<span class="ev-badge ${meta.badgeCls}">${meta.typeLabel}</span>` + renderClueThumbHTML(curC(), cid, cl, { large: false, uvOn: !!cl.uv }); }
       document.getElementById("ex-title").textContent = cl.name;
-      const tag = cl.uv ? "UV Anomaly Logged to Satchel" : (state.tool === "mic" && cl.mic >= 0.65 ? "Acoustic Anomaly Captured" : (isNew ? "Logged to Evidence Satchel" : "Already in Satchel"));
+      const tag = cl.uv ? "UV Anomaly Logged to Satchel" : (state.tool === "mic" && cl.mic >= 0.65 ? "Acoustic Anomaly Captured" : (state.tool === "camera" ? (isNew ? "Photographed & Logged to Satchel" : "Photo Logged in Satchel") : (isNew ? "Logged to Evidence Satchel" : "Already in Satchel")));
       document.getElementById("ex-tag").textContent = tag;
       typeInto(document.getElementById("ex-text"), cl.desc, 14);
       // v10.5: Wire Evidence Collection Kit directly inside #examine-overlay!
@@ -6181,20 +6273,43 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   }
 
   /* ---------------- TOOL BAG ---------------- */
-  const TOOL_LABELS = { flashlight:"Flashlight", uv:"UV Light", emf:"EMF Meter", mic:"Audio Mic", inspect:"Inspect", multitool:"Multi-Tool", casting:"Casting Kit", tweezers:"Tweezers & Bag" };
-  const TOOL_TIPS = { flashlight:"Flashlight: illuminates dark details", uv:"UV Light: exposes latent fluorescence", emf:"EMF Meter: detects electromagnetic pulses", mic:"Audio Mic: captures faint audio anomalies", inspect:"Inspect: observe objects up close", multitool:"Multi-Tool: pry latches, seals & metal housings", casting:"Casting Kit: pour plaster molds in mud or prints", tweezers:"Tweezers & Bag: lift & seal loose physical evidence" };
+  const TOOL_LABELS = { flashlight:"Flashlight", uv:"UV Light", emf:"EMF Meter", mic:"Audio Mic", inspect:"Inspect", multitool:"Multi-Tool", casting:"Casting Kit", tweezers:"Tweezers & Bag", camera:"Camera" };
+  const TOOL_TIPS = { flashlight:"Flashlight: illuminates dark details", uv:"UV Light: exposes latent fluorescence", emf:"EMF Meter: detects electromagnetic pulses", mic:"Audio Mic: captures faint audio anomalies", inspect:"Inspect: observe objects up close", multitool:"Multi-Tool: pry latches, seals & metal housings", casting:"Casting Kit: pour plaster molds in mud or prints", tweezers:"Tweezers & Bag: lift & seal loose physical evidence", camera:"Camera: photograph stationary evidence & landmarks" };
   let _toolFxTimer = null;
-  function playToolActivationFX(t) {
+  function playToolActivationFX(t, xPct, yPct) {
     const ov = document.getElementById("tool-fx-overlay");
     if (!ov) return;
     clearTimeout(_toolFxTimer);
     ov.className = "";
+    if (typeof xPct === "number" && typeof yPct === "number") {
+      ov.style.setProperty("--tfx-x", `${xPct.toFixed(1)}%`);
+      ov.style.setProperty("--tfx-y", `${yPct.toFixed(1)}%`);
+    } else {
+      ov.style.setProperty("--tfx-x", `${(state.cursor.x * 100).toFixed(1)}%`);
+      ov.style.setProperty("--tfx-y", `${(state.cursor.y * 100).toFixed(1)}%`);
+    }
     void ov.offsetWidth;
-    const valid = ["flashlight","uv","emf","mic","multitool","casting","tweezers","inspect"];
+    const valid = ["flashlight","uv","emf","mic","multitool","casting","tweezers","inspect","camera"];
     const fxClass = valid.includes(t) ? `fx-${t}` : "fx-inspect";
     ov.classList.add(fxClass);
-    if (typeof sfx !== "undefined" && sfx.toolSwitch) sfx.toolSwitch(t);
-    _toolFxTimer = setTimeout(() => { ov.className = ""; }, 650);
+    if (t === "camera") {
+      if (typeof sfx !== "undefined" && sfx.prop) sfx.prop("camera", 0.9);
+      try { navigator.vibrate?.([18]); } catch(_) {}
+    } else if (t === "multitool") {
+      if (typeof sfx !== "undefined" && sfx.prop) sfx.prop("metal", 0.85);
+      const vpEl = document.getElementById("pano-viewport");
+      if (vpEl) { vpEl.classList.remove("vp-pry-shake"); void vpEl.offsetWidth; vpEl.classList.add("vp-pry-shake"); setTimeout(() => vpEl.classList.remove("vp-pry-shake"), 260); }
+      try { navigator.vibrate?.([15, 25, 20]); } catch(_) {}
+    } else if (t === "casting") {
+      if (typeof sfx !== "undefined" && sfx.toolSwitch) sfx.toolSwitch("casting");
+      try { navigator.vibrate?.([12, 18, 12]); } catch(_) {}
+    } else if (t === "tweezers") {
+      if (typeof sfx !== "undefined" && sfx.toolSwitch) sfx.toolSwitch("tweezers");
+      try { navigator.vibrate?.([14]); } catch(_) {}
+    } else {
+      if (typeof sfx !== "undefined" && sfx.toolSwitch) sfx.toolSwitch(t);
+    }
+    _toolFxTimer = setTimeout(() => { ov.className = ""; }, t === "camera" ? 420 : 680);
   }
   function setTool(t, silent) {
     state.tool = t;
@@ -6291,6 +6406,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   }
 
   function renderPanPosition(val) {
+    if (_inSceneZoomed) return;
     // v15.7: True continuous non-mirrored 360° wrap modulo 100 across tile-a + atmospheric bridge + tile-b
     const wrapped = ((val % 100) + 100) % 100;
     const tx = -(wrapped / 100) * tileW;
@@ -6329,6 +6445,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
   }, { passive: true });
   vp.addEventListener("pointerdown", e => {
     if (e.target.closest("button") || e.target.closest(".examine-overlay") || e.target.closest(".modal-panel")) return;
+    if (_inSceneZoomed) { if (performance.now() > _zoomLockUntil && !e.target.closest("#inscene-obs-card")) { clearInSceneObserve(); } return; }
     sceneDrag = true; panDragMoved = false;
     sDragX = e.clientX; sLastX = e.clientX; sLastTime = performance.now();
     sStartTarget = panTarget; panVel = 0;
@@ -6398,6 +6515,7 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         panVel *= 0.86;
         // Seamless 360° continuous coast — zero hard stops!
       }
+      if (_inSceneZoomed) { requestAnimationFrame(panLoop); return; }
       const diff = panTarget - panCurrent;
       if (Math.abs(diff) > 0.02) {
         panCurrent += diff * 0.22;
@@ -6746,6 +6864,47 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     ["root","ev1"],["root","ev2"],["root","ev3"],
     ["ev1","mot1"],["ev2","mot1"],["ev2","mot2"],["ev3","mot2"],["ev3","contra"],["mot2","contra"]
   ];
+
+  // v15.21: Multi-layered Case 01 forensic briefs & Clue Tree evaluator (zero slot spoilers)
+  const C1_FORENSIC_LAYERS = {
+    logbook: { surface:"Altered Ranger Station patrol ledger covering 02:00–02:30 AM.", lab:"Double-coat titanium white-out masking original ballpoint indentation: 'R4 gate locked. Truck at clearing 02:07 AM.'", xref:"Matches 02:06:14 AM manual breaker drop on Sector 4 dispatch.", note:"High reliability — physical tampering verified under angled light." },
+    boots: { surface:"Worn brown lace-up work boots beside the green steel locker.", lab:"Clay-peat mineral profile matches the wet clearing path below Tower 4; fresh wet residue on treads.", xref:"Places wearer inside the clearing during the same rain window as Elena's disappearance.", note:"Moderate-high — corroborates presence, not exact time alone." },
+    locker: { surface:"Ajar green steel locker holding rolled maps and loose envelopes.", lab:"Payment stubs trace back to timber-lease pressure; handwritten warning mentions 18.9 Hz infrasound.", xref:"Links financial motive to station patrol suppression.", note:"High reliability — documentary motive trail." },
+    radio: { surface:"Sector 4 VHF base radio sitting completely dark.", lab:"Breaker toggle cleanly depressed by hand; zero arc pitting or lightning scorch across terminals.", xref:"Directly contradicts Hal's lightning-outage statement at 23:00 / 02:06.", note:"High reliability — mechanical state contradicts verbal claim." },
+    lantern: { surface:"Tipped brass hurricane lantern resting outside the A-frame tent.", lab:"Glass chimney intact, wick dry-snuffed rather than shattered; oil level consistent with brief burn.", xref:"Suggests a hurried exit rather than a violent impact at camp.", note:"Moderate — establishes sequence, not perpetrator identity." },
+    tower: { surface:"Weathered wooden fire lookout tower and continuous bolted ladder.", lab:"Ladder rungs show recent clay transfer leading toward the deck landing.", xref:"Connects clearing approach directly to the locked Sub-Hatch #4 beneath the base.", note:"Moderate — structural access point; check witness key custody." },
+    tent: { surface:"Upright olive-khaki A-frame tent with worn side rips and open flap.", lab:"Outer fabric fraying shows weathered canvas fatigue; ordinary campsite damage consistent with wind and age.", xref:"No direct timestamp link to the 02:06–02:14 AM window.", note:"Low reliability — easily over-weighted as proof of an attack." },
+    tracks: { surface:"Deep hoof impressions pressed into soft mud along the ridge.", lab:"Edge slump from heavy rainfall widens perceived spread; partial overlap with large county bull elk gait.", xref:"No confirmed cast comparison matches a known biological specimen.", note:"Low / ambiguous — rain distortion limits evidentiary weight." },
+    uv_rune: { surface:"Vertical bark gouges along the foreground pine trunk.", lab:"Fresh conifer sap fluorescing faintly violet; height exceeds standard human reach by roughly three feet.", xref:"Compares structurally with CAM-04 silhouette scale.", note:"Ambiguous — physical anomaly without DNA or hair sample." },
+    uv_print: { surface:"Invisible oily smear across the wooden station desk drawer.", lab:"365nm UV match links resin chemistry to pine bark sap from Fire Tower Clearing.", xref:"Places clearing contact back inside Hal's station after midnight.", note:"High reliability — cross-scene chemical transfer." },
+    vid_stag: { surface:"Flagged CAM-04 trail-cam frame timestamped 02:14:07 AM.", lab:"Pixel-scale estimate places silhouette height near nine feet; infrared wash obscures limb joints.", xref:"Occurs seven minutes after Hal's altered 02:07 AM clearing entry.", note:"High impact / uncorroborated biology — interpret carefully." },
+    pc_lead_disp: { surface:"County weather & lightning dispatch log for Oct 27.", lab:"Zero cloud-to-ground strikes recorded between 22:00 and 04:00 across Ridge 4.", xref:"Refutes Hal's claim that lightning knocked out the repeater.", note:"High reliability — independent county telemetry." },
+    pc_lead_1998: { surface:"Archived 1998 Gazette clipping referencing Thomas Bell.", lab:"Documents a duplicate brass key issued for Sub-Hatch #4 beneath Tower 4.", xref:"Explains how an inside-bolted hatch could shelter someone alive.", note:"High reliability — corroborated by Marge's custody." },
+    stmt_hal: { surface:"Signed breakdown statement — Hal Miller (Ridge 4 Ranger).", lab:"Admits cutting the Sector 4 breaker at 02:06 AM and whiting out the ledger for timber hush money, then claims he fled at 02:07.", xref:"Matches dispatch log (02:06:14) and desk resin transfer.", note:"Critical testimony — confession of cover-up mixed with panic claim." },
+    stmt_arthur: { surface:"Signed breakdown statement — Arthur Graves (Folklore Historian).", lab:"Admits building a 6-foot cedar decoy in 2018; insists Tuesday's rig remained chained in his trunk and notes 18.9 Hz infrasound.", xref:"Separates old hoax hardware from the 02:14 AM camera frame.", note:"Moderate-high — narrows hoax suspect pool." },
+    stmt_marge: { surface:"Signed breakdown statement — Marge Delaney (Diner Owner).", lab:"Admits keeping Thomas's 1998 duplicate brass key and slipping it to Elena at 00:45 AM for shelter inside Sub-Hatch #4.", xref:"Directly grounds the Sub-Hatch #4 rescue hypothesis.", note:"High reliability — physical key location confirmed." }
+  };
+  function getCase1ForensicLayers(cid) {
+    return C1_FORENSIC_LAYERS[cid] || null;
+  }
+  function evaluateCase1ClueTree(cs) {
+    const slots = (cs && cs.clueTree && cs.clueTree.slots) ? cs.clueTree.slots : {};
+    const herrings = new Set(["tent", "tracks"]);
+    const coreContras = new Set(["logbook", "radio", "pc_lead_disp", "uv_print", "stmt_hal", "stmt_marge"]);
+    const filled = Object.entries(slots).filter(([, v]) => Boolean(v));
+    const herringSlots = filled.filter(([, v]) => herrings.has(v)).map(([k]) => k);
+    const rootIsHerring = herrings.has(slots.root);
+    const contraIsHerring = herrings.has(slots.contra);
+    const coreHits = filled.filter(([, v]) => coreContras.has(v)).length;
+    const linksCount = (cs && cs.clueTree && Array.isArray(cs.clueTree.links)) ? cs.clueTree.links.length : 0;
+    const collapsed =
+      (herringSlots.length >= 2) ||
+      rootIsHerring ||
+      contraIsHerring ||
+      (filled.length >= 3 && coreHits === 0 && linksCount === 0);
+    return { filledCount: filled.length, herringSlots, rootIsHerring, contraIsHerring, coreHits, linksCount, collapsed };
+  }
+
   function ensureClueTree(cs) {
     if (!cs.clueTree || typeof cs.clueTree !== "object") cs.clueTree = { slots: {}, links: [] };
     if (!cs.clueTree.slots || typeof cs.clueTree.slots !== "object") cs.clueTree.slots = {};
@@ -7527,7 +7686,23 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
         closePresentDrawer();
         if (rx.win) {
           const first = !cs.cracked.includes(state.npcId);
-          if (first) cs.cracked.push(state.npcId);
+          if (first) {
+            cs.cracked.push(state.npcId);
+            if (c.id === "stag") {
+              const _stmtMap = {
+                hal: { id:"stmt_hal", name:"Statement: Hal Miller (02:06 AM)", desc:"Signed confession: cut the Sector 4 breaker at 02:06 AM and whited out the patrol ledger for timber hush money. Claims he fled at 02:07 after seeing a towering silhouette behind Elena's lantern." },
+                arthur: { id:"stmt_arthur", name:"Statement: Arthur Graves (Decoy)", desc:"Signed statement: admits building a 6-foot cedar decoy in 2018, denies using it Tuesday night, and flags the 18.9 Hz infrasound humming off Tower 4." },
+                marge: { id:"stmt_marge", name:"Statement: Marge Delaney (1998 Key)", desc:"Signed statement: admits passing Thomas's 1998 duplicate brass key for Sub-Hatch #4 to Elena Vance at 00:45 AM so she could bolt herself inside." }
+              };
+              const _st = _stmtMap[state.npcId];
+              if (_st && !cs.clues.includes(_st.id)) {
+                c.items[_st.id] = { scene:"station", kind:"key", emf:0, mic:0, name:_st.name, desc:_st.desc };
+                cs.clues.push(_st.id);
+                if (typeof showV10Toast === "function") showV10Toast("Statement logged to Satchel.", 2800);
+                updateSceneClueCounter();
+              }
+            }
+          }
           save(); renderSwitchBar();
           sfx.sting();
           document.getElementById("rpg-status-pill").textContent = "ALIBI BROKEN";
@@ -8207,6 +8382,8 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     if (c.id === "stag") {
       const _lean = ensureColeLean(cs);
       if (cs.ent === "real" && cs.fate === "deceased") key = "true";
+      const _ctEval = evaluateCase1ClueTree(cs);
+      if (_ctEval.collapsed || (score < 42 && _ctEval.coreHits === 0)) key = "collapsed";
       else if (cs.ent === "hoax" && cs.accuse === "hal") key = "hoax";
       else if (cs.ent === "real" && score >= 55) key = "true";
       else if (cs.ent === "hoax" && score >= 55) key = "hoax";
