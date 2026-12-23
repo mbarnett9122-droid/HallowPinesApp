@@ -3105,27 +3105,30 @@
     transform: translateX(-50%) translateY(14px) !important;
   }
 
-  /* === HOLLOW PINES v15.26: OPENED PROPS STAY VISIBLY OPEN (NO .settled FADE-OUT!) === */
-  .prop-rig.open .prop-cavity,
+  /* === HOLLOW PINES v15.29: CLEAN PROP OPEN MOTION (NO GIANT DARK PILL OVERLAY!) === */
+  .prop-rig .prop-cavity {
+    border-radius: 4px !important;
+    background: radial-gradient(ellipse at center, rgba(2,4,4,0.52) 0%, rgba(4,6,6,0.22) 60%, transparent 100%) !important;
+    box-shadow: none !important;
+    opacity: 0 !important;
+    transition: opacity 0.42s ease !important;
+  }
+  .prop-rig.animating.open:not(.settled) .prop-cavity {
+    opacity: 0.48 !important;
+  }
+  .prop-rig.settled .prop-cavity,
   .prop-rig.open.settled .prop-cavity {
-    opacity: 0.94 !important;
-    background: radial-gradient(ellipse at center, rgba(4,7,6,0.96) 0%, rgba(10,14,12,0.88) 72%, rgba(20,24,20,0.42) 100%) !important;
-    box-shadow: inset 0 4px 12px rgba(0,0,0,0.92), 0 0 0 1px rgba(42,38,30,0.55) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
   }
-  .prop-rig.open .prop-flap-door,
-  .prop-rig.open.settled .prop-flap-door,
-  .prop-rig.animating.open .prop-flap-door {
-    opacity: 0.92 !important;
-    filter: brightness(0.72) contrast(1.08) !important;
-    box-shadow: 4px 6px 14px rgba(0,0,0,0.78) !important;
+  .prop-rig.animating.open:not(.settled) .prop-flap-door {
+    opacity: 0.72 !important;
+    box-shadow: 2px 4px 10px rgba(0,0,0,0.5) !important;
   }
-  .prop-rig.rig-tent.open .prop-cavity,
-  .prop-rig.rig-tent.open.settled .prop-cavity {
-    opacity: 0.92 !important;
-  }
-  .prop-rig.rig-tent.open .prop-flap-door,
-  .prop-rig.rig-tent.open.settled .prop-flap-door {
-    opacity: 0.90 !important;
+  .prop-rig.settled .prop-flap-door,
+  .prop-rig.open.settled .prop-flap-door {
+    opacity: 0 !important;
+    pointer-events: none !important;
   }
   .prop-rig.open .prop-glint,
   .prop-rig.open.settled .prop-glint {
@@ -3168,7 +3171,7 @@
   <div class="splash-stage" id="splash-stage">
     <canvas id="splash-canvas" width="512" height="512"></canvas>
   </div>
-  <span class="build-badge">BUILD v15.28</span>
+  <span class="build-badge">BUILD v15.29</span>
   <button class="splash-skip" id="splash-skip-btn" type="button">Skip &rarr;</button>
 </div>
 
@@ -3185,7 +3188,7 @@
   <div class="board-wrap">
     <div class="board-header">
       <div>
-        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v15.28</div>
+        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v15.29</div>
         <h1 class="title">HOLLOW PINES</h1>
         <p class="subtitle">
           Investigate seamless 360° panoramic crime scenes, cross-reference archived records on the <strong>Field PC</strong>, scrub found-footage <strong>Video Evidence</strong>, and expose lies across three standalone cryptid cases.
@@ -3206,7 +3209,7 @@
     </div>
 
     <div class="case-grid" id="case-grid"></div>
-    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v15.28</div>
+    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v15.29</div>
   </div>
 </section>
 
@@ -5422,9 +5425,15 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     if (!alreadyOpen && prop.foley === "metal" && state.tool !== "multitool") {
       sfx.key();
       const _spObs = SCENES[sceneId]?.spots?.find(s => s.id === spotId) || { x:50, y:50, w:10, h:10, label:"Sealed housing" };
-      const _obsText = (spotId === "trailcam")
-        ? "A rusted steel trail-cam box bolted to the pine. The latch is wedged shut."
-        : "A sealed metal housing. It won't budge by hand.";
+      const _metalObs = {
+        trailcam: "A rusted steel trail-cam box bolted to the pine. The latch is wedged shut.",
+        locker: "A weathered green steel locker, its catch jammed partway open.",
+        keycab: "A wall-mounted metal key cabinet latched shut.",
+        breaker_bog: "A rusted steel breaker box bolted to the post, latch seized shut.",
+        tackle: "A corroded metal tackle box, its clasp rusted tight.",
+        boiler: "A heavy cast-iron boiler door latched shut with soot around the seam."
+      };
+      const _obsText = _metalObs[spotId] || "A weathered metal latch seized tight.";
       const _pEntry = Object.entries(c.items || {}).find(([, v]) => v && v.scene === sceneId && v.spot === spotId) || null;
       inSceneZoomObserve(_spObs, _obsText, _pEntry);
       return "blocked";
@@ -6361,7 +6370,9 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
       const vpW = vpEl.clientWidth || window.innerWidth;
       const cy = (Number(sp.y) || 50) + (Number(sp.h) || 8) / 2;
       const cx = (Number(sp.x) || 50) + (Number(sp.w) || 8) / 2;
-      const scale = 1.72;
+      const _curScene = (typeof state !== "undefined" && state.scene) ? state.scene : ((typeof curS === "function" && curS() && curS().scene) ? curS().scene : "");
+      const _isInterior = ["station","loft","boathouse","diner","archive","cellar","mill"].includes(_curScene);
+      const scale = _isInterior ? 1.35 : 1.48;
       // Pan strip smoothly so target hotspot centers horizontally in #pano-viewport
       const targetX = (cx / 100) * tileW;
       const rawTx = (vpW * 0.5) - targetX;
@@ -9316,6 +9327,19 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
     const t = Number(lean.true) || 0;
     const h = Number(lean.hoax) || 0;
     const inc = Number(lean.inc) || 0;
+    // v15.29: Check active Clue Tree path for pinned True/Inconclusive leads vs hoax-only leads
+    let treeTrue = 0, treeHoax = 0;
+    if (cs.clueTree && cs.clueTree.slots) {
+      const trueSet = new Set(["uv_rune","uv_print","vid_stag","hidden_strap","tracks","vid_mire","uv_droplet","dock_print","cyan_glaze","vid_caller","uv_glyph","tape_loop","hidden_memo","hidden_ledger","hidden_ash_key"]);
+      const hoaxSet = new Set(["logbook","radio","pc_lead_disp","hidden_sd","hidden_slip","hidden_tag","breaker_bog","hidden_relay","hidden_spool","hidden_rag","breaker_mill","hidden_jumper","hidden_splice","saw","stmt_hal","stmt_marge"]);
+      for (const cid of Object.values(cs.clueTree.slots)) {
+        if (!cid) continue;
+        if (trueSet.has(cid)) treeTrue++;
+        else if (hoaxSet.has(cid)) treeHoax++;
+      }
+    }
+    if (treeTrue > 0 && treeTrue >= treeHoax) return true;
+    if (treeHoax > 0 && treeTrue === 0) return false;
     if (h > t && h > inc) return false;
     return true;
   }
