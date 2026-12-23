@@ -3171,7 +3171,7 @@
   <div class="splash-stage" id="splash-stage">
     <canvas id="splash-canvas" width="512" height="512"></canvas>
   </div>
-  <span class="build-badge">BUILD v15.29</span>
+  <span class="build-badge">BUILD v15.30</span>
   <button class="splash-skip" id="splash-skip-btn" type="button">Skip &rarr;</button>
 </div>
 
@@ -3188,7 +3188,7 @@
   <div class="board-wrap">
     <div class="board-header">
       <div>
-        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v15.29</div>
+        <div class="eyebrow">BarneyCorp Gaming &bull; BUILD v15.30</div>
         <h1 class="title">HOLLOW PINES</h1>
         <p class="subtitle">
           Investigate seamless 360° panoramic crime scenes, cross-reference archived records on the <strong>Field PC</strong>, scrub found-footage <strong>Video Evidence</strong>, and expose lies across three standalone cryptid cases.
@@ -3209,7 +3209,7 @@
     </div>
 
     <div class="case-grid" id="case-grid"></div>
-    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v15.29</div>
+    <div class="brand-footer">BarneyCorp Gaming &bull; Hollow Pines &bull; BUILD v15.30</div>
   </div>
 </section>
 
@@ -3231,7 +3231,7 @@
     </div>
     <div class="hp-mist-layer" aria-hidden="true"></div>
     <div class="inplace-zoom-hud" id="inplace-zoom-hud">
-      <button type="button" class="iz-pill" id="iz-back-btn">&lsaquo; Zoom Out</button>
+      <button type="button" class="iz-pill" id="iz-back-btn">&larr; Back</button>
       <span class="iz-status" id="iz-status">INSPECTING</span>
     </div>
     <div class="tool-overlay flashlight" id="tool-overlay"></div>
@@ -6370,9 +6370,8 @@ const ASSETS = {"scene_clearing":"data:image/webp;base64,UklGRgivAQBXRUJQVlA4IPy
       const vpW = vpEl.clientWidth || window.innerWidth;
       const cy = (Number(sp.y) || 50) + (Number(sp.h) || 8) / 2;
       const cx = (Number(sp.x) || 50) + (Number(sp.w) || 8) / 2;
-      const _curScene = (typeof state !== "undefined" && state.scene) ? state.scene : ((typeof curS === "function" && curS() && curS().scene) ? curS().scene : "");
-      const _isInterior = ["station","loft","boathouse","diner","archive","cellar","mill"].includes(_curScene);
-      const scale = _isInterior ? 1.35 : 1.48;
+      // v15.30: Pan-only observation (1.0x native scale across all interior and outdoor scenes)
+      const scale = 1.0;
       // Pan strip smoothly so target hotspot centers horizontally in #pano-viewport
       const targetX = (cx / 100) * tileW;
       const rawTx = (vpW * 0.5) - targetX;
